@@ -29,6 +29,7 @@ import { collectRewards, rewardsFeed } from './rewards.mjs';
 import { TZ_S, nextMonthStart, periodStart } from './period.mjs';
 import { initMarket, marketSwap, collectMarket, buildMarket, dayStart } from './market.mjs';
 import { collectLiquidity, buildLiquidity } from './liquidity.mjs';
+import { refreshClmmPools, tallyClmm, clmmFeed } from './clmm.mjs';
 
 const API = 'https://pact.fi/api/v1';
 const ALGOD = 'https://mainnet-api.algonode.cloud';
@@ -45,6 +46,8 @@ const HOURLY_KEEP_S = 14 * 86400;
 /** Pools that traded this recently ship their fee split so the phone can price fresh swaps. */
 const POOL_EXPORT_S = 7 * 86400;
 const RECENT_N = 40;
+/** Past months whose daily rows ship in feed.days, for the pace chart's month lines. */
+const DAYS_MONTHS = 12;
 const PAGE = 100;
 const MAX_PAGES = Number(process.env.MAX_PAGES ?? 2000);
 /** Spacing between requests — the pact.fi API allows 20 rps per IP; stay far below. */
@@ -214,12 +217,29 @@ async function collect() {
 		console.warn(`rewards: skipped this run (${e.message})`);
 	}
 
+	// clMM pool list first: the market step keeps these pools whole in its day buckets.
+	let clNew = 0;
+	try {
+		clNew = await refreshClmmPools(state, getJSON, API, CHAIN, nowS);
+	} catch (e) {
+		console.warn(`clMM pool list: skipped this run (${e.message})`);
+	}
+
 	// Market rollups: backfill, contract names, pool snapshots. Never blocks fees.
 	let marketLog = '';
 	try {
 		marketLog = await collectMarket(state, { getJSON, api: API, chain: CHAIN, poolConfig, swapFees, nowS });
 	} catch (e) {
 		marketLog = `skipped this run (${e.message})`;
+	}
+
+	// Lifetime clMM volume, from the market's day buckets. Never blocks fees.
+	let clLog = '';
+	try {
+		tallyClmm(state);
+		clLog = `${Object.keys(state.cl?.pools ?? {}).length} clMM pools${clNew ? ` (+${clNew})` : ''}`;
+	} catch (e) {
+		clLog = `clMM skipped (${e.message})`;
 	}
 
 	// Liquidity adds/removes (clMM all; weighted/classic $1K+). Never blocks fees either.
@@ -239,7 +259,7 @@ async function collect() {
 		m.liquidity = buildLiquidity(state, nowS);
 		const market = JSON.stringify(m);
 		await writeFile(path.join(dir, 'market.json'), market);
-		console.log(`Market: ${marketLog || 'up to date'}. Liquidity: ${lqLog}. market.json ${(market.length / 1024).toFixed(1)} KB, state ${(JSON.stringify(state).length / 1024).toFixed(0)} KB.`);
+		console.log(`Market: ${marketLog || 'up to date'}. ${clLog}. Liquidity: ${lqLog}. market.json ${(market.length / 1024).toFixed(1)} KB, state ${(JSON.stringify(state).length / 1024).toFixed(0)} KB.`);
 	} catch (e) {
 		console.warn(`market.json: not written (${e.message})`);
 	}
@@ -284,8 +304,9 @@ function buildFeed(state, nowS) {
 		}
 	}
 	const cur = months.get(m0) ?? [0, 0, 0, 0];
-	// Fees per local day for last month and this one (month-vs-month pace).
-	const prevStart = periodStart(m0 - 1, state.genesis);
+	// Fees per local day for this month and up to 12 before it (month-vs-month pace).
+	let prevStart = m0;
+	for (let i = 0; i < DAYS_MONTHS && prevStart > state.genesis; i++) prevStart = periodStart(prevStart - 1, state.genesis);
 	const dmap = new Map();
 	for (const [t, fee, proto, n, usd] of hours) {
 		if (t < prevStart) continue;
@@ -325,7 +346,7 @@ function buildFeed(state, nowS) {
 		swaps: cur[2],
 		volume: round(cur[3], 2),
 		series,
-		/** [dayStart, fees, protocol, swaps, volume] per local day, last month and this month. */
+		/** [dayStart, fees, protocol, swaps, volume] per local day, this month and up to 12 before it. */
 		days,
 		pools,
 		recent: state.recent,
@@ -333,6 +354,8 @@ function buildFeed(state, nowS) {
 		/** ALGO/USD from the newest ALGO swap, for valuing block rewards. */
 		algoUsd: state.algoUsd?.p ?? null,
 		rewards: rw?.feed ?? null,
+		/** Lifetime clMM volume from the first clMM swap (clmm.mjs). */
+		clmm: clmmFeed(state),
 		/** Newest first, this month included: [start, fees, protocol, swaps, volume, rewardAlgo, blocks]. */
 		months: starts.map((ms) => {
 			const f = months.get(ms) ?? [0, 0, 0, 0];

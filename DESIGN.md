@@ -273,14 +273,15 @@ Each line has a light and a `-dark` value; the dark set is retuned rather than i
 - **Sunk** (`sunk`): segmented-control track, tags, inline bars' tracks, the fresh-row flash.
 - **Ink / Ink 2 / Muted / Axis** (`ink`, `ink2`, `muted`, `axis`): primary text and Pact's own series; secondary text and links; sub-labels and units; chart axis text.
 - **Hairline / Baseline** (`hair`, `base`): row dividers, grid lines and panel borders; table header rule, chart baseline and link underline.
-- **Comparison** (`cmp`): last month's pace line and the LP side of the fee split.
+- **Comparison** (`cmp`): the LP side of the fee split.
+- **Past months** (`q5` faded toward `panel` by age): the pace chart's month lines. Last month is `q5`; each month further back keeps 70% of the one after it (floor 18%). Months are ordered, so they share one hue and age reads as lightness; the colour belongs to the month's age, so toggling months never repaints the others. Each line is named at its end in muted text, and pointing at a month's toggle dims the other months.
 - **Signage Band** (`band`, `band-ink`, `band-2`): the band's ground, its active text, its inactive text. The band is midnight navy in both modes (a shade deeper than the page in dark).
 - **Tooltip** (`tip-bg`, `tip-ink`, `tip-2`): inverted against the page in each mode.
 
 ### Named Rules
 **The Fixed Order Rule.** The eight lines always appear in the order Hay, NKBD, Q6WW, RCFX, Deflex, Vestige, Other bots, Wallets, and each actor keeps its colour everywhere. Adjacent pairs were checked for colour-vision deficiency in both modes; do not reorder or substitute.
 
-**The Lines Are Actors Rule.** Line colours mean "who sent the swap" and nothing else. Pact's own share of a split (protocol vs LPs, Pact vs Tinyman) and its swap-fee revenue are `acc-fill`; other Pact totals (fees, TVL, volume, price, block rewards) are `ink`, with `cmp` for comparison. Hay Line Blue and Pact cyan never stand for each other.
+**The Lines Are Actors Rule.** Line colours mean "who sent the swap" and nothing else. Pact's own share of a split (protocol vs LPs, Pact vs Tinyman) and its swap-fee revenue are `acc-fill`; other Pact totals (fees, TVL, volume, price, block rewards, lifetime clMM volume) are `ink`, with `cmp` for comparison and the faded cyan ramp for past months on the pace chart. Hay Line Blue and Pact cyan never stand for each other.
 
 **The Own Ink Rule.** Anything drawn on a line fill uses that line's `on-*` token for the current mode, never a fixed white.
 

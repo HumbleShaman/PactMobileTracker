@@ -247,18 +247,20 @@ export function pruneMarket(state, nowS) {
 	for (const [a, m] of Object.entries(mk.actors)) if ((m.last ?? 0) < nowS - DAY_KEEP * 86400) delete mk.actors[a];
 	// Closed buckets: fold small pools, tokens and sender→pool edges into '~'
 	// (a day has hundreds of dust pools); record pools touched per sender first.
+	// clMM pools are never folded: the lifetime clMM tally reads them (clmm.mjs).
+	const keep = state.cl?.pools ?? {};
 	const fold = (B, min) => {
 		for (const key of Object.keys(B.ap)) if (!key.endsWith('>~')) B.a[key.split('>')[0]][3] += 1;
-		const f = (o, vi, edge) => {
+		const f = (o, vi, edge, kept) => {
 			for (const [id, v] of Object.entries(o)) {
-				if (id === '~' || id.endsWith('>~') || v[vi] + (vi === 1 ? v[2] : 0) >= min) continue;
+				if (id === '~' || id.endsWith('>~') || kept?.[id] || v[vi] + (vi === 1 ? v[2] : 0) >= min) continue;
 				const into = edge ? id.split('>')[0] + '>~' : '~';
 				const w = (o[into] ??= v.map((x) => (typeof x === 'number' ? 0 : '~')));
 				for (let i = 0; i < v.length; i++) if (typeof v[i] === 'number') w[i] += v[i];
 				delete o[id];
 			}
 		};
-		f(B.p, 0);
+		f(B.p, 0, false, keep);
 		f(B.ap, 0, true);
 		f(B.t, 1);
 		B.pr = 1;
