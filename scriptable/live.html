@@ -12,23 +12,32 @@
 	@font-face { font-family: 'Heros'; font-weight: 700; font-display: swap; src: url('https://humbleshaman.github.io/PactMobileTracker/scriptable/fonts/heros-700.woff2') format('woff2'); }
 	:root {
 		color-scheme: light;
-		--sans: 'Helvetica Neue', 'Heros', 'Segoe UI', system-ui, -apple-system, sans-serif;
-		--page: #f3f3f0;
-		--panel: #fcfcfb;
-		--sunk: #eae9e4;
-		--ink: #0b0b0b;
-		--ink2: #52514e;
-		--muted: #6b6a65;
-		--axis: #77766f;
-		--hair: #e1e0d9;
-		--base: #c3c2b7;
-		--band: #0b0b0b;
-		--band-ink: #f6f6f3;
-		--band-2: #b4b3ac;
-		--focus: #2a78d6;
-		--up: #006300;
-		--down: #b42318;
-		--cmp: #b4b3ac;
+		/* Pact's typeface (PP Neue Montreal) is served by the local server only (it's licensed to pact.fi);
+		   elsewhere the stack falls back to Helvetica Neue / Heros. */
+		--sans: 'Neue Montreal', 'Helvetica Neue', 'Heros', 'Segoe UI', system-ui, -apple-system, sans-serif;
+		/* Pact palette: midnight navy, Pact cyan, slate. Light mode is a cool paper derived from it. */
+		--page: #eef1f6;
+		--panel: #ffffff;
+		--sunk: #e7ebf2;
+		--ink: #0a0b12;
+		--ink2: #3a4155;
+		--muted: #5c6478;
+		--axis: #687596;
+		--hair: #e2e6ee;
+		--base: #c5ccda;
+		--band: #0a0b12;
+		--band-ink: #ffffff;
+		--band-2: #8d94a8;
+		--focus: #0095d1;
+		--acc: #00bfff;
+		--acc-ink: #006fa6;
+		--acc-soft: rgba(0, 191, 255, 0.13);
+		--acc-fill: #0095d1;
+		--lockup: url('data:image/png;base64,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18WziQflka4zVwmueXM76L1aCLFzfS/42qp33r1K9N50IfWiF1abm2yfO7gua23XTDN0EAbGsOwNrvaDD+zXvYHUqZUL7GC/d65nChMPWd+qhPlexLMs59yq9+fc19ouoF6V11nvn5sXZakwAHC//VsDrLkGV+veYOqiN8CCoUQME4/pL9n0vchtr7xWvQLbsryeO6my7p0X/TB6dutP7iG4AkA+3YBq1RvoLwZohLa+YzB1UbZCGFQxly5M7N8KFlMH2u5RVmflO3HR+37Qnu76exdV0hEIrgBQr4cGVgthlArs9Z5Zeft833ZL2u3vwXWv2eK1xosQg+AKAABAaJGe4woAAADfEFwBAAAITXAFAAAgNMEVAACA0ARXAAAAQhNcAQAACE1wBQAAIDTBFQAAgNAEVwAAAEITXAEAAAhNcAUAACA0wRUAAIDQBFcAAABCE1wBAAAITXAFAAAgNMEVAACA0ARXAAAAQhNcAQAACE1wBQAAIDTBFQAAgNAEVwAAAEITXAEAAAhNcAUAACA0wRUAAIDQBFcAAABCE1wBAAAITXAFAAAgNMEVAACA0ARXAAAA4losFv8P5EzoWNnQ438AAAAASUVORK5CYII=');
+		--ribbon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201440%2092%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%20y1%3D%270%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2300bfff%27%20stop-opacity%3D%270%27%2F%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%2300bfff%27%20stop-opacity%3D%27.06%27%2F%3E%3Cstop%20offset%3D%27.8%27%20stop-color%3D%27%234fd6ff%27%20stop-opacity%3D%27.42%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2300bfff%27%20stop-opacity%3D%27.16%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27url(%23g)%27%20vector-effect%3D%27non-scaling-stroke%27%3E%3Cpath%20d%3D%27M0%2060%20C%20340%206%2C%20700%2090%2C%201060%2030%20S%201370%200%2C%201440%2016%27%20stroke-width%3D%277%27%20stroke-opacity%3D%27.32%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3Cpath%20d%3D%27M0%2072%20C%20360%2022%2C%20720%2098%2C%201080%2042%20S%201380%2012%2C%201440%2030%27%20stroke-width%3D%271.6%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3Cpath%20d%3D%27M0%2084%20C%20380%2036%2C%20742%20106%2C%201102%2056%20S%201392%2026%2C%201440%2046%27%20stroke-width%3D%271%27%20stroke-opacity%3D%27.7%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+		--up: #2b7a6c;
+		--down: #c2412c;
+		--cmp: #a7b0c3;
 		/* order-flow lines (fixed order; validated adjacent-pair CVD in both modes) */
 		--l-hay: #2a78d6;
 		--l-nkbd: #eb6834;
@@ -36,7 +45,7 @@
 		--l-rcfx: #eda100;
 		--l-deflex: #e87ba4;
 		--l-vestige: #008300;
-		--l-bots: #8a8984;
+		--l-bots: #8a90a0;
 		--l-wallets: #6250d6;
 		/* ink on line fills: white or near-black, whichever clears contrast */
 		--on-hay: #fff;
@@ -50,17 +59,17 @@
 		/* diverging: buying ↔ selling */
 		--buy: #2a78d6;
 		--sell: #e34948;
-		/* sequential (heatmap), light → dark */
-		--q0: #eef4fc;
-		--q1: #cde2fb;
-		--q2: #9ec5f4;
-		--q3: #6da7ec;
-		--q4: #3987e5;
-		--q5: #256abf;
-		--q6: #184f95;
-		--tip-bg: #0b0b0b;
-		--tip-ink: #f6f6f3;
-		--tip-2: #b4b3ac;
+		/* sequential (heatmap; also block rewards), Pact cyan, light → dark */
+		--q0: #e9f7fd;
+		--q1: #c8ebfa;
+		--q2: #93d8f5;
+		--q3: #4fbfee;
+		--q4: #0090cc;
+		--q5: #00709f;
+		--q6: #004f72;
+		--tip-bg: #0a0b12;
+		--tip-ink: #ffffff;
+		--tip-2: #9aa1b4;
 		/* announcement yellow: big-fee moments only (same in both modes; ink on it is near-black) */
 		--signal: #ffd400;
 		--on-signal: #0b0b0b;
@@ -68,29 +77,33 @@
 	@media (prefers-color-scheme: dark) {
 		:root:where(:not([data-theme='light'])) {
 			color-scheme: dark;
-			--page: #0d0d0d;
-			--panel: #1a1a19;
-			--sunk: #262624;
-			--ink: #f0efec;
-			--ink2: #c3c2b7;
-			--muted: #a3a29b;
-			--axis: #8f8e88;
-			--hair: #2c2c2a;
-			--base: #3d3d3a;
-			--band: #000000;
-			--band-ink: #f0efec;
-			--band-2: #a3a29b;
-			--focus: #3987e5;
-			--up: #3fbf3f;
-			--down: #ef6b5e;
-			--cmp: #5c5b57;
+			--page: #0a0b12;
+			--panel: #12141e;
+			--sunk: #1c2030;
+			--ink: #f2f4f9;
+			--ink2: #c9cbd4;
+			--muted: #8b91a5;
+			--axis: #868ca0;
+			--hair: #1f2332;
+			--base: #30364a;
+			--band: #06070c;
+			--band-ink: #ffffff;
+			--band-2: #8b91a5;
+			--focus: #00bfff;
+			--acc: #00bfff;
+			--acc-ink: #33ccff;
+			--acc-soft: rgba(0, 191, 255, 0.14);
+			--acc-fill: #00bfff;
+			--up: #62a596;
+			--down: #e0705d;
+			--cmp: #4c5570;
 			--l-hay: #3987e5;
 			--l-nkbd: #d95926;
 			--l-q6ww: #199e70;
 			--l-rcfx: #c98500;
 			--l-deflex: #d55181;
 			--l-vestige: #008300;
-			--l-bots: #77766f;
+			--l-bots: #767c8e;
 			--l-wallets: #9085e9;
 			--on-hay: #0b0b0b;
 			--on-nkbd: #0b0b0b;
@@ -102,43 +115,47 @@
 			--on-wallets: #0b0b0b;
 			--buy: #3987e5;
 			--sell: #e66767;
-			--q0: #1e2530;
-			--q1: #1b3254;
-			--q2: #184f95;
-			--q3: #256abf;
-			--q4: #3987e5;
-			--q5: #6da7ec;
-			--q6: #b7d3f6;
-			--tip-bg: #f0efec;
-			--tip-ink: #0b0b0b;
-			--tip-2: #52514e;
+			--q0: #111a27;
+			--q1: #0d2a40;
+			--q2: #0b4463;
+			--q3: #0a6690;
+			--q4: #0a8fc8;
+			--q5: #3cbcec;
+			--q6: #a6e4fb;
+			--tip-bg: #eef1f6;
+			--tip-ink: #0a0b12;
+			--tip-2: #5c6478;
 		}
 	}
 	:root[data-theme='dark'] {
 		color-scheme: dark;
-		--page: #0d0d0d;
-		--panel: #1a1a19;
-		--sunk: #262624;
-		--ink: #f0efec;
-		--ink2: #c3c2b7;
-		--muted: #a3a29b;
-		--axis: #8f8e88;
-		--hair: #2c2c2a;
-		--base: #3d3d3a;
-		--band: #000000;
-		--band-ink: #f0efec;
-		--band-2: #a3a29b;
-		--focus: #3987e5;
-		--up: #3fbf3f;
-		--down: #ef6b5e;
-		--cmp: #5c5b57;
+		--page: #0a0b12;
+		--panel: #12141e;
+		--sunk: #1c2030;
+		--ink: #f2f4f9;
+		--ink2: #c9cbd4;
+		--muted: #8b91a5;
+		--axis: #868ca0;
+		--hair: #1f2332;
+		--base: #30364a;
+		--band: #06070c;
+		--band-ink: #ffffff;
+		--band-2: #8b91a5;
+		--focus: #00bfff;
+		--acc: #00bfff;
+		--acc-ink: #33ccff;
+		--acc-soft: rgba(0, 191, 255, 0.14);
+		--acc-fill: #00bfff;
+		--up: #62a596;
+		--down: #e0705d;
+		--cmp: #4c5570;
 		--l-hay: #3987e5;
 		--l-nkbd: #d95926;
 		--l-q6ww: #199e70;
 		--l-rcfx: #c98500;
 		--l-deflex: #d55181;
 		--l-vestige: #008300;
-		--l-bots: #77766f;
+		--l-bots: #767c8e;
 		--l-wallets: #9085e9;
 		--on-hay: #0b0b0b;
 		--on-nkbd: #0b0b0b;
@@ -150,46 +167,51 @@
 		--on-wallets: #0b0b0b;
 		--buy: #3987e5;
 		--sell: #e66767;
-		--q0: #1e2530;
-		--q1: #1b3254;
-		--q2: #184f95;
-		--q3: #256abf;
-		--q4: #3987e5;
-		--q5: #6da7ec;
-		--q6: #b7d3f6;
-		--tip-bg: #f0efec;
-		--tip-ink: #0b0b0b;
-		--tip-2: #52514e;
+		--q0: #111a27;
+		--q1: #0d2a40;
+		--q2: #0b4463;
+		--q3: #0a6690;
+		--q4: #0a8fc8;
+		--q5: #3cbcec;
+		--q6: #a6e4fb;
+		--tip-bg: #eef1f6;
+		--tip-ink: #0a0b12;
+		--tip-2: #5c6478;
 	}
 
 	* { box-sizing: border-box; }
-	html { background: var(--band); -webkit-text-size-adjust: 100%; }
+	html { background: var(--band); -webkit-text-size-adjust: 100%; scrollbar-color: var(--base) var(--page); }
 	body {
 		margin: 0;
 		min-height: 100vh;
-		background: var(--page);
+		/* Pact's soft cyan glow under the band, as on pact.fi */
+		background: radial-gradient(ellipse 90% 360px at 50% 0, var(--acc-soft), transparent 70%) no-repeat, var(--page);
 		color: var(--ink);
 		font: 14px/1.45 var(--sans);
 		-webkit-font-smoothing: antialiased;
 		-webkit-tap-highlight-color: transparent;
 	}
-	::selection { background: var(--focus); color: #fff; }
+	::selection { background: var(--acc-soft); color: var(--ink); }
+	input, textarea, select { caret-color: var(--acc-fill); accent-color: var(--acc-fill); }
 	button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 	a { color: inherit; text-decoration-color: var(--base); text-underline-offset: 3px; }
-	a:hover { text-decoration-color: currentColor; }
+	a:hover { text-decoration-color: var(--acc-fill); }
 	:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
 	.n, td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 	.tab-nums { font-variant-numeric: tabular-nums; }
-	.muted { color: var(--muted); }
+	/* Neue Montreal's tabular digits are wide: keep them where columns align, not in running legend text. */
+	.legend .tab-nums, .pace-read .tab-nums { font-variant-numeric: normal; }
+	/* The Bold face's tabular digits run widest of all: bold numbers use the font's normal digits. */
+	.px b, .dep .amt b, th.n, td.n b, b.tab-nums, .tab-nums b, .big, .srcs .src .sv, .rpt-doc tr.grp td.n, .rpt-doc tr.tot td.n, tr.tot td.n { font-variant-numeric: normal; }	.muted { color: var(--muted); }
 	[hidden] { display: none !important; }
 
 	/* ─── signage band ─── */
-	.band { position: sticky; top: 0; z-index: 30; background: var(--band); color: var(--band-ink); padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--hair); }
+	.band { position: sticky; top: 0; z-index: 30; background: var(--ribbon) right bottom / max(900px, 70%) 100% no-repeat, var(--band); color: var(--band-ink); padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--hair); }
 	.wrap { max-width: 1320px; margin: 0 auto; padding: 0 16px; }
 	.band-row { display: flex; align-items: center; gap: 14px; min-height: 50px; }
-	.brand { display: flex; align-items: baseline; gap: 8px; margin-right: auto; white-space: nowrap; }
-	.brand b { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
-	.brand span { font-size: 15px; color: var(--band-2); }
+	.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; white-space: nowrap; }
+	.brand .mark { display: block; width: 77px; height: 20px; background: var(--band-ink); -webkit-mask: var(--lockup) left center / contain no-repeat; mask: var(--lockup) left center / contain no-repeat; }
+	.brand span { padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, 0.18); font-size: 15px; line-height: 18px; color: var(--band-2); }
 	.status { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--band-2); white-space: nowrap; }
 	.status .dot { width: 8px; height: 8px; border-radius: 50%; background: #77766f; }
 	.status.on .dot { background: #3fbf3f; }
@@ -206,10 +228,11 @@
 	.tabs::-webkit-scrollbar { display: none; }
 	.tab { flex: none; height: 40px; font-size: 14px; font-weight: 600; color: var(--band-2); border-bottom: 3px solid transparent; }
 	.tab:hover { color: var(--band-ink); }
-	.tab[aria-selected='true'] { color: var(--band-ink); border-bottom-color: var(--band-ink); }
+	.tab[aria-selected='true'] { color: var(--band-ink); border-bottom-color: var(--acc); }
 	@media (max-width: 560px) {
 		.status .lbl { display: none; }
 		.band-row { gap: 10px; }
+		.brand span { display: none; }
 	}
 
 	/* ─── layout ─── */
@@ -224,7 +247,7 @@
 		.stick { position: sticky; top: 110px; }
 	}
 	.stack { display: grid; gap: 16px; min-width: 0; }
-	.panel { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 16px; min-width: 0; }
+	.panel { background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; padding: 16px; min-width: 0; }
 	.ph { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 14px; }
 	.ph h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.005em; }
 	.ph .sub { font-size: 12.5px; color: var(--muted); }
@@ -233,10 +256,10 @@
 	.empty { padding: 28px 8px; text-align: center; color: var(--muted); font-size: 13px; }
 
 	.toolbar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
-	.seg { display: inline-flex; padding: 2px; border-radius: 6px; background: var(--sunk); }
+	.seg { display: inline-flex; padding: 2px; border-radius: 4px; background: var(--sunk); }
 	.seg button { height: 30px; padding: 0 13px; border-radius: 4px; font-size: 13px; font-weight: 600; color: var(--ink2); }
 	.seg button:hover { color: var(--ink); }
-	.seg button[aria-pressed='true'] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14); }
+	.seg button[aria-pressed='true'] { background: var(--panel); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc-fill); }
 	.search { height: 34px; min-width: 0; width: 200px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--hair); background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; }
 	.search::placeholder { color: var(--muted); }
 
@@ -338,7 +361,7 @@
 	.split { display: grid; gap: 6px; }
 	.splitbar { display: flex; gap: 2px; height: 8px; }
 	.splitbar i { display: block; height: 100%; border-radius: 4px; }
-	.splitbar .p1 { background: var(--ink); }
+	.splitbar .p1 { background: var(--acc-fill); }
 	.splitbar .p2 { background: var(--cmp); }
 	.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; padding-top: 14px; border-top: 1px solid var(--hair); }
 	@media (max-width: 560px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -481,6 +504,95 @@
 	.range i { position: absolute; top: -3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--panel); }
 	.rangel { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+	/* ─── collections: what's waiting where, what was collected, period reports ─── */
+	.srcs { margin-top: 14px; border-top: 1px solid var(--base); }
+	.src { border-bottom: 1px solid var(--hair); }
+	.src summary { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding: 10px 0 9px; cursor: pointer; list-style: none; }
+	.src summary::-webkit-details-marker { display: none; }
+	.src summary::before { content: ''; width: 6px; height: 6px; margin-left: 1px; border-right: 1.5px solid var(--ink2); border-bottom: 1.5px solid var(--ink2); transform: rotate(-45deg); transition: transform 0.15s; }
+	.src[open] summary::before { transform: rotate(45deg); }
+	.src summary:hover .sn b { text-decoration: underline; text-decoration-color: var(--base); text-underline-offset: 3px; }
+	.src .sn { min-width: 0; }
+	.src .sn b { display: block; font-weight: 600; }
+	.src .sn small { display: block; font-size: 11.5px; color: var(--muted); }
+	.src .sv { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.src .sv small { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+	.src .inbar { grid-column: 2 / -1; margin-top: 7px; }
+	.src-d { padding: 0 0 14px 22px; }
+	.src-d .by { margin: 0 0 6px; font-size: 12px; color: var(--ink2); overflow-wrap: anywhere; }
+	.src-d .by a { font-weight: 600; }
+	.src-d table { font-size: 12.5px; }
+	.src-d td small { display: block; font-size: 11.5px; color: var(--muted); }
+	.src-d .note { margin: 8px 0 0; }
+	.held-w + .held-w { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair); }
+	.held-w .hw { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+	.held-w .hw b { font-weight: 600; }
+	.held-w .hw .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+	.held-w p { margin: 3px 0 0; font-size: 12px; color: var(--ink2); line-height: 1.55; }
+	.given + .given { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--base); }
+	.given .gh { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; }
+	.given .gh b { font-weight: 700; }
+	.given .gh span { font-size: 12px; color: var(--muted); }
+	.btn { height: 34px; padding: 0 12px; border-radius: 6px; background: var(--sunk); font-size: 13px; font-weight: 600; color: var(--ink2); white-space: nowrap; }
+	.btn:hover { color: var(--ink); }
+	.btn.done { color: var(--up); }
+	select.search { width: auto; max-width: 100%; }
+	input.search[type='date'] { width: 148px; }
+	.rpt-ctl { gap: 8px; }
+	.rpt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 2px 0 18px; }
+	.rpt-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+	.rpt-tabs button { flex: none; }
+	.seg button[aria-selected='true'] { background: var(--panel); color: var(--acc-ink); box-shadow: inset 0 0 0 1px var(--acc-fill); }
+	.rpt-bar .rpt-ctl:last-child { margin-left: auto; }
+	#rptPanel > .ph { margin: -16px -16px 18px; padding: 18px; align-items: center; border-radius: 4px 4px 0 0; background: var(--ribbon) right center / 100% 100% no-repeat, radial-gradient(ellipse 60% 140% at 100% 0, rgba(0, 191, 255, 0.16), transparent 70%), #0a0b12; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	#rptPanel > .ph h2 { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #fff; }
+	#rptPanel > .ph h2::before { content: ''; flex: none; width: 77px; height: 20px; background: #fff; -webkit-mask: var(--lockup) left center / contain no-repeat; mask: var(--lockup) left center / contain no-repeat; }
+	#rptPanel > .ph .sub { color: #9aa1b4; }
+	/* the password lock on the GitHub Pages view (?vault) */
+	.view.locked > :not(.vault-lock) { display: none !important; }
+	.vault-lock { width: 100%; max-width: 520px; margin: 24px auto 28px; padding: 0; overflow: hidden; }
+	.vault-lock .vl-err:empty { display: none; }
+	.vault-lock .vl-head { display: flex; align-items: center; gap: 12px; padding: 18px; background: var(--ribbon) right center / 100% 100% no-repeat, radial-gradient(ellipse 60% 140% at 100% 0, rgba(0, 191, 255, 0.16), transparent 70%), #0a0b12; color: #fff; }
+	.vault-lock .vl-head b { font-size: 16px; font-weight: 500; }
+	.vault-lock .vl-mark { flex: none; width: 77px; height: 20px; background: #fff; -webkit-mask: var(--lockup) left center / contain no-repeat; mask: var(--lockup) left center / contain no-repeat; }
+	.vault-lock form { display: grid; gap: 10px; padding: 18px; }
+	.vault-lock form p { margin: 0; }
+	.vault-lock .vl-l { font-size: 12.5px; font-weight: 600; color: var(--ink2); margin-bottom: -4px; }
+	.vault-lock .vl-row { display: flex; gap: 8px; }
+	.vault-lock .vl-row input { flex: 1; min-width: 0; width: auto; height: 40px; font-size: 15px; }
+	.vault-lock .vl-go { height: 40px; padding: 0 18px; background: var(--acc); color: #0a0b12; }
+	.vault-lock .vl-go:hover { color: #0a0b12; filter: brightness(1.08); }
+	.vault-lock .vl-go:disabled { opacity: 0.7; cursor: progress; }
+	.vault-lock .vl-keep { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink2); }
+	.vault-lock .vl-err { min-height: 1.2em; font-size: 13px; color: var(--down); }
+	.vault-lock .note { font-size: 12px; color: var(--muted); }
+	.rpt-state { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 4px; background: var(--sunk); font-size: 11.5px; font-weight: 600; color: var(--ink2); vertical-align: 4px; letter-spacing: 0; }
+	@media (max-width: 640px) { .rpt-bar .rpt-ctl:last-child { margin-left: 0; } }
+	.rpt-doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+	.rpt-doc h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; }
+	.rpt-title { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+	.rpt-meta { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+	.rpt-doc .facts { padding-top: 0; border-top: 0; }
+	.rpt-doc tr.sub td:first-child { padding-left: 14px; color: var(--ink2); }
+	.rpt-doc tr.grp td { font-weight: 700; }
+	.rpt-doc tr.grp:not(:first-child) td { border-top: 1px solid var(--base); }
+	.rpt-doc tr.grp td small { font-weight: 400; }
+	.rpt-doc tr.tot td { font-weight: 700; border-top: 1px solid var(--base); }
+	.rpt-doc td small, .rpt-doc th small { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+	.rpt-notes { margin: 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+	.rpt-notes li + li { margin-top: 3px; }
+	@media print {
+		@page { margin: 14mm; }
+		body.print-rpt { background: #fff; }
+		body.print-rpt .band, body.print-rpt #fx, body.print-rpt #tip, body.print-rpt footer, body.print-rpt main > .view > :not(#rptPanel), body.print-rpt .rpt-bar { display: none !important; }
+		body.print-rpt #rptPanel > .ph { margin: 0 0 18px; border-radius: 0; }
+		body.print-rpt main.wrap { max-width: none; padding: 0; }
+		body.print-rpt #rptPanel { border: 0; padding: 0; background: none; }
+		body.print-rpt .tw { overflow: visible; background: none; margin: 0; padding: 0; }
+		body.print-rpt .rpt-doc > section { break-inside: avoid; }
+		body.print-rpt details.tv > *:not(summary) { display: block; }
+	}
+
 	footer { padding: 4px 0 8px; font-size: 12px; color: var(--muted); }
 	footer p { margin: 0 0 6px; max-width: 900px; }
 	.err { padding: 14px 16px; border-radius: 6px; border: 1px solid var(--down); color: var(--ink); background: var(--panel); }
@@ -490,7 +602,7 @@
 <header class="band">
 	<div class="wrap">
 		<div class="band-row">
-			<div class="brand"><b>Pact</b><span>Markets</span></div>
+			<div class="brand"><i class="mark" role="img" aria-label="Pact"></i><span>Markets</span></div>
 			<div class="status" id="status"><span class="dot"></span><span class="lbl" id="statusLbl">Connecting</span></div>
 			<div class="px" id="pxBand" title="ALGO/USD, live from Binance (Coinbase as backup)">ALGO <b id="pxBandV">–</b><span class="chg" id="pxBandC"></span></div>
 			<button class="theme fxbtn" id="fxBtn" type="button" aria-pressed="true" aria-label="Sound and big-fee moments">
@@ -508,6 +620,8 @@
 			<button class="tab" role="tab" id="t-liq" aria-controls="v-liq" data-tab="liq">Liquidity</button>
 			<button class="tab" role="tab" id="t-tokens" aria-controls="v-tokens" data-tab="tokens">Tokens</button>
 			<button class="tab" role="tab" id="t-gap" aria-controls="v-gap" data-tab="gap">vs Tinyman</button>
+			<button class="tab" role="tab" id="t-col" aria-controls="v-col" data-tab="col" hidden>Treasury</button>
+			<button class="tab" role="tab" id="t-books" aria-controls="v-books" data-tab="books" hidden>Monthly books</button>
 		</nav>
 	</div>
 	<div class="ann" id="ann" aria-live="polite"><button class="ann-in" id="annIn" type="button" tabindex="-1"></button></div>
@@ -720,6 +834,64 @@
 		</div>
 	</section>
 
+	<!-- ─── Collections ─── -->
+	<section class="view" id="v-col" role="tabpanel" aria-labelledby="t-col" hidden>
+		<div class="panel" id="acctPanel" hidden>
+			<div class="ph"><h2>Pact accounts</h2><span class="sub" id="acctSub"></span></div>
+			<div class="rw-top"><div class="big tab-nums" id="acctFig">–</div><div class="note" id="acctNote"></div></div>
+			<div class="srcs" id="acctList"></div>
+			<p class="note" id="acctFoot" style="margin:12px 0 0"></p>
+		</div>
+		<div class="cols wide-left" style="align-items:start">
+			<div class="panel">
+				<div class="ph"><h2>Waiting to collect</h2><span class="sub" id="pendSub"></span></div>
+				<div class="rw-top"><div class="big tab-nums" id="pendFig">–</div><div class="note" id="pendNote"></div></div>
+				<div class="srcs" id="pendSrc"></div>
+				<p class="note" id="pendFoot" style="margin:12px 0 0"></p>
+			</div>
+			<div class="stack">
+				<div class="panel">
+					<div class="ph"><h2>Collected · last 30 days</h2><span class="sub" id="colSub"></span></div>
+					<div class="facts" id="colFacts" style="padding-top:0;border-top:0"></div>
+				</div>
+				<div class="panel" id="tradePanel" hidden>
+					<div class="ph"><h2>Given out</h2><span class="sub">What Pact accounts sent and got back, at today’s prices</span></div>
+					<div id="tradeList"></div>
+				</div>
+			</div>
+		</div>
+		<div class="panel" id="betweenPanel" hidden>
+			<div class="ph"><h2>Between Pact accounts</h2><span class="sub" id="betweenSub"></span></div>
+			<div class="tw"><table id="betweenTable"></table></div>
+		</div>
+		<div class="panel">
+			<div class="ph"><h2>Collections</h2><span class="sub" id="colListSub"></span></div>
+			<div class="tw"><table id="colTable"></table></div>
+			<button class="showall" id="colMore" type="button" hidden></button>
+		</div>
+	</section>
+
+	<!-- ─── Monthly books (local only, like Treasury: shown with ?treasury=) ─── -->
+	<section class="view" id="v-books" role="tabpanel" aria-labelledby="t-books" hidden>
+		<div class="panel" id="rptPanel">
+			<div class="ph"><h2>Monthly books</h2><span class="sub">One report per month, for the books · UTC+7 months</span></div>
+			<div class="rpt-bar">
+				<div class="seg rpt-tabs" id="rptTabs" role="tablist" aria-label="Month"></div>
+				<div class="toolbar rpt-ctl" id="rptOther" hidden>
+					<select class="search" id="rptPeriod" aria-label="Other dates"></select>
+					<span id="rptCustom" class="toolbar" style="gap:6px" hidden><input class="search" type="date" id="rptFrom" aria-label="From (first day)" /><span class="muted">to</span><input class="search" type="date" id="rptTo" aria-label="To (last day)" /></span>
+				</div>
+				<div class="toolbar rpt-ctl">
+					<button class="btn" id="rptPrint" type="button">Print or save PDF</button>
+					<button class="btn" id="rptJournal" type="button">Journal CSV</button>
+					<button class="btn" id="rptCsv" type="button">Daily CSV</button>
+					<button class="btn" id="rptCopy" type="button">Copy summary</button>
+				</div>
+			</div>
+			<div id="rpt"></div>
+		</div>
+	</section>
+
 	<footer id="foot"></footer>
 </main>
 <div id="tip" role="status" aria-live="off"></div>
@@ -732,6 +904,15 @@ const ALGOD = 'https://mainnet-api.algonode.cloud';
 const IDX = 'https://mainnet-idx.algonode.cloud';
 const CHAIN = 'algorand-mainnet';
 const DATA = 'https://raw.githubusercontent.com/HumbleShaman/PactMobileTracker/data/';
+/** The Treasury tab is local-only: it appears when the page is opened with ?treasury=<url of a
+ *  private treasury.json> (the local server on Andrew's PC does this). GitHub Pages never shows it. */
+const TREASURY_URL = new URLSearchParams(location.search).get('treasury');
+/** The same two tabs, password-locked, for the GitHub Pages view: open live.html with ?vault. The private
+ *  collector pushes treasury.json encrypted (AES-256-GCM, PBKDF2 key) to the repo's `vault` branch; the
+ *  browser decrypts it, and the password never leaves the page. ?vault=/path reads a same-origin file (tests). */
+const VAULT_PARAM = new URLSearchParams(location.search).get('vault');
+const VAULT_MODE = !TREASURY_URL && VAULT_PARAM != null;
+const VAULT_URL = VAULT_PARAM && /^\/[\w./-]+$/.test(VAULT_PARAM) ? VAULT_PARAM : 'https://raw.githubusercontent.com/HumbleShaman/PactMobileTracker/vault/treasury.enc.json';
 const MAX_SWAP_USD = 5e6; // mirrors collector/fees.mjs
 const POLL_MS = 5000;
 const REWARD_POLL_MS = 20000;
@@ -785,7 +966,7 @@ const S = {
 	rosterAll: false,
 	gapAll: false,
 	gapFilter: 'all',
-	sort: { roster: ['vol', -1], pools: ['vol', -1], gap: ['tmVol', -1], big: ['usd', -1], liqPools: ['gross', -1], liqEvents: ['t', -1], liqWallets: ['gross', -1] }
+	sort: { roster: ['vol', -1], pools: ['vol', -1], gap: ['tmVol', -1], big: ['usd', -1], liqPools: ['gross', -1], liqEvents: ['t', -1], liqWallets: ['gross', -1], col: ['t', -1] }
 };
 
 // Opened in a normal browser (not Scriptable): the "since you last checked" baseline lives in localStorage.
@@ -1069,7 +1250,7 @@ function renderMonth() {
 	bar[0].style.flex = String(Math.max(0.001, S.proto));
 	bar[1].style.flex = String(Math.max(0.001, lp));
 	$('splitLegend').innerHTML =
-		'<span class="k" style="--c:var(--ink)"><i class="sw"></i>Protocol <b class="tab-nums">' + usd(S.proto, 2) + '</b>&nbsp;· ' + pct(share, 0) + '</span>' +
+		'<span class="k" style="--c:var(--acc-fill)"><i class="sw"></i>Protocol <b class="tab-nums">' + usd(S.proto, 2) + '</b>&nbsp;· ' + pct(share, 0) + '</span>' +
 		'<span class="k" style="--c:var(--cmp)"><i class="sw"></i>Liquidity providers <b class="tab-nums">' + usd(lp, 2) + '</b></span>';
 	// Pace vs last month at the same point in the month.
 	const now = Date.now() / 1000, el = now - f.genesis;
@@ -2766,7 +2947,7 @@ function shareBlock(el, pact, tm, label) {
 	const s = pact + tm > 0 ? pact / (pact + tm) : 0;
 	el.innerHTML = '<div class="rw-top"><div class="pxbig">' + pct(s, 1) + '</div><div class="note">' + label + '</div></div>' +
 		'<div class="splitbar" style="height:10px;margin:12px 0 8px"><i class="p1" style="flex:' + Math.max(0.001, pact) + '"></i><i class="p2" style="flex:' + Math.max(0.001, tm) + '"></i></div>' +
-		'<div class="legend"><span class="k" style="--c:var(--ink)"><i class="sw"></i>Pact <b class="tab-nums">' + usd(pact) + '</b></span><span class="k" style="--c:var(--cmp)"><i class="sw"></i>Tinyman <b class="tab-nums">' + usd(tm) + '</b></span></div>';
+		'<div class="legend"><span class="k" style="--c:var(--acc-fill)"><i class="sw"></i>Pact <b class="tab-nums">' + usd(pact) + '</b></span><span class="k" style="--c:var(--cmp)"><i class="sw"></i>Tinyman <b class="tab-nums">' + usd(tm) + '</b></span></div>';
 }
 function renderGap() {
 	const m = S.market;
@@ -3233,6 +3414,836 @@ const LiveLiq = (() => {
 })();
 
 // ─── tabs & controls ───
+// ─── COLLECTIONS: what's waiting where, what was collected, period reports ───
+const SRC = [
+	{ k: 'cl', name: 'clMM pools', where: 'Protocol share of clMM swap fees, held in the Vault', by: 'collector', how: 'collect_fees' },
+	{ k: 'w', name: 'Weighted pools', where: 'Protocol share of weighted swap fees, held in the Vault', by: 'collector', how: 'collect_fees' },
+	{ k: 'cp', name: 'Classic and stable pools', where: 'Protocol fees inside each pool’s own account', by: 'treasury', how: 'WITHDRAWFEES' },
+	{ k: 'f', name: 'Farm fees', where: 'POW that v2 farms pay to run, held in the Vault', by: 'collector', how: 'collect_fees' },
+	{ k: 'ref', name: 'Haystack referral', where: 'A quarter of Haystack’s fee on swaps routed from pact.fi, in an escrow', by: 'referrer', how: 'claim' },
+	{ k: 'blk', name: 'Block rewards', where: 'ALGO the Vault earned proposing blocks', by: 'collector', how: 'collect_fees_and_dust' },
+	{ k: 'vo', name: 'Vault, other', where: 'Fees from other callers, and stray balances above reserves', by: 'collector', how: 'collect_fees_and_dust' }
+];
+const T = { data: null, err: null, open: new Set(), period: null, from: null, to: null, tradeAll: {} };
+/** Ledger columns (collector/treasury.mjs buildTreasury). */
+const LG = { d: 0, fees: 1, proto: 2, swaps: 3, vol: 4, cl: 5, w: 6, cp: 7, ss: 8, blk: 9, blocks: 10, ap: 11, ref: 12, refN: 13, farm: 14, farmUsd: 15, cV: 16, cB: 17, cC: 18, cR: 19, o: 20 };
+const tAsset = (id) => (T.data && T.data.assets[id]) || [String(id) === '0' ? 'ALGO' : 'ASA ' + id, String(id) === '0' ? 6 : null, null];
+function tokAmt(v) {
+	const a = Math.abs(v);
+	if (a >= 1e6) return num(v / 1e6, 2) + 'M';
+	if (a >= 1e4) return num(v / 1e3, 1) + 'K';
+	if (a >= 100) return num(v, 0);
+	if (a >= 1) return num(v, 2);
+	return a === 0 ? '0' : String(Number(v.toPrecision(2)));
+}
+const tHuman = (id, raw) => { const dec = tAsset(id)[1]; return dec == null ? raw : raw / Math.pow(10, dec); };
+const tAmt = (id, raw) => tokAmt(tHuman(id, raw)) + ' ' + esc(tAsset(id)[0]);
+const acctLink = (a, label) => (a ? '<a href="https://allo.info/account/' + a + '" target="_blank" rel="noopener" title="' + a + '">' + esc(label || short(a)) + '</a>' : '?');
+const txLink = (id) => '<a href="https://allo.info/tx/' + id + '" target="_blank" rel="noopener" title="Open on allo.info">' + esc(id.slice(0, 6)) + '…</a>';
+function tPool(id) {
+	const p = T.data && T.data.pools[id];
+	if (!p) return { name: 'Pool ' + id, sub: '' };
+	return { name: pairOf(tAsset(p[0])[0], tAsset(p[1])[0]), sub: [p[2] != null ? feeTier(p[2]) : '', p[3] ? TYPE[p[3]] : ''].filter(Boolean).join(' ') };
+}
+/** Pool labels for a list, with the app id's last digits where two pools share a name. */
+function poolLabels(ids) {
+	const ps = ids.map(tPool), n = {};
+	for (const p of ps) n[p.name + p.sub] = (n[p.name + p.sub] || 0) + 1;
+	return ps.map((p, i) => (n[p.name + p.sub] > 1 ? { name: p.name, sub: (p.sub ? p.sub + ' · ' : '') + '#' + String(ids[i]).slice(-4) } : p));
+}
+const localDay = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 1000 - tz() : null; };
+const isoDay = (t) => { const p = loc(t); return p.y + '-' + String(p.m + 1).padStart(2, '0') + '-' + String(p.d).padStart(2, '0'); };
+const fullDay = (t) => { const p = loc(t); return MON[p.m] + ' ' + p.d + ', ' + p.y; };
+
+// ─── Pact accounts: holdings by role, the trading account's funding, moves between accounts ───
+const ROLE = { treasury: 'Treasury', liquidity: 'Liquidity', trading: 'Trading', fees: 'Fee wallet', ops: 'Ops', outside: 'Outside' };
+const ROLE_ORDER = ['treasury', 'liquidity', 'trading', 'fees', 'ops'];
+const acctOf = (addr) => (T.data && T.data.accounts && T.data.accounts.list.find((a) => a.addr === addr)) || null;
+const acctLabel = (addr) => { const n = T.data && T.data.accounts && T.data.accounts.names && T.data.accounts.names[addr]; const a = acctOf(addr); return n ? n[0] : a ? a.label : short(addr); };
+function lpPool(asset) { const A = T.data && T.data.accounts; return A && A.lp ? A.lp[asset] : null; }
+function holdItem(it) {
+	const kind = it[0], v = it[it.length - 1];
+	if (kind === 'tok') return { what: '<b>' + esc(tAsset(it[1])[0]) + '</b>', amt: tokAmt(tHuman(it[1], it[2])), v };
+	if (kind === 'cl') {
+		const p = tPool(it[1]);
+		return { what: '<b>' + esc(p.name) + '</b> <span class="tag">clMM</span>' + (it[6] ? '' : ' <span class="tag">out of range</span>') + '<small>' + esc(p.sub) + '</small>', amt: [it[3] ? tAmt(it[2], it[3]) : '', it[5] ? tAmt(it[4], it[5]) : ''].filter(Boolean).join(' + '), v };
+	}
+	if (kind === 'lp') { const p = tPool(it[1]); return { what: '<b>' + esc(p.name) + '</b> <span class="tag">LP tokens</span><small>' + esc(p.sub) + '</small>', amt: '', v }; }
+	if (kind === 'loan') {
+		const coll = it[2].map((x) => tAmt(x[0], x[1])).join(' + '), debt = it[3].map((x) => tAmt(x[0], x[1])).join(' + ');
+		const ltv = it[4] > 0 ? ' · ' + pct(it[5] / it[4], 0) + ' loan-to-value' : '';
+		return { what: '<b>Folks Finance loan</b> <span class="tag">net</span><small>' + coll + ' collateral (' + usd(it[4]) + ') − ' + debt + ' owed (' + usd(it[5]) + ')' + ltv + '</small>', amt: '', v };
+	}
+	if (kind === 'farm') {
+		const parts = it[2].map((x) => { const pool = lpPool(x[0]); return pool ? tPool(pool).name + ' LP' : tAmt(x[0], x[1]); });
+		return { what: '<b>' + esc(parts.join(', ')) + '</b> <span class="tag">farm stake</span><small>v2 farm ' + esc(String(it[1])) + '</small>', amt: '', v };
+	}
+	return { what: esc(kind), amt: '', v };
+}
+function renderAccounts(t) {
+	const A = t.accounts;
+	$('acctPanel').hidden = !A;
+	if (!A) return;
+	const list = A.list.slice().sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) || b.total - a.total);
+	const total = list.reduce((s, a) => s + a.total, 0);
+	const top = Math.max.apply(null, list.map((a) => a.total).concat([1]));
+	const own = {};
+	for (const a of list) for (const [id, o] of Object.entries(a.own || {})) { const r = own[id] || (own[id] = [0, 0]); r[0] += o[0]; r[1] += o[1]; }
+	// Earned but not swept into any wallet yet (block rewards in the Vault, pool fees, referral escrow).
+	const waiting = SRC.map((x) => [x, t.pending[x.k]]).filter((x) => x[1] && x[1].usd >= 0.005);
+	const wTotal = waiting.reduce((a, x) => a + x[1].usd, 0);
+	$('acctFig').textContent = usd(total + wTotal, 0);
+	$('acctSub').textContent = 'At today’s prices · read ' + ago(A.at) + ' ago';
+	$('acctNote').innerHTML = usd(total, 0) + ' in Pact wallets + ' + usd(wTotal, 0) + ' earned, not collected yet' +
+		Object.entries(own).map(([id, o]) => '; plus ' + tAmt(id, o[0]) + ' held, ≈ ' + usd(o[1]) + ' at market, not in the total').join('');
+	const liq = (a) => a.lp + a.cl + a.farm;
+	$('acctList').innerHTML = list.map((a) => {
+		const key = 'a:' + a.addr;
+		const ncl = a.items.filter((i) => i[0] === 'cl').length, nf = a.items.filter((i) => i[0] === 'farm').length;
+		const sub = [usd(a.tok) + ' in tokens', liq(a) > 0.5 ? usd(liq(a)) + ' in Pact liquidity' : '', Math.abs(a.loan || 0) > 0.5 ? usd(a.loan) + ' net in loans' : ''].filter(Boolean).join(' · ');
+		const rows = a.items.slice(0, 20).map(holdItem);
+		const ownRows = Object.entries(a.own || {}).map(([id, o]) => '<tr><td><b>' + esc(tAsset(id)[0]) + '</b> <span class="tag">own token</span><small>not in the total</small></td><td class="n">' + tokAmt(tHuman(id, o[0])) + '</td><td class="n muted">≈ ' + usd(o[1]) + '</td></tr>').join('');
+		const notes = [];
+		if (a.items.length > 20) notes.push(num(a.items.length - 20) + ' more of $1 or more');
+		if (a.small[0]) notes.push(num(a.small[0]) + ' holdings under $1 add ' + usd(a.small[1], 2));
+		if (a.unpriced) notes.push(num(a.unpriced) + ' tokens have no price and aren’t counted');
+		return '<details class="src" data-k="' + key + '"' + (T.open.has(key) ? ' open' : '') + '><summary>' +
+			'<span class="sn"><b>' + esc(a.label) + ' <span class="tag">' + esc(ROLE[a.role] || a.role) + '</span></b><small>' + esc(short(a.addr)) + (ncl ? ' · ' + ncl + ' clMM position' + (ncl > 1 ? 's' : '') : '') + (nf ? ' · ' + nf + ' farm stake' + (nf > 1 ? 's' : '') : '') + '</small></span>' +
+			'<span class="sv">' + usd(a.total, 0) + '<small>' + sub + '</small></span>' +
+			'<span class="inbar"><i style="width:' + Math.max(0.5, (a.total / top) * 100).toFixed(1) + '%"></i></span></summary>' +
+			'<div class="src-d"><p class="by">' + acctLink(a.addr, a.addr) + '</p>' +
+			(rows.length || ownRows ? '<div class="tw"><table><thead><tr><th>Holding</th><th class="n">Amount</th><th class="n">Value</th></tr></thead><tbody>' + rows.map((r) => '<tr><td>' + r.what + '</td><td class="n">' + r.amt + '</td><td class="n">' + usd(r.v, 2) + '</td></tr>').join('') + ownRows + '</tbody></table></div>' : '') +
+			(notes.length ? '<p class="note">' + notes.join(' · ') + '.</p>' : '') + '</div></details>';
+	}).join('') + (wTotal > 0 ? (() => {
+		const blk = t.pending.blk && t.pending.blk.items[0];
+		const key = 'a:waiting';
+		return '<details class="src" data-k="' + key + '"' + (T.open.has(key) ? ' open' : '') + '><summary>' +
+			'<span class="sn"><b>Earned, not collected yet <span class="tag">Unclaimed</span></b><small>In the Vault, the pools and the referral escrow' + (blk ? ' · ' + num(tHuman(0, blk[1]), 0) + ' ALGO of block rewards' : '') + '</small></span>' +
+			'<span class="sv">' + usd(wTotal, 0) + '<small>no wallet holds it yet</small></span>' +
+			'<span class="inbar"><i style="width:' + Math.max(0.5, (wTotal / top) * 100).toFixed(1) + '%"></i></span></summary>' +
+			'<div class="src-d"><div class="tw"><table><thead><tr><th>Where it waits</th><th class="n">Value</th></tr></thead><tbody>' +
+			waiting.map(([x, d]) => '<tr><td><b>' + esc(x.name) + '</b><small>' + esc(x.where) + '</small></td><td class="n">' + usd(d.usd, 2) + '</td></tr>').join('') +
+			'</tbody></table></div><p class="note"><a href="#pendSrc" data-jump="pendSrc">Who collects each, and the details ↓</a></p></div></details>';
+	})() : '');
+	$('acctList').querySelectorAll('details').forEach((el) => el.addEventListener('toggle', () => { if (el.open) T.open.add(el.dataset.k); else T.open.delete(el.dataset.k); }));
+	$('acctList').querySelectorAll('[data-jump]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); $(a.dataset.jump).scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); }));
+	$('acctFoot').textContent = 'Pact liquidity is clMM positions (decoded from the pools’ position boxes with the same math pact.fi uses), classic and weighted LP tokens at the pool’s TVL, and v2 farm stakes. Folks Finance loans count as collateral minus what’s owed, with interest to date. Unharvested farm rewards and other protocols’ positions aren’t counted.';
+}
+
+function renderTrading(t) {
+	const A = t.accounts;
+	const recs = A && A.recon ? Object.entries(A.recon) : [];
+	$('tradePanel').hidden = !recs.length;
+	if (!recs.length) return;
+	T.tradeAll = T.tradeAll || {};
+	$('tradeList').innerHTML = recs.sort((x, y) => (x[1].role === 'trading' ? -1 : 1) - (y[1].role === 'trading' ? -1 : 1)).map(([addr, r]) => {
+		const out = r.role === 'outside';
+		const res = out ? null : r.now + r.back - r.given;
+		const facts = fact('Given by Pact accounts', usd(r.given, 0)) + fact('Handed back', usd(r.back, 0)) +
+			(out ? '' : fact('Holds now', usd(r.now, 0), 'wallet, clMM, loans') + fact('Result', (res >= 0 ? '+' : '−') + usd(Math.abs(res), 0), r.given > 0 ? (res >= 0 ? '+' : '−') + pct(Math.abs(res) / r.given, 1) + ' on what it was given' : '', res >= 0 ? 'up' : 'down'));
+		const rows = r.rows.map((x) => ({ a: x[0], given: x[1], back: x[2], now: x[3], nu: x[6] || 0, gu: x[4] || 0 }));
+		const all = T.tradeAll[addr];
+		const head = '<thead><tr><th>Asset</th><th class="n">Given</th><th class="n">Back</th>' + (out ? '<th class="n">Value given</th>' : '<th class="n">Holds now</th><th class="n opt">Now worth</th>') + '</tr></thead>';
+		const body = rows.slice(0, all ? 60 : 6).map((x) => '<tr><td><b>' + esc(tAsset(x.a)[0]) + '</b></td><td class="n">' + (x.given ? tokAmt(tHuman(x.a, x.given)) : '–') + '</td><td class="n">' + (x.back ? tokAmt(tHuman(x.a, x.back)) : '–') + '</td>' +
+			(out ? '<td class="n">' + usd(x.gu, 0) + '</td>' : '<td class="n">' + (x.now ? tokAmt(tHuman(x.a, x.now)) : '–') + '</td><td class="n opt">' + usd(x.nu, 2) + '</td>') + '</tr>').join('');
+		const fx = A.xfer.filter((x) => x[1] === addr || x[2] === addr).slice().reverse();
+		const xf = '<details class="tv"><summary>Each transfer in or out (' + num(fx.length) + ')</summary><div class="tw"><table><thead><tr><th>When</th><th>From → to</th><th class="n">Amount</th><th class="n">Value then</th></tr></thead><tbody>' +
+			fx.slice(0, 80).map((x) => '<tr><td class="tab-nums" style="white-space:nowrap">' + dayLabel(x[0]) + ' ' + hhmm(x[0]) + '</td><td>' + esc(acctLabel(x[1])) + ' → ' + esc(acctLabel(x[2])) + '</td><td class="n">' + tAmt(x[3], x[4]) + '</td><td class="n">' + usd(x[5] || 0, 2) + '</td></tr>').join('') + '</tbody></table></div></details>';
+		const note = out ? 'Not a Pact account: its own holdings aren’t shown or counted. Only what Pact accounts sent it and what came back.' : 'Price moves don’t count as trading results here. Tokens with no price are left out.';
+		return '<div class="given"><div class="gh"><b>' + esc(acctLabel(addr)) + ' <span class="tag">' + esc(ROLE[r.role] || r.role) + '</span></b><span>' + acctLink(addr) + ' · since ' + dayLabel(r.firstFunding || r.from) + '</span></div>' +
+			'<div class="facts" style="padding-top:0;border-top:0">' + facts + '</div><p class="note" style="margin:10px 0">' + note + '</p>' +
+			'<div class="tw"><table>' + head + '<tbody>' + body + '</tbody></table></div>' + (rows.length > 6 ? '<button class="showall" type="button" data-more="' + addr + '">' + (all ? 'Show top 6' : 'Show all ' + rows.length + ' assets') + '</button>' : '') + xf + '</div>';
+	}).join('');
+	$('tradeList').onclick = (e) => { const b = e.target.closest('[data-more]'); if (!b) return; T.tradeAll[b.dataset.more] = !T.tradeAll[b.dataset.more]; renderTrading(t); };
+}
+
+function renderBetween(t) {
+	const A = t.accounts;
+	$('betweenPanel').hidden = !A;
+	if (!A) return;
+	const since = A.xfer.length ? A.xfer[0][0] : t.tracking;
+	const by = new Map();
+	for (const x of A.xfer) {
+		const k = x[1] + '>' + x[2];
+		const r = by.get(k) || { from: x[1], to: x[2], usd: 0, n: 0, last: 0 };
+		r.usd += x[5] || 0;
+		r.n++;
+		r.last = Math.max(r.last, x[0]);
+		by.set(k, r);
+	}
+	const rows = [...by.values()].sort((a, b) => b.usd - a.usd);
+	const top = Math.max.apply(null, rows.map((r) => r.usd).concat([1]));
+	$('betweenSub').textContent = num(A.xfer.length) + ' transfers since ' + dayLabel(since) + ' · valued when they happened';
+	$('betweenTable').innerHTML = '<thead><tr><th>From → to</th><th class="n">Transfers</th><th class="n opt">Last</th><th class="n">Value</th></tr></thead><tbody>' +
+		rows.map((r) => '<tr><td><b>' + esc(acctLabel(r.from)) + '</b> → <b>' + esc(acctLabel(r.to)) + '</b><div class="inbar"><i style="width:' + Math.max(1, (r.usd / top) * 100).toFixed(1) + '%"></i></div></td><td class="n">' + num(r.n) + '</td><td class="n opt">' + dayLabel(r.last) + '</td><td class="n">' + usd(r.usd, 0) + '</td></tr>').join('') + '</tbody>';
+}
+
+function renderCol() {
+	const t = T.data;
+	if (!t) {
+		$('pendFig').textContent = '–';
+		$('pendSub').textContent = T.err ? 'Collections data isn’t published yet (' + T.err + '). The collector adds it on its next run.' : 'Loading…';
+		return;
+	}
+	renderAccounts(t);
+	renderPending(t);
+	renderCollected(t);
+	renderTrading(t);
+	renderBetween(t);
+	renderColList(t);
+}
+/** The Monthly books tab: the report, once the private treasury.json has loaded. */
+function renderBooks() {
+	if (!T.data) {
+		$('rpt').innerHTML = '<div class="empty">' + (T.err ? 'Treasury data isn’t available yet (' + esc(T.err) + ').' : 'Loading…') + '</div>';
+		return;
+	}
+	renderReport();
+}
+
+function srcDetail(t, s) {
+	const d = s.d;
+	const by = s.by === 'treasury'
+		? 'Anyone can sweep a pool with <b>WITHDRAWFEES</b>; it pays the pool’s treasury ' + acctLink(t.addr.treasury[0]) + '.'
+		: s.by === 'referrer'
+			? 'Held by escrow ' + acctLink(t.addr.escrow) + '; only the referrer ' + acctLink(t.addr.referrer) + ' can claim it (hay.app → Rewards).'
+			: 'The Vault’s fee collector ' + acctLink(t.addr.collector) + ' takes it with <b>' + s.how + '</b>.';
+	let rows;
+	if (s.k === 'cp') {
+		const labels = poolLabels(d.items.slice(0, 15).map((r) => r[0]));
+		rows = '<thead><tr><th>Pool</th><th class="n">Waiting</th><th class="n">Value</th></tr></thead><tbody>' + d.items.slice(0, 15).map((r, i) => {
+			const p = labels[i];
+			const amt = [r[3] ? tAmt(r[2], r[3]) : '', r[5] ? tAmt(r[4], r[5]) : ''].filter(Boolean).join(' + ');
+			return '<tr><td><div class="who"><span class="t"><b>' + esc(p.name) + '</b><small>' + esc([p.sub || TYPE[r[1]] || '', r[6] ? 'online: includes block rewards' : ''].filter(Boolean).join(' · ')) + '</small></span></div></td><td class="n">' + amt + '</td><td class="n">' + usd(r[7], 2) + '</td></tr>';
+		}).join('') + '</tbody>';
+	} else {
+		rows = '<thead><tr><th>Asset</th><th class="n">Amount</th><th class="n">Value</th></tr></thead><tbody>' + d.items.slice(0, 15).map((r) => '<tr><td><b>' + esc(tAsset(r[0])[0]) + '</b></td><td class="n">' + tokAmt(tHuman(r[0], r[1])) + '</td><td class="n">' + usd(r[2], 2) + '</td></tr>').join('') + '</tbody>';
+	}
+	const more = [];
+	const listed = Math.min(15, d.items.length);
+	if (d.items.length > listed) more.push(num(d.items.length - listed) + ' more of $1 or more, ' + usd(d.items.slice(listed).reduce((a, r) => a + r[r.length - 1], 0), 2));
+	if (d.small[0]) more.push(num(d.small[0]) + (s.k === 'cp' ? ' pools' : ' assets') + ' under $1 add ' + usd(d.small[1], 2));
+	if (d.unpriced) more.push(num(d.unpriced) + (d.unpriced === 1 ? ' asset has' : ' assets have') + ' no price and isn’t counted');
+	return '<p class="by">' + by + '</p>' + (d.items.length ? '<div class="tw"><table>' + rows + '</table></div>' : '') + (more.length ? '<p class="note">' + more.join(' · ') + '.</p>' : '');
+}
+
+function renderPending(t) {
+	const list = SRC.map((s) => Object.assign({ d: t.pending[s.k] }, s)).filter((s) => s.d && (s.d.usd >= 0.005 || s.d.items.length));
+	const total = list.reduce((a, s) => a + s.d.usd, 0);
+	const top = Math.max.apply(null, list.map((s) => s.d.usd).concat([0.01]));
+	$('pendFig').textContent = usd(total, 2);
+	$('pendSub').textContent = 'At today’s prices · read ' + ago(Math.min(t.at.vault || t.updatedAt, t.at.referral || t.updatedAt)) + ' ago';
+	const biggest = list.slice().sort((a, b) => b.d.usd - a.d.usd)[0];
+	$('pendNote').textContent = list.length ? 'across ' + list.length + ' places' + (biggest && total > 0 ? '; ' + biggest.name + ' ' + pct(biggest.d.usd / total, 0) : '') : '';
+	const blkAlgo = (t.pending.blk && t.pending.blk.items[0]) ? tHuman(0, t.pending.blk.items[0][1]) : 0;
+	$('pendSrc').innerHTML = list.map((s) => {
+		const d = s.d;
+		let sub = '';
+		if (s.k === 'blk' && blkAlgo) sub = num(blkAlgo, 0) + ' ALGO';
+		else if (s.k === 'f' && d.items.length) sub = d.items.map((r) => tAmt(r[0], r[1])).slice(0, 1).join('');
+		else if (s.k === 'cp') sub = num(d.items.length + d.small[0]) + ' pools';
+		else if (d.items.length + d.small[0] > 1) sub = num(d.items.length + d.small[0]) + ' assets';
+		return '<details class="src" data-k="' + s.k + '"' + (T.open.has(s.k) ? ' open' : '') + '><summary>' +
+			'<span class="sn"><b>' + esc(s.name) + '</b><small>' + esc(s.where) + '</small></span>' +
+			'<span class="sv">' + usd(d.usd, 2) + (sub ? '<small>' + sub + '</small>' : '') + '</span>' +
+			'<span class="inbar"><i style="width:' + Math.max(0.5, (d.usd / top) * 100).toFixed(1) + '%"></i></span>' +
+			'</summary><div class="src-d">' + srcDetail(t, s) + '</div></details>';
+	}).join('') || '<div class="empty">Nothing waiting.</div>';
+	$('pendSrc').querySelectorAll('details').forEach((el) => el.addEventListener('toggle', () => { if (el.open) T.open.add(el.dataset.k); else T.open.delete(el.dataset.k); }));
+	const notes = ['Classic and stable pools are re-read in a rolling pass (about every 30 minutes); the Vault and the referral escrow every 15 minutes or sooner.', 'Amounts under $1 count toward each total but aren’t listed.'];
+	if (t.at.replaying) notes.unshift('<b>Still replaying the Vault’s history</b> (up to ' + fullDay(t.at.vaultTally) + ') to split its fees by pool type and farm; until it finishes, part of the Vault’s fees shows under “Vault, other”.');
+	$('pendFoot').innerHTML = notes.join(' ');
+}
+
+function renderCollected(t) {
+	const today = dayStartS(Date.now() / 1000), from = today - 29 * 86400;
+	const z = [0, 0, 0, 0], all = [0, 0, 0, 0];
+	for (const r of t.ledger) {
+		const v = [r[LG.cV], r[LG.cB], r[LG.cC], r[LG.cR]];
+		for (let i = 0; i < 4; i++) { all[i] += v[i]; if (r[0] >= from) z[i] += v[i]; }
+	}
+	const sum = (a) => a.reduce((x, y) => x + y, 0);
+	$('colSub').textContent = usd(sum(z), 2) + ' · since ' + dayLabel(t.tracking) + ': ' + usd(sum(all), 0);
+	$('colFacts').innerHTML = fact('Vault fees', usd(z[0], 2), 'clMM, weighted, farms') + fact('Block rewards', usd(z[1], 2), 'swept from the Vault') + fact('Classic pools', usd(z[2], 2), 'WITHDRAWFEES') + fact('Haystack referral', usd(z[3], 2), 'claimed');
+}
+
+/** Collections grouped by transaction: [{t, tx, kinds:Set, parts:[[asset, raw, usd]], usd}] */
+function colGroups(t, from, to) {
+	const by = new Map();
+	for (const c of t.col) {
+		if (c[0] < from || c[0] >= to) continue;
+		const g = by.get(c[2]) || { t: c[0], tx: c[2], kinds: new Set(), parts: new Map(), usd: 0 };
+		g.kinds.add(c[1]);
+		const p = g.parts.get(c[3]) || [c[3], 0, 0, false];
+		p[1] += c[4];
+		p[2] += c[5] || 0;
+		if (c[5] == null) p[3] = true; // no price when recorded
+		g.parts.set(c[3], p);
+		g.usd += c[5] || 0;
+		by.set(c[2], g);
+	}
+	return [...by.values()];
+}
+function colWhat(kinds) {
+	if (kinds.has('cp')) return 'Classic pool';
+	if (kinds.has('ref')) return 'Haystack referral';
+	const v = [['cl', 'clMM'], ['w', 'weighted'], ['f', 'farm fees'], ['vo', 'other'], ['blk', 'block rewards']].filter(([k]) => kinds.has(k)).map(([, n]) => n);
+	return 'Vault' + (v.length ? ' · ' + v.join(', ') : '');
+}
+function renderColList(t) {
+	const rows = colGroups(t, 0, Infinity).map((g) => ({ t: g.t, what: colWhat(g.kinds), usd: g.usd, tx: g.tx, assets: [...g.parts.values()].sort((a, b) => b[2] - a[2]) }));
+	$('colListSub').textContent = rows.length ? num(rows.length) + ' since ' + dayLabel(Math.min.apply(null, rows.map((r) => r.t))) + ' · under $0.50 counted in totals only' : '';
+	const n = table($('colTable'), 'col', [
+		{ k: 't', label: 'When', fmt: (r) => '<span class="tab-nums" style="white-space:nowrap">' + dayLabel(r.t) + ' · ' + hhmm(r.t) + '</span><small class="phone-only">' + esc(r.what) + '</small>' },
+		{ k: 'what', label: 'What', opt: 1, fmt: (r) => esc(r.what) },
+		{ k: 'n', label: 'Assets', sortable: false, fmt: (r) => r.assets.slice(0, 3).map((p) => tAmt(p[0], p[1])).join(', ') + (r.assets.length > 3 ? ' <span class="muted">+' + (r.assets.length - 3) + '</span>' : '') },
+		{ k: 'usd', label: 'Value', n: 1, fmt: (r) => usd(r.usd, 2) },
+		{ k: 'tx', label: 'Tx', sortable: false, opt: 1, fmt: (r) => txLink(r.tx) }
+	], rows, T.colAll ? 0 : 12);
+	moreBtn($('colMore'), n, 12, T.colAll, 'collections', () => { T.colAll = !T.colAll; renderColList(t); });
+}
+
+// ─── report ───
+function rptMonths(t) {
+	const out = [], now = Date.now() / 1000;
+	for (let m = monthStart(t.tracking); m <= now; m = nextMonthStart(m)) out.push(m);
+	return out.reverse();
+}
+const monthLabel = (m) => MONTH_NAMES[loc(m).m] + ' ' + loc(m).y;
+function rptRange(t) {
+	const now = Date.now() / 1000, today = dayStartS(now), first = dayStartS(t.tracking);
+	const v = T.period || 'm:' + monthStart(now);
+	if (v.startsWith('m:')) {
+		const m = Number(v.slice(2)), end = nextMonthStart(m);
+		const from = Math.max(m, first), to = Math.min(end, today + 86400);
+		return { from, to, month: m, label: monthLabel(m) + (end > now ? ' so far' : ''), partial: end > now };
+	}
+	if (v === '30d' || v === '7d') {
+		const n = v === '30d' ? 30 : 7;
+		return { from: Math.max(first, today - (n - 1) * 86400), to: today + 86400, label: 'Last ' + n + ' days' };
+	}
+	let a = T.from != null ? T.from : today - 6 * 86400, b = T.to != null ? T.to : today;
+	if (b < a) [a, b] = [b, a];
+	a = Math.min(Math.max(a, first), today);
+	b = Math.min(Math.max(b, first), today);
+	return { from: a, to: b + 86400, label: dayLabel(a) + ' – ' + dayLabel(b), custom: true };
+}
+/** The period before: the previous month (same number of days while this month is running), else the same length just before. */
+function rptPrev(t, R) {
+	const first = dayStartS(t.tracking);
+	let from, to;
+	if (R.month != null) {
+		const pm = monthStart(R.month - 1);
+		from = pm;
+		to = R.partial ? Math.min(R.month, pm + (R.to - R.from)) : R.month;
+	} else {
+		to = R.from;
+		from = R.from - (R.to - R.from);
+	}
+	if (from < first || to <= from) return null; // before tracking began: nothing fair to compare with
+	return { from, to, label: R.month != null && !R.partial ? monthLabel(from) : dayLabel(from) + '–' + dayLabel(to - 86400) };
+}
+function rptSum(t, from, to) {
+	const z = { days: 0, fees: 0, proto: 0, swaps: 0, vol: 0, ty: { cl: 0, w: 0, cp: 0, ss: 0, o: 0 }, tyDays: 0, tyFrom: null, untyped: 0, blk: 0, blocks: 0, blkUsd: 0, ref: 0, refN: 0, farm: 0, farmUsd: 0, cV: 0, cB: 0, cC: 0, cR: 0, daily: [] };
+	let lastPx = null;
+	for (const r of t.ledger) if (r[LG.ap]) lastPx = r[LG.ap];
+	for (const r of t.ledger) {
+		if (r[0] < from || r[0] >= to) continue;
+		z.days++;
+		z.fees += r[LG.fees]; z.proto += r[LG.proto]; z.swaps += r[LG.swaps]; z.vol += r[LG.vol];
+		// The by-type split comes from the market buckets, which can run a few % short of the
+		// fee counter: use it for shares and scale them to the day's protocol total.
+		const tsum = r[LG.cl] == null ? 0 : ['cl', 'w', 'cp', 'ss', 'o'].reduce((a, k) => a + (r[LG[k]] || 0), 0);
+		if (tsum > 0) {
+			z.tyDays++;
+			if (z.tyFrom == null) z.tyFrom = r[0];
+			for (const k of ['cl', 'w', 'cp', 'ss', 'o']) z.ty[k] += ((r[LG[k]] || 0) / tsum) * r[LG.proto];
+		} else z.untyped += r[LG.proto];
+		const px = r[LG.ap] || lastPx || AlgoPrice.price() || S.feed.algoUsd || 0;
+		const bu = r[LG.blk] * px;
+		z.blk += r[LG.blk]; z.blocks += r[LG.blocks]; z.blkUsd += bu;
+		z.ref += r[LG.ref]; z.refN += r[LG.refN]; z.farm += r[LG.farm]; z.farmUsd += r[LG.farmUsd];
+		z.cV += r[LG.cV]; z.cB += r[LG.cB]; z.cC += r[LG.cC]; z.cR += r[LG.cR];
+		z.daily.push({ d: r[0], proto: r[LG.proto], blk: bu, ref: r[LG.ref], farm: r[LG.farmUsd], rev: r[LG.proto] + bu + r[LG.ref] + r[LG.farmUsd] });
+	}
+	z.swapUsd = z.proto + z.ref; // Pact's share of swap fees, Haystack's referral share included
+	z.rev = z.swapUsd + z.blkUsd + z.farmUsd;
+	z.col = z.cV + z.cB + z.cC + z.cR;
+	return z;
+}
+/** Latest "waiting" snapshot inside [from, to). */
+function rptPend(t, from, to) {
+	let best = null;
+	for (const k of Object.keys(t.pend || {})) { const d = Number(k); if (d >= from && d < to && (best == null || d > best)) best = d; }
+	if (best == null) return null;
+	const p = t.pend[best];
+	return { d: best, p, total: Object.values(p).reduce((a, b) => a + b, 0) };
+}
+function rptTops(t, from, to) {
+	const by = new Map();
+	let first = null;
+	for (const [k, rows] of Object.entries(t.tops || {})) {
+		const d = Number(k);
+		if (d < from || d >= to) continue;
+		if (first == null || d < first) first = d;
+		for (const r of rows) { const x = by.get(r[0]) || [r[0], 0, 0, 0]; x[1] += r[1]; x[2] += r[2]; x[3] += r[3]; by.set(r[0], x); }
+	}
+	const out = [...by.values()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+	out.first = first;
+	return out;
+}
+const dlt = (a, b) => (b > 0 ? '<span class="' + (a >= b ? 'up' : 'down') + '">' + signPct(a / b - 1) + '</span>' : '');
+/** Monthly books get their own tabs from this month on; earlier days (Sep 28–30) are under Other dates. */
+const BOOKS_FROM = '2026-10-01';
+const booksFrom = () => localDay(BOOKS_FROM);
+const isBookTab = (v) => typeof v === 'string' && v.startsWith('m:') && Number(v.slice(2)) >= booksFrom();
+function syncRptCtl(t) {
+	const now = Date.now() / 1000;
+	const want = T.period || 'm:' + monthStart(now);
+	const onTab = isBookTab(want);
+	const tabs = rptMonths(t).filter((m) => m >= booksFrom()).reverse().map((m) => ['m:' + m, MON[loc(m).m] + ' ' + loc(m).y + (nextMonthStart(m) > now ? ' · so far' : '')]).concat([['other', 'Other dates']]);
+	const th = tabs.map(([v, l]) => { const on = v === want || (v === 'other' && !onTab); return '<button type="button" role="tab" data-v="' + v + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '">' + esc(l) + '</button>'; }).join('');
+	if ($('rptTabs').dataset.h !== th) { $('rptTabs').innerHTML = th; $('rptTabs').dataset.h = th; }
+	$('rptOther').hidden = onTab;
+	const sel = $('rptPeriod');
+	const first = dayStartS(t.tracking);
+	const opts = rptMonths(t).filter((m) => m < booksFrom()).map((m) => ['m:' + m, monthLabel(m) + (m < first ? ' (from ' + dayLabel(first) + ')' : '')]).concat([['30d', 'Last 30 days'], ['7d', 'Last 7 days'], ['custom', 'Custom dates…']]);
+	const html = opts.map((o) => '<option value="' + o[0] + '"' + (o[0] === want ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('');
+	if (sel.dataset.h !== html) { sel.innerHTML = html; sel.dataset.h = html; }
+	if (!onTab) sel.value = want;
+	$('rptCustom').hidden = want !== 'custom';
+	if (want === 'custom') {
+		const R = rptRange(t);
+		$('rptFrom').value = isoDay(R.from);
+		$('rptTo').value = isoDay(R.to - 86400);
+		$('rptFrom').min = $('rptTo').min = isoDay(t.tracking);
+		$('rptFrom').max = $('rptTo').max = isoDay(Date.now() / 1000);
+	}
+	$('rptPrint').hidden = $('rptCsv').hidden = $('rptJournal').hidden = !standalone; // the Scriptable view can't print or save files
+}
+/** Where a collection lands: Vault fees and block rewards → the fee collector; classic pools → the
+ *  classic treasury; Haystack referral → the referrer's wallet. */
+function colInto(t, kinds) {
+	if (kinds.has('cp')) return acctLabel(t.addr.treasury[0]);
+	if (kinds.has('ref')) return 'Haystack referrer wallet';
+	return acctLabel(t.addr.collector);
+}
+/** Collections in [from, to) by asset: [[asset, raw, usd, receipts]], plus the itemized USD total. */
+function rptReceived(t, from, to) {
+	const by = new Map();
+	let usdSum = 0;
+	for (const c of t.col) {
+		if (c[0] < from || c[0] >= to) continue;
+		const r = by.get(c[3]) || [c[3], 0, 0, new Set(), true];
+		r[1] += c[4];
+		r[2] += c[5] || 0;
+		if (c[5] == null) r[4] = false;
+		r[3].add(c[2]);
+		by.set(c[3], r);
+		usdSum += c[5] || 0;
+	}
+	const rows = [...by.values()].map((r) => [r[0], r[1], r[2], r[3].size, r[4]]).sort((a, b) => b[2] - a[2]);
+	return { rows, usd: usdSum };
+}
+function renderReport() {
+	const t = T.data;
+	if (!t) return;
+	syncRptCtl(t);
+	const R = rptRange(t), z = rptSum(t, R.from, R.to);
+	const P = rptPrev(t, R), zp = P ? rptSum(t, P.from, P.to) : null;
+	const pd = rptPend(t, R.from, R.to);
+	const tops = rptTops(t, R.from, R.to);
+	const cols = colGroups(t, R.from, R.to).sort((a, b) => a.t - b.t);
+	const last = R.to - 86400;
+	const range = (R.from === last ? fullDay(R.from) : dayLabel(R.from) + ' – ' + fullDay(last)) + ' (UTC+7)';
+	const vs = zp ? ' vs ' + P.label : '';
+	const share = (v) => (z.rev > 0 ? pct(v / z.rev, 0) : '–');
+	const row = (label, sub, v, prev, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + (sub ? '<small>' + sub + '</small>' : '') + '</td><td class="n">' + usd(v, 2) + '</td><td class="n">' + (cls === 'sub' ? '' : share(v)) + '</td><td class="n opt">' + (zp && prev != null ? dlt(v, prev) : '') + '</td></tr>';
+	let rev = '<thead><tr><th>Source</th><th class="n">USD</th><th class="n">Share</th><th class="n opt">' + (zp ? 'vs ' + esc(P.label) : '') + '</th></tr></thead><tbody>';
+	// 1 · Swap fees: Pact's share of every swap, by pool type, plus Haystack's referral share on swaps routed from pact.fi.
+	rev += row('Swap fees', 'Pact’s share of swap fees', z.swapUsd, zp && zp.swapUsd, 'grp');
+	if (z.tyDays) {
+		for (const k of ['cl', 'w', 'cp', 'ss', 'o']) if (z.ty[k] > 0.005) rev += row(k === 'o' ? 'Other small pools' : TYPE[k] + ' pools', '', z.ty[k], zp && !(zp.untyped > 0.005) ? zp.ty[k] : null, 'sub');
+		if (z.untyped > 0.005) rev += row('Pools not split by type', num(z.days - z.tyDays) + (z.days - z.tyDays === 1 ? ' day' : ' days') + ' before the pool-type split was kept', z.untyped, null, 'sub');
+	} else rev += row('All pools', '', z.proto, zp && zp.proto, 'sub');
+	rev += row('Haystack referral', 'Haystack’s share on swaps routed from pact.fi · ' + num(z.refN) + ' payments', z.ref, zp && zp.ref, 'sub');
+	// 2 · Block rewards: ALGO the Vault and online pools earned proposing blocks.
+	rev += row('Block rewards', num(z.blk, 0) + ' ALGO from ' + num(z.blocks) + ' blocks' + (z.blk > 0 ? ' · average ' + usd(z.blkUsd / z.blk, 4) + ' per ALGO' : ''), z.blkUsd, zp && zp.blkUsd, 'grp');
+	// 3 · Other: what v2 farms pay to run.
+	if (z.farmUsd > 0.005 || (zp && zp.farmUsd > 0.005)) rev += row('Farm fees', num(z.farm, 0) + ' POW that v2 farms pay to run', z.farmUsd, zp && zp.farmUsd, 'grp');
+	rev += '<tr class="tot"><td>Revenue earned</td><td class="n">' + usd(z.rev, 2) + '</td><td class="n">' + (z.rev > 0 ? '100%' : '–') + '</td><td class="n opt">' + (zp ? dlt(z.rev, zp.rev) : '') + '</td></tr></tbody>';
+	const trade = '<thead><tr><th>Trading</th><th class="n">This period</th><th class="n opt">' + (zp ? esc(P.label) : '') + '</th></tr></thead><tbody>' +
+		[['Volume', usd(z.vol), zp && usd(zp.vol), z.vol, zp && zp.vol], ['Swaps', num(z.swaps), zp && num(zp.swaps), z.swaps, zp && zp.swaps], ['Swap fees, all', usd(z.fees, 2), zp && usd(zp.fees, 2), z.fees, zp && zp.fees], ['To liquidity providers', usd(z.fees - z.proto, 2), zp && usd(zp.fees - zp.proto, 2), z.fees - z.proto, zp && zp.fees - zp.proto], ['To Pact', usd(z.proto, 2), zp && usd(zp.proto, 2), z.proto, zp && zp.proto]]
+			.map((r) => '<tr><td>' + r[0] + '</td><td class="n">' + r[1] + (zp ? ' ' + dlt(r[3], r[4]).replace('<span', '<span style="font-size:11.5px"') : '') + '</td><td class="n opt">' + (r[2] || '') + '</td></tr>').join('') + '</tbody>';
+	const into = (k) => ({ v: acctLabel(t.addr.collector), c: acctLabel(t.addr.treasury[0]), r: 'Haystack referrer wallet' })[k];
+	const colT = '<thead><tr><th>Received, by source</th><th class="n">USD</th></tr></thead><tbody>' +
+		[['Vault: swap and farm fees', 'into ' + into('v'), z.cV], ['Vault: block rewards', 'into ' + into('v'), z.cB], ['Classic and stable pools', 'into ' + into('c'), z.cC], ['Haystack referral claims', 'into the ' + into('r').toLowerCase(), z.cR]].map((r) => '<tr><td>' + r[0] + '<small>' + esc(r[1]) + '</small></td><td class="n">' + usd(r[2], 2) + '</td></tr>').join('') +
+		'<tr class="tot"><td>Total received</td><td class="n">' + usd(z.col, 2) + '</td></tr></tbody>';
+	const rc = rptReceived(t, R.from, R.to), smallCol = z.col - rc.usd;
+	const RECV_TOP = 12;
+	const recvRow = (r) => '<tr><td><b>' + esc(tAsset(r[0])[0]) + '</b>' + (r[4] ? '' : '<small>no price when received</small>') + '</td><td class="n">' + tokAmt(tHuman(r[0], r[1])) + '</td><td class="n">' + usd(r[2], 2) + '</td><td class="n opt">' + num(r[3]) + '</td></tr>';
+	const recvHead = (h) => '<thead><tr><th>' + h + '</th><th class="n">Quantity</th><th class="n">Value</th><th class="n opt">Receipts</th></tr></thead>';
+	const recvRest = rc.rows.slice(RECV_TOP);
+	const recvT = recvHead('Received, by asset<small>valued when received</small>') + '<tbody>' +
+		rc.rows.slice(0, RECV_TOP).map(recvRow).join('') +
+		(recvRest.length ? '<tr><td>' + num(recvRest.length) + ' more assets<small>listed below</small></td><td class="n"></td><td class="n">' + usd(recvRest.reduce((a, r) => a + r[2], 0), 2) + '</td><td class="n opt"></td></tr>' : '') +
+		(smallCol > 0.005 ? '<tr><td>Collections under $0.50 each<small>counted, not itemized</small></td><td class="n"></td><td class="n">' + usd(smallCol, 2) + '</td><td class="n opt"></td></tr>' : '') +
+		'<tr class="tot"><td>Total received</td><td class="n"></td><td class="n">' + usd(z.col, 2) + '</td><td class="n opt">' + num(cols.length) + '</td></tr></tbody>';
+	const recvMore = recvRest.length ? '<details class="tv"><summary>' + num(recvRest.length) + ' more assets</summary><div class="tw"><table>' + recvHead('Asset') + '<tbody>' + recvRest.map(recvRow).join('') + '</tbody></table></div></details>' : '';
+	const colList = cols.length ? '<details class="tv"><summary>Each receipt (' + num(cols.length) + ')</summary><div class="tw"><table><thead><tr><th>When</th><th>Source</th><th>Assets</th><th class="n">Value</th><th class="opt">Tx</th></tr></thead><tbody>' +
+		cols.map((g) => '<tr><td class="tab-nums" style="white-space:nowrap">' + dayLabel(g.t) + ' ' + hhmm(g.t) + '</td><td>' + esc(colWhat(g.kinds)) + '<small>into ' + esc(colInto(t, g.kinds)) + '</small></td><td>' + [...g.parts.values()].sort((a, b) => b[2] - a[2]).map((p) => tAmt(p[0], p[1])).join(', ') + '</td><td class="n">' + usd(g.usd, 2) + '</td><td class="opt">' + txLink(g.tx) + '</td></tr>').join('') + '</tbody></table></div></details>' : '';
+	const pendT = pd ? '<thead><tr><th>Waiting on ' + esc(fullDay(pd.d)) + '</th><th class="n">USD</th></tr></thead><tbody>' +
+		SRC.filter((s) => pd.p[s.k] >= 0.005).map((s) => '<tr><td>' + esc(s.name) + '</td><td class="n">' + usd(pd.p[s.k], 2) + '</td></tr>').join('') +
+		'<tr class="tot"><td>Total waiting</td><td class="n">' + usd(pd.total, 2) + '</td></tr></tbody>' : '';
+	const A = t.accounts;
+	let holdT = '', betweenT = '', betweenList = '', tradeT = '';
+	if (A) {
+		const hd = Object.keys(A.days || {}).map(Number).filter((d) => d >= R.from && d < R.to).sort((a, b) => b - a)[0];
+		if (hd != null) {
+			const snap = A.days[hd];
+			const rows = A.list.map((a) => [a, (snap[a.addr] || [0, 0, 0, 0]).reduce((x, y) => x + y, 0)]).filter((r) => r[1] >= 0.5).sort((x, y) => y[1] - x[1]);
+			holdT = '<thead><tr><th>Pact accounts on ' + esc(fullDay(hd)) + '</th><th class="n">USD</th></tr></thead><tbody>' + rows.map((r) => '<tr><td>' + esc(r[0].label) + ' <span class="tag">' + esc(ROLE[r[0].role] || r[0].role) + '</span></td><td class="n">' + usd(r[1], 0) + '</td></tr>').join('') +
+				'<tr class="tot"><td>Total, excluding POW</td><td class="n">' + usd(rows.reduce((x, r) => x + r[1], 0), 0) + '</td></tr></tbody>';
+		}
+		const xs = A.xfer.filter((x) => x[0] >= R.from && x[0] < R.to);
+		if (xs.length) {
+			const by = new Map();
+			for (const x of xs) { const k = x[1] + '>' + x[2]; const r = by.get(k) || [x[1], x[2], 0, 0]; r[2] += x[5] || 0; r[3]++; by.set(k, r); }
+			betweenT = '<thead><tr><th>Moved between Pact accounts<small style="font-weight:400">not income or spending: valued when sent</small></th><th class="n">Transfers</th><th class="n">USD</th></tr></thead><tbody>' + [...by.values()].sort((a, b) => b[2] - a[2]).map((r) => '<tr><td>' + esc(acctLabel(r[0])) + ' → ' + esc(acctLabel(r[1])) + '</td><td class="n">' + num(r[3]) + '</td><td class="n">' + usd(r[2], 2) + '</td></tr>').join('') + '</tbody>';
+			betweenList = '<details class="tv"><summary>Each transfer (' + num(xs.length) + ')</summary><div class="tw"><table><thead><tr><th>When</th><th>From → to</th><th class="n">Amount</th><th class="n">Value then</th><th class="opt">Tx</th></tr></thead><tbody>' +
+				xs.slice().sort((a, b) => a[0] - b[0]).map((x) => '<tr><td class="tab-nums" style="white-space:nowrap">' + dayLabel(x[0]) + ' ' + hhmm(x[0]) + '</td><td>' + esc(acctLabel(x[1])) + ' → ' + esc(acctLabel(x[2])) + '</td><td class="n">' + tAmt(x[3], x[4]) + '</td><td class="n">' + usd(x[5] || 0, 2) + '</td><td class="opt">' + (x[6] ? txLink(x[6]) : '') + '</td></tr>').join('') + '</tbody></table></div></details>';
+		}
+		const recs = A.recon ? Object.keys(A.recon) : [];
+		if (recs.length) {
+			tradeT = '<thead><tr><th>Given out in the period<small style="font-weight:400">valued when sent</small></th><th class="n">Given</th><th class="n">Back</th></tr></thead><tbody>' + recs.map((addr) => {
+				let g = 0, b = 0;
+				for (const x of xs) { if (x[2] === addr) g += x[5] || 0; if (x[1] === addr) b += x[5] || 0; }
+				return '<tr><td>' + esc(acctLabel(addr)) + '</td><td class="n">' + usd(g, 2) + '</td><td class="n">' + usd(b, 2) + '</td></tr>';
+			}).join('') + '</tbody>';
+		}
+		T.lastAcct = { hd, holdTotal: hd != null ? Object.values(A.days[hd]).reduce((x, v) => x + v.reduce((p, q) => p + q, 0), 0) : null };
+	}
+	const topLabels = poolLabels(tops.map((r) => r[0]));
+	const topT = tops.length ? '<thead><tr><th>Pool</th><th class="n">Protocol fees</th><th class="n opt">All fees</th><th class="n">Volume</th></tr></thead><tbody>' +
+		tops.map((r, i) => { const p = topLabels[i]; return '<tr><td><div class="who"><span class="t"><b>' + esc(p.name) + '</b><small>' + esc(p.sub) + '</small></span></div></td><td class="n">' + usd(r[1], 2) + '</td><td class="n opt">' + usd(r[2], 2) + '</td><td class="n">' + usd(r[3]) + '</td></tr>'; }).join('') + '</tbody>' : '';
+	const notes = [
+		'Revenue earned is counted when it’s earned, collected or not (accrual). Received is what was swept into Pact wallets in the period, each item valued at its USD price when it was recorded: use those values for the books.',
+		'Swap fees are counted from every Pact swap at its pool’s on-chain fee split; the protocol share is Pact’s cut, the rest goes to liquidity providers.',
+		'Block rewards are valued at each day’s ALGO price (exchange VWAP; today at the latest price). Referral and farm fees are valued when they were paid.',
+		'Transfers between Pact accounts move money inside Pact; they aren’t income or spending.',
+		'Days run midnight to midnight UTC+7. Tracking began ' + fullDay(t.tracking) + '; daily snapshots of what was waiting and what accounts held began Nov 30, 2026' + (z.tyFrom != null && z.tyFrom > R.from ? '; the split by pool type is kept from ' + fullDay(z.tyFrom) : '') + '.'
+	];
+	const isMonth = R.month != null;
+	const state = isMonth ? (R.partial ? 'In progress' : 'Closed') : '';
+	const none = (what) => '<section><h3>' + what + '</h3><p class="note" style="margin:0">Not recorded for this period: daily snapshots began Nov 30, 2026.</p></section>';
+	$('rpt').innerHTML = '<div class="rpt-doc" id="rptDoc">' +
+		'<section><p class="rpt-title">' + (isMonth ? 'Pact books · ' + esc(monthLabel(R.month)) : 'Pact report · ' + esc(R.label)) + (state ? '<span class="rpt-state">' + state + '</span>' : '') + '</p><p class="rpt-meta">' + esc(range) + ' · ' + num(z.days) + (z.days === 1 ? ' day' : ' days') + ' · made ' + esc(fullDay(Date.now() / 1000)) + ' ' + hhmm(Date.now() / 1000) + '</p></section>' +
+		'<section class="facts">' + fact('Revenue earned', usd(z.rev, 2), usd(z.swapUsd, 0) + ' swap fees + ' + usd(z.blkUsd, 0) + ' block rewards' + (z.farmUsd >= 0.5 ? ' + ' + usd(z.farmUsd, 0) + ' farm' : '')) +
+		fact('Received', usd(z.col, 2), num(cols.length) + (cols.length === 1 ? ' receipt' : ' receipts')) +
+		fact(isMonth && !R.partial ? 'Waiting at month end' : 'Waiting at the end', pd ? usd(pd.total, 2) : '–', pd ? 'on ' + dayLabel(pd.d) : 'not recorded') +
+		fact('Volume', usd(z.vol), zp && zp.vol > 0 ? signPct(z.vol / zp.vol - 1) + vs : '', zp ? (z.vol >= zp.vol ? 'up' : 'down') : '') + '</section>' +
+		'<section><div class="ph" style="margin-bottom:8px"><h3 style="margin:0">Revenue per day</h3>' + rptLegend(z) + '</div><div class="chart" id="rptChart"></div></section>' +
+		'<section><h3>Revenue earned</h3><div class="tw"><table>' + rev + '</table></div></section>' +
+		'<section><h3>Received</h3><div class="tw"><table>' + recvT + '</table></div>' + recvMore + '</section>' +
+		'<section><div class="tw"><table>' + colT + '</table></div>' + colList + '</section>' +
+		(pendT ? '<section><h3>Earned, not collected yet</h3><div class="tw"><table>' + pendT + '</table></div></section>' : isMonth ? none('Earned, not collected yet') : '') +
+		(holdT ? '<section><div class="tw"><table>' + holdT + '</table></div></section>' : isMonth ? none('Pact accounts at month end') : '') +
+		(betweenT ? '<section><h3>Transfers between Pact accounts</h3><div class="tw"><table>' + betweenT + '</table></div>' + betweenList + '</section>' : '') +
+		(tradeT ? '<section><div class="tw"><table>' + tradeT + '</table></div></section>' : '') +
+		'<section><div class="tw"><table>' + trade + '</table></div></section>' +
+		(topT ? '<section><h3>Top pools by protocol fees</h3>' + (tops.first > R.from ? '<p class="note" style="margin:-4px 0 8px">From ' + esc(dayLabel(tops.first)) + ' only: per-pool detail is kept from then on.</p>' : '') + '<div class="tw"><table>' + topT + '</table></div></section>' : '') +
+		'<section><h3>How these are counted</h3><ul class="rpt-notes">' + notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul></section></div>';
+	rptChart(z.daily);
+	T.last = { R, z, P, zp, pd, tops, cols, rc };
+}
+const RPT_SERIES = [
+	{ k: 'Swap fees', c: 'var(--acc-fill)', v: (d) => d.proto + d.ref },
+	{ k: 'Block rewards', c: 'var(--ink)', v: (d) => d.blk },
+	{ k: 'Farm fees', c: 'var(--cmp)', v: (d) => d.farm }
+];
+const rptLegend = (z) => '<div class="legend">' + RPT_SERIES.filter((s, i) => i < 2 || z.farmUsd > 0.005).map((s) => '<span class="k" style="--c:' + s.c + '"><i class="sw"></i>' + s.k + '</span>').join('') + '</div>';
+function rptChart(daily) {
+	const box = $('rptChart');
+	if (!box) return;
+	const W = box.clientWidth || 360, H = 180, m = { l: 48, r: 4, t: 8, b: 22 };
+	const top = niceMax(Math.max.apply(null, daily.map((d) => d.rev).concat([0.01])) * 1.05);
+	const Y = (v) => m.t + (H - m.t - m.b) * (1 - v / top);
+	const slot = (W - m.l - m.r) / Math.max(1, daily.length), bw = Math.max(2, Math.min(22, slot - 2));
+	let g = yGrid(m, W, Y, top, 4, axisUsd);
+	daily.forEach((d, i) => {
+		const x = m.l + i * slot + (slot - bw) / 2;
+		// Stacked: swap fees at the base, block rewards on top, farm fees (rare) above; only the top segment is rounded.
+		const segs = RPT_SERIES.map((s) => [s.v(d), s.c]).filter((s) => s[0] > 0);
+		let acc = 0;
+		segs.forEach(([v, c], j) => {
+			const h = (v / top) * (H - m.t - m.b);
+			if (h > 0.3) g += '<path d="' + colPath(f1(x), f1(Y(acc + v)), f1(bw), f1(h), j === segs.length - 1 ? 4 : 0) + '" fill="' + c + '"/>';
+			acc += v;
+		});
+		const every = daily.length > 16 ? 5 : daily.length > 8 ? 2 : 1;
+		if (i % every === 0 && daily.length - 1 - i >= every * 0.6 || i === daily.length - 1) g += '<text class="ax" x="' + f1(x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + dayLabel(d.d) + '</text>';
+	});
+	box.innerHTML = svgOpen(W, H).replace('role="img"', 'role="img" aria-label="Pact revenue per day"') + g + '</svg>';
+	hover(box, (x) => {
+		const i = Math.floor((x - m.l) / slot);
+		if (i < 0 || i >= daily.length) return null;
+		const d = daily[i];
+		return tipRows(dayLabel(d.d), [{ k: 'Swap fees', v: usd(d.proto + d.ref, 2) }, { k: 'Block rewards', v: usd(d.blk, 2) }].concat(d.farm > 0 ? [{ k: 'Farm fees', v: usd(d.farm, 2) }] : []).concat([{ k: 'Total', v: usd(d.rev, 2) }]));
+	});
+}
+function rptText() {
+	const L = T.last;
+	if (!L) return '';
+	const { R, z, P, zp, pd, tops, rc } = L;
+	const last = R.to - 86400;
+	const lines = [(R.month != null ? 'Pact books · ' + monthLabel(R.month) + (R.partial ? ' (in progress)' : '') : 'Pact report · ' + R.label) + ' (' + dayLabel(R.from) + ' – ' + fullDay(last) + ', UTC+7)'];
+	const d = (a, b) => (zp && b > 0 ? ' (' + signPct(a / b - 1) + ' vs ' + P.label + ')' : '');
+	lines.push('Revenue earned: ' + usd(z.rev, 2) + d(z.rev, zp && zp.rev));
+	const ty = z.tyDays ? ' (' + ['cl', 'w', 'cp', 'ss', 'o'].filter((k) => z.ty[k] > 0.005).map((k) => (k === 'o' ? 'other' : TYPE[k]) + ' ' + usd(z.ty[k], 2)).join(', ') + (z.untyped > 0.005 ? ', not split ' + usd(z.untyped, 2) : '') + ')' : '';
+	lines.push('- Swap fees: ' + usd(z.swapUsd, 2) + ' = pools ' + usd(z.proto, 2) + ty + (z.ref > 0.005 ? ' + Haystack referral ' + usd(z.ref, 2) : ''));
+	lines.push('- Block rewards: ' + num(z.blk, 0) + ' ALGO ≈ ' + usd(z.blkUsd, 2) + ' from ' + num(z.blocks) + ' blocks');
+	if (z.farm > 0) lines.push('- Farm fees: ' + num(z.farm, 0) + ' POW ≈ ' + usd(z.farmUsd, 2));
+	lines.push('Volume ' + usd(z.vol) + d(z.vol, zp && zp.vol) + ' · ' + num(z.swaps) + ' swaps · swap fees ' + usd(z.fees, 2) + ' (LPs ' + usd(z.fees - z.proto, 2) + ')');
+	lines.push('Received: ' + usd(z.col, 2) + ' (Vault fees ' + usd(z.cV, 2) + ', block rewards ' + usd(z.cB, 2) + ', classic pools ' + usd(z.cC, 2) + ', referral ' + usd(z.cR, 2) + ')');
+	if (rc && rc.rows.length) lines.push('- By asset, valued when received: ' + rc.rows.slice(0, 8).map((r) => tokAmt(tHuman(r[0], r[1])) + ' ' + tAsset(r[0])[0] + ' ' + usd(r[2], 2)).join('; ') + (rc.rows.length > 8 ? '; ' + (rc.rows.length - 8) + ' more' : ''));
+	if (pd) lines.push('Waiting to collect on ' + dayLabel(pd.d) + ': ' + usd(pd.total, 2));
+	if (T.lastAcct && T.lastAcct.holdTotal != null) lines.push('Pact accounts held ' + usd(T.lastAcct.holdTotal, 0) + ' on ' + dayLabel(T.lastAcct.hd) + ' (excluding POW)');
+	if (tops.length) lines.push('Top pools by protocol fees: ' + tops.slice(0, 5).map((r) => { const p = tPool(r[0]); return p.name + (p.sub ? ' ' + p.sub : '') + ' ' + usd(r[1], 2); }).join('; '));
+	return lines.join('\n');
+}
+function rptCsv() {
+	const t = T.data, L = T.last;
+	if (!t || !L) return;
+	const head = ['date', 'swap_fees_usd', 'protocol_usd', 'swaps', 'volume_usd', 'protocol_clmm_usd', 'protocol_weighted_usd', 'protocol_classic_usd', 'protocol_stable_usd', 'protocol_other_usd', 'block_rewards_algo', 'blocks', 'algo_usd', 'block_rewards_usd', 'referral_usd', 'farm_fees_pow', 'farm_fees_usd', 'revenue_usd', 'collected_vault_fees_usd', 'collected_block_rewards_usd', 'collected_classic_usd', 'collected_referral_usd', 'waiting_usd'];
+	const lines = [head.join(',')];
+	let lastPx = null;
+	for (const r of t.ledger) if (r[LG.ap]) lastPx = r[LG.ap];
+	for (const r of t.ledger) {
+		if (r[0] < L.R.from || r[0] >= L.R.to) continue;
+		const px = r[LG.ap] || lastPx || 0, bu = r[LG.blk] * px;
+		const pd = t.pend && t.pend[r[0]];
+		const v = [isoDay(r[0]), r[LG.fees], r[LG.proto], r[LG.swaps], r[LG.vol], r[LG.cl], r[LG.w], r[LG.cp], r[LG.ss], r[LG.o], r[LG.blk], r[LG.blocks], r[LG.ap], bu, r[LG.ref], r[LG.farm], r[LG.farmUsd], r[LG.proto] + bu + r[LG.ref] + r[LG.farmUsd], r[LG.cV], r[LG.cB], r[LG.cC], r[LG.cR], pd ? Object.values(pd).reduce((a, b) => a + b, 0) : null];
+		lines.push(v.map((x) => (x == null ? '' : typeof x === 'number' ? String(Math.round(x * 1e4) / 1e4) : x)).join(','));
+	}
+	const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' });
+	const a = document.createElement('a');
+	a.href = URL.createObjectURL(blob);
+	a.download = 'pact-report-' + isoDay(L.R.from) + '_' + isoDay(L.R.to - 86400) + '.csv';
+	document.body.appendChild(a);
+	a.click();
+	setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+/** The books journal: every receipt (one line per asset) and every transfer between Pact accounts
+ *  in the period, valued when it happened. */
+function rptJournal() {
+	const t = T.data, L = T.last;
+	if (!t || !L) return;
+	const { R, z } = L;
+	const cell = (x) => (x == null ? '' : typeof x === 'number' ? String(Math.round(x * 1e6) / 1e6) : /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x);
+	const lines = [['date', 'time_utc7', 'type', 'source', 'from', 'to', 'asset', 'asset_id', 'quantity', 'usd_at_time', 'tx'].join(',')];
+	const rows = [];
+	for (const g of colGroups(t, R.from, R.to)) {
+		for (const p of [...g.parts.values()].sort((a, b) => b[2] - a[2])) rows.push([g.t, 'receipt', colWhat(g.kinds), g.kinds.has('cp') ? 'Classic pool' : g.kinds.has('ref') ? 'Haystack referral escrow' : 'Vault', colInto(t, g.kinds), tAsset(p[0])[0], p[0], tHuman(p[0], p[1]), p[3] ? null : p[2], g.tx]);
+	}
+	const A = t.accounts;
+	if (A) for (const x of A.xfer) if (x[0] >= R.from && x[0] < R.to) rows.push([x[0], 'transfer between Pact accounts', '', acctLabel(x[1]), acctLabel(x[2]), tAsset(x[3])[0], x[3], tHuman(x[3], x[4]), x[5] || 0, x[6] || '']);
+	rows.sort((a, b) => a[0] - b[0]);
+	for (const r of rows) lines.push([isoDay(r[0]), hhmm(r[0]), ...r.slice(1)].map(cell).join(','));
+	const small = z.col - L.rc.usd;
+	if (small > 0.005) lines.push([isoDay(R.to - 86400), '', 'receipt', 'Collections under $0.50 each (not itemized)', '', '', '', '', '', Math.round(small * 1e4) / 1e4, ''].map(cell).join(','));
+	const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' });
+	const a = document.createElement('a');
+	a.href = URL.createObjectURL(blob);
+	a.download = 'pact-books-journal-' + (R.month != null ? isoDay(R.month).slice(0, 7) : isoDay(R.from) + '_' + isoDay(R.to - 86400)) + '.csv';
+	document.body.appendChild(a);
+	a.click();
+	setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function flash(btn, text) {
+	const was = btn.textContent;
+	btn.textContent = text;
+	btn.classList.add('done');
+	setTimeout(() => { btn.textContent = was; btn.classList.remove('done'); }, 1600);
+}
+function bindReport() {
+	$('rptPeriod').onchange = (e) => { T.period = T.other = e.target.value; saveUi(); renderReport(); };
+	const pick = (v) => { T.period = v === 'other' ? T.other || '30d' : v; saveUi(); renderReport(); };
+	$('rptTabs').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) pick(b.dataset.v); };
+	$('rptTabs').onkeydown = (e) => {
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+		const bs = [...$('rptTabs').querySelectorAll('[data-v]')], i = bs.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+		const next = bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length];
+		e.preventDefault();
+		pick(next.dataset.v);
+		const b = $('rptTabs').querySelector('[data-v="' + next.dataset.v + '"]');
+		if (b) b.focus();
+	};
+	$('rptJournal').onclick = rptJournal;
+	const custom = () => { T.from = localDay($('rptFrom').value); T.to = localDay($('rptTo').value); saveUi(); renderReport(); };
+	$('rptFrom').onchange = custom;
+	$('rptTo').onchange = custom;
+	$('rptCsv').onclick = rptCsv;
+	$('rptCopy').onclick = async () => {
+		const text = rptText();
+		try {
+			await navigator.clipboard.writeText(text);
+		} catch (e) {
+			const ta = document.createElement('textarea');
+			ta.value = text;
+			document.body.appendChild(ta);
+			ta.select();
+			try { document.execCommand('copy'); } catch (e2) {}
+			ta.remove();
+		}
+		flash($('rptCopy'), 'Copied');
+	};
+	$('rptPrint').onclick = () => {
+		const root = document.documentElement, theme = root.dataset.theme;
+		root.dataset.theme = 'light';
+		document.body.classList.add('print-rpt');
+		renderReport();
+		document.querySelectorAll('#rpt details').forEach((d) => (d.open = true)); // print every collection
+		const done = () => {
+			document.body.classList.remove('print-rpt');
+			if (theme) root.dataset.theme = theme;
+			else delete root.dataset.theme;
+			removeEventListener('afterprint', done);
+			renderReport();
+		};
+		addEventListener('afterprint', done);
+		window.print();
+	};
+}
+// ─── vault: the password-locked treasury on GitHub Pages ───
+const Vault = {
+	STORE: 'pact.vault.v1',
+	key: null, // CryptoKey for the file's salt
+	salt: null,
+	file: null,
+	busy: false,
+	err: '',
+	b64: (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)),
+	/** Same as vault.mjs: case, extra spaces and hyphens don't matter. */
+	norm: (p) => p.normalize('NFKC').trim().toLowerCase().replace(/[\s-]+/g, ' '),
+	async fetchFile() {
+		const r = await fetch(VAULT_URL + (VAULT_URL.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+		if (!r.ok) throw new Error(r.status === 404 ? 'not published yet' : 'HTTP ' + r.status);
+		return r.json();
+	},
+	async derive(pass, f) {
+		const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(this.norm(pass)), 'PBKDF2', false, ['deriveKey']);
+		return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: this.b64(f.salt), iterations: f.iter }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+	},
+	async open(f, key) {
+		let buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: this.b64(f.iv) }, key, this.b64(f.ct));
+		if (f.gz) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+		return JSON.parse(new TextDecoder().decode(buf));
+	},
+	/** "Remember on this device" keeps the derived key (not the password), tied to the file's salt. */
+	async remembered(f) {
+		const s = store.get(this.STORE);
+		if (!s || s.salt !== f.salt) return null;
+		try { return await crypto.subtle.importKey('raw', this.b64(s.k), 'AES-GCM', true, ['decrypt']); } catch (e) { return null; }
+	},
+	async remember(key, f) {
+		const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+		store.set(this.STORE, { salt: f.salt, k: btoa(String.fromCharCode.apply(null, raw)) });
+	},
+	forget() {
+		try { localStorage.removeItem(this.STORE); } catch (e) {}
+		this.key = null;
+	}
+};
+async function loadVault(pass, keep) {
+	try {
+		const f = await Vault.fetchFile();
+		Vault.file = f;
+		T.err = null;
+		let key = Vault.key && Vault.salt === f.salt ? Vault.key : null;
+		if (!key && pass) key = await Vault.derive(pass, f);
+		if (!key) key = await Vault.remembered(f);
+		if (key) {
+			try {
+				const t = await Vault.open(f, key);
+				if (t && t.ledger) {
+					T.data = t;
+					Vault.key = key;
+					Vault.salt = f.salt;
+					Vault.err = '';
+					if (pass && keep) await Vault.remember(key, f);
+				}
+			} catch (e) {
+				Vault.key = null;
+				T.data = null;
+				if (pass) Vault.err = 'That password didn’t open it. Check it and try again.';
+				else Vault.forget(); // the password was changed: ask again
+			}
+		}
+	} catch (e) {
+		T.err = e.message;
+		if (pass) Vault.err = 'Couldn’t load the data (' + e.message + '). Try again in a minute.';
+	}
+	renderVaultLock();
+	if (S.tab === 'col') renderCol();
+	else if (S.tab === 'books') renderBooks();
+}
+/** Locked: each of the two tabs shows only the unlock form. */
+function renderVaultLock() {
+	if (!VAULT_MODE) return;
+	const locked = !T.data;
+	for (const id of ['v-col', 'v-books']) {
+		const v = $(id);
+		v.classList.toggle('locked', locked);
+		let lock = v.querySelector('.vault-lock');
+		if (!locked) {
+			if (lock) lock.hidden = true;
+			continue;
+		}
+		if (!lock) {
+			const f = 'vl-' + id;
+			v.insertAdjacentHTML('afterbegin', '<div class="panel vault-lock"><div class="vl-head"><span class="vl-mark" role="img" aria-label="Pact"></span><b>Treasury and monthly books</b></div>' +
+				'<form class="vl-form" novalidate><p>These two tabs are locked. Enter the password you were sent.</p>' +
+				'<label class="vl-l" for="' + f + '">Password</label><div class="vl-row"><input class="search" id="' + f + '" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" /><button class="btn vl-go" type="submit">Unlock</button></div>' +
+				'<label class="vl-keep"><input type="checkbox" checked /> Remember on this device</label><p class="vl-err" role="alert"></p>' +
+				'<p class="note">It’s decrypted here in your browser; the password isn’t sent anywhere.</p></form></div>');
+			lock = v.querySelector('.vault-lock');
+			const input = lock.querySelector('input[type=password]');
+			lock.querySelector('form').onsubmit = async (e) => {
+				e.preventDefault();
+				if (!input.value.trim() || Vault.busy) return;
+				Vault.busy = true;
+				Vault.err = '';
+				renderVaultLock();
+				await new Promise((r) => setTimeout(r, 30)); // let "Unlocking…" paint before the key derivation
+				await loadVault(input.value, lock.querySelector('.vl-keep input').checked);
+				Vault.busy = false;
+				renderVaultLock();
+				if (!T.data) { input.focus(); input.select(); }
+			};
+		}
+		lock.hidden = false;
+		lock.querySelector('.vl-err').textContent = Vault.err || (T.err ? 'The data isn’t available (' + T.err + ').' : '');
+		const b = lock.querySelector('.vl-go');
+		b.disabled = Vault.busy;
+		b.textContent = Vault.busy ? 'Unlocking…' : 'Unlock';
+	}
+}
+async function loadTreasury() {
+	if (VAULT_MODE) return loadVault();
+	if (!TREASURY_URL) return;
+	try {
+		const t = await getJSON(TREASURY_URL);
+		if (t && t.ledger) {
+			T.data = t;
+			T.err = null;
+		}
+	} catch (e) {
+		T.err = e.message;
+	}
+	if (S.tab === 'col') renderCol();
+	else if (S.tab === 'books') renderBooks();
+}
+
 function renderOverview() {
 	renderMonth();
 	renderPace();
@@ -3251,10 +4262,12 @@ function renderTab() {
 	else if (S.tab === 'liq') renderLiq();
 	else if (S.tab === 'tokens') renderTokens();
 	else if (S.tab === 'gap') renderGap();
+	else if (S.tab === 'col') renderCol();
+	else if (S.tab === 'books') renderBooks();
 	renderFoot();
 }
 function setTab(t, focus) {
-	if (!$('v-' + t)) t = 'overview';
+	if (!$('v-' + t) || ($('t-' + t) && $('t-' + t).hidden)) t = 'overview';
 	S.tab = t;
 	document.querySelectorAll('.tab').forEach((b) => {
 		const on = b.dataset.tab === t;
@@ -3268,14 +4281,17 @@ function setTab(t, focus) {
 	renderTab();
 	tip.hide();
 }
-function saveUi() { store.set(UI_KEY, { tab: S.tab, win: S.win, pace: S.pace, poolType: S.poolType, liqType: S.liqType, theme: document.documentElement.dataset.theme || null, fx: Fx.on() }); }
+function saveUi() { store.set(UI_KEY, { tab: S.tab, win: S.win, pace: S.pace, poolType: S.poolType, liqType: S.liqType, theme: document.documentElement.dataset.theme || null, fx: Fx.on(), rpt: [T.period, T.from, T.to] }); }
 function bindControls() {
-	const tabs = Array.from(document.querySelectorAll('.tab'));
-	tabs.forEach((b, i) => {
+	document.querySelectorAll('.tab').forEach((b) => {
 		b.onclick = () => setTab(b.dataset.tab);
 		b.onkeydown = (e) => {
 			const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-			if (d) { e.preventDefault(); setTab(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true); }
+			if (!d) return;
+			e.preventDefault();
+			const tabs = Array.from(document.querySelectorAll('.tab')).filter((x) => !x.hidden);
+			const i = tabs.indexOf(b);
+			setTab(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true);
 		};
 	});
 	document.querySelectorAll('[data-go]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); setTab(a.dataset.go); scrollTo(0, 0); }));
@@ -3347,7 +4363,7 @@ function renderFoot() {
 	const parts = [];
 	parts.push('<p>Fees are counted from every Pact swap at the pool\'s on-chain fee split, so protocol fees on classic pools are included (pact.fi\'s own analytics records those as 0). The fee counter restarts at midnight on the 1st (UTC+7).</p>');
 	parts.push('<p>Order-flow lines name the contract or wallet that sent each swap: aggregators (Hay, Deflex, Vestige), named arbitrage bots, other bot contracts, and wallets with fewer than 200 swaps a week. Block rewards are ALGO paid to Pact accounts for proposing blocks, tracked apart from fees.</p>');
-	parts.push('<p>Collector ' + ago(f.updatedAt) + ' ago' + (S.market ? ' · market data ' + ago(S.market.updatedAt) + ' ago' : '') + ' · live swaps from pact.fi every 5s.</p>');
+	parts.push('<p>Collector ' + ago(f.updatedAt) + ' ago' + (S.market ? ' · market data ' + ago(S.market.updatedAt) + ' ago' : '') + (T.data ? ' · collections ' + ago(T.data.updatedAt) + ' ago' : '') + ' · live swaps from pact.fi every 5s.</p>');
 	$('foot').innerHTML = parts.join('');
 }
 
@@ -3414,6 +4430,7 @@ async function boot() {
 	if (ui.pace) Object.assign(S.pace, ui.pace);
 	if (ui.poolType) S.poolType = ui.poolType;
 	if (ui.liqType) S.liqType = ui.liqType;
+	if (ui.rpt) [T.period, T.from, T.to] = ui.rpt;
 	let p = JSON.parse($('payload').textContent);
 	const q = new URLSearchParams(location.search);
 	if (typeof p === 'string') {
@@ -3440,13 +4457,17 @@ async function boot() {
 	for (const r of S.recent) S.seen.add(r.id);
 
 	Fx.init(ui.fx);
+	if (TREASURY_URL || VAULT_MODE) $('t-col').hidden = $('t-books').hidden = false;
+	renderVaultLock();
 	bindControls();
 	bindDep();
+	bindReport();
 	setTab(location.hash.slice(1) || ui.tab || 'overview');
 	AlgoPrice.start();
 	Rewards.init(p.feed.rewards);
 	loadMarket();
 	loadAnalytics();
+	loadTreasury();
 
 	// Catch up from the feed's cursor to now.
 	try {
@@ -3463,6 +4484,7 @@ async function boot() {
 	renderTab();
 	setInterval(poll, POLL_MS);
 	setInterval(loadMarket, MARKET_POLL_MS);
+	setInterval(loadTreasury, MARKET_POLL_MS);
 	setInterval(() => {
 		if (S.ready && S.feed.monthEnd && Date.now() / 1000 >= S.feed.monthEnd) rollMonth();
 		document.title = Fx.title() + usd(S.total, 2) + ' · Pact';
@@ -3482,6 +4504,7 @@ async function boot() {
 			poll();
 			Rewards.poll();
 			loadMarket();
+			loadTreasury();
 		}
 	});
 	addEventListener('pagehide', saveLocal);
