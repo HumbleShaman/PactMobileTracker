@@ -5,6 +5,7 @@ A personal Pact markets dashboard: an iPhone widget plus a live view (phone and 
 - **Home screen widgets** (small / medium / large): the month's fees, **+$X since you last checked**, today's fees, block rewards, and a chart of fees building up.
 - **Lock screen widgets** (rectangular / inline / circular).
 - **Tap any widget** to open the live view. **On a computer** the same page is at https://humbleshaman.github.io/PactMobileTracker/ (GitHub Pages), laid out wide. It follows the system light/dark setting; the moon button switches it.
+- **The GitHub Pages copy is password-locked** (since 2026-12-18): nothing shows until the password opens it, and it then carries the private tabs too. Those come encrypted from the owner's PC on the `vault` branch (AES-256-GCM, PBKDF2 key; decrypted in the browser). The phone app isn't locked. The fee and market data on the `data` branch stay public: they're computed from public chain data.
 
 The live view has six tabs; numbers update as swaps land. Swaps ring as they arrive (bigger fee, bigger sound), and fees of $0.25+ and $1+ drop a "Big fee" / "Whale fee" strip from the header. The speaker button next to the theme switch turns sound and those moments off; browsers start the sound after your first tap on the page.
 

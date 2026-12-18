@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark" />
 <title>Pact Markets</title>
 <link rel="icon" type="image/png" href="pact-icon.png" />
+<!-- GitHub Pages copy: locked before the first paint, so nothing shows until the password opens it (see Vault below). -->
+<script>if (/\.github\.io$/.test(location.hostname) || /[?&]vault\b/.test(location.search)) document.documentElement.classList.add('vault-locked');</script>
 <style>
 	/* TeX Gyre Heros (GUST Font License), Latin subset; only downloaded where Helvetica Neue is missing. */
 	@font-face { font-family: 'Heros'; font-weight: 400; font-display: swap; src: url('https://humbleshaman.github.io/PactMobileTracker/scriptable/fonts/heros-400.woff2') format('woff2'); }
@@ -564,9 +566,11 @@
 	#rptPanel > .ph h2 { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #fff; }
 	#rptPanel > .ph h2::before { content: ''; flex: none; width: 77px; height: 20px; background: #fff; -webkit-mask: var(--lockup) left center / contain no-repeat; mask: var(--lockup) left center / contain no-repeat; }
 	#rptPanel > .ph .sub { color: #9aa1b4; }
-	/* the password lock on the GitHub Pages view (?vault) */
-	.view.locked > :not(.vault-lock) { display: none !important; }
-	.vault-lock { width: 100%; max-width: 520px; margin: 24px auto 28px; padding: 0; overflow: hidden; }
+	/* GitHub Pages: the whole page is password-locked. Until the vault opens only the band's lockup and the form show. */
+	.vault-locked .band .status, .vault-locked .band .px, .vault-locked .band .theme, .vault-locked .tabs, .vault-locked #ann, .vault-locked main > :not(#siteLock) { display: none !important; }
+	.vault-locked .band-row { min-height: 56px; }
+	.vault-lock { width: 100%; max-width: 520px; margin: min(14vh, 120px) auto 28px; padding: 0; overflow: hidden; }
+	.pt-wait { padding: 24px 0; }
 	.vault-lock .vl-err:empty { display: none; }
 	.vault-lock .vl-head { display: flex; align-items: center; gap: 12px; padding: 18px; background: var(--ribbon) right center / 100% 100% no-repeat, radial-gradient(ellipse 60% 140% at 100% 0, rgba(0, 191, 255, 0.16), transparent 70%), #0a0b12; color: #fff; }
 	.vault-lock .vl-head b { font-size: 16px; font-weight: 500; }
@@ -936,14 +940,20 @@ const IDX = 'https://mainnet-idx.algonode.cloud';
 const CHAIN = 'algorand-mainnet';
 const DATA = 'https://raw.githubusercontent.com/HumbleShaman/PactMobileTracker/data/';
 /** The Treasury tab is local-only: it appears when the page is opened with ?treasury=<url of a
- *  private treasury.json> (the local server on Andrew's PC does this). GitHub Pages never shows it. */
-const TREASURY_URL = new URLSearchParams(location.search).get('treasury');
-/** The same two tabs, password-locked, for the GitHub Pages view: open live.html with ?vault. The private
- *  collector pushes treasury.json encrypted (AES-256-GCM, PBKDF2 key) to the repo's `vault` branch; the
- *  browser decrypts it, and the password never leaves the page. ?vault=/path reads a same-origin file (tests). */
+ *  private treasury.json> (the local server on Andrew's PC does this). */
+const TREASURY_URL = /\.github\.io$/.test(location.hostname) ? null : new URLSearchParams(location.search).get('treasury');
+/** Opened in a browser (GitHub Pages, or the file itself) rather than inside the Scriptable app, which fills in the payload. */
+const STANDALONE = (() => { try { return typeof JSON.parse(document.getElementById('payload').textContent) === 'string'; } catch (e) { return true; } })();
+/** In a browser the whole page is password-locked (the phone app and the local server aren't). The private
+ *  collector pushes the board encrypted (AES-256-GCM, PBKDF2 key) to the repo's `vault` branch: treasury.enc.json
+ *  (Treasury, Monthly books), board.enc.json (Astral Capital and Outreach data) and app.enc.json (those tabs' code).
+ *  The browser decrypts them, and the password never leaves the page. ?vault=/path/treasury.enc.json reads
+ *  same-origin files instead (tests). */
 const VAULT_PARAM = new URLSearchParams(location.search).get('vault');
-const VAULT_MODE = !TREASURY_URL && VAULT_PARAM != null;
-const VAULT_URL = VAULT_PARAM && /^\/[\w./-]+$/.test(VAULT_PARAM) ? VAULT_PARAM : 'https://raw.githubusercontent.com/HumbleShaman/PactMobileTracker/vault/treasury.enc.json';
+const VAULT_MODE = !TREASURY_URL && STANDALONE;
+const VAULT_LOCAL = VAULT_PARAM && /^\/[\w./-]+$/.test(VAULT_PARAM) ? VAULT_PARAM : null;
+const VAULT_BASE = VAULT_LOCAL ? VAULT_LOCAL.replace(/[^/]*$/, '') : 'https://raw.githubusercontent.com/HumbleShaman/PactMobileTracker/vault/';
+const VAULT_URL = VAULT_LOCAL || VAULT_BASE + 'treasury.enc.json';
 const MAX_SWAP_USD = 5e6; // mirrors collector/fees.mjs
 const POLL_MS = 5000;
 const REWARD_POLL_MS = 20000;
@@ -4361,7 +4371,7 @@ function bindReport() {
 		window.print();
 	};
 }
-// ─── vault: the password-locked treasury on GitHub Pages ───
+// ─── vault: the password lock on the GitHub Pages copy ───
 const Vault = {
 	STORE: 'pact.vault.v1',
 	key: null, // CryptoKey for the file's salt
@@ -4369,11 +4379,13 @@ const Vault = {
 	file: null,
 	busy: false,
 	err: '',
+	opened: null, // resolves the first time the page unlocks
 	b64: (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)),
 	/** Same as vault.mjs: case, extra spaces and hyphens don't matter. */
 	norm: (p) => p.normalize('NFKC').trim().toLowerCase().replace(/[\s-]+/g, ' '),
-	async fetchFile() {
-		const r = await fetch(VAULT_URL + (VAULT_URL.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+	async fetchFile(url) {
+		url = url || VAULT_URL;
+		const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
 		if (!r.ok) throw new Error(r.status === 404 ? 'not published yet' : 'HTTP ' + r.status);
 		return r.json();
 	},
@@ -4382,7 +4394,7 @@ const Vault = {
 		return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: this.b64(f.salt), iterations: f.iter }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
 	},
 	async open(f, key) {
-		let buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: this.b64(f.iv) }, key, this.b64(f.ct));
+		let buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: this.b64(f.iv) }, key || this.key, this.b64(f.ct));
 		if (f.gz) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 		return JSON.parse(new TextDecoder().decode(buf));
 	},
@@ -4401,6 +4413,7 @@ const Vault = {
 		this.key = null;
 	}
 };
+Vault.opened = new Promise((r) => (Vault.unlocked = r));
 async function loadVault(pass, keep) {
 	try {
 		const f = await Vault.fetchFile();
@@ -4434,47 +4447,96 @@ async function loadVault(pass, keep) {
 	if (S.tab === 'col') renderCol();
 	else if (S.tab === 'books') renderBooks();
 }
-/** Locked: each of the two tabs shows only the unlock form. */
+/** Locked: the band's lockup and the password form, nothing else. Unlocked: the page as usual. */
 function renderVaultLock() {
 	if (!VAULT_MODE) return;
 	const locked = !T.data;
-	for (const id of ['v-col', 'v-books']) {
-		const v = $(id);
-		v.classList.toggle('locked', locked);
-		let lock = v.querySelector('.vault-lock');
-		if (!locked) {
-			if (lock) lock.hidden = true;
-			continue;
-		}
-		if (!lock) {
-			const f = 'vl-' + id;
-			v.insertAdjacentHTML('afterbegin', '<div class="panel vault-lock"><div class="vl-head"><span class="vl-mark" role="img" aria-label="Pact"></span><b>Treasury and monthly books</b></div>' +
-				'<form class="vl-form" novalidate><p>These two tabs are locked. Enter the password you were sent.</p>' +
-				'<label class="vl-l" for="' + f + '">Password</label><div class="vl-row"><input class="search" id="' + f + '" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" /><button class="btn vl-go" type="submit">Unlock</button></div>' +
-				'<label class="vl-keep"><input type="checkbox" checked /> Remember on this device</label><p class="vl-err" role="alert"></p>' +
-				'<p class="note">It’s decrypted here in your browser; the password isn’t sent anywhere.</p></form></div>');
-			lock = v.querySelector('.vault-lock');
-			const input = lock.querySelector('input[type=password]');
-			lock.querySelector('form').onsubmit = async (e) => {
-				e.preventDefault();
-				if (!input.value.trim() || Vault.busy) return;
-				Vault.busy = true;
-				Vault.err = '';
-				renderVaultLock();
-				await new Promise((r) => setTimeout(r, 30)); // let "Unlocking…" paint before the key derivation
-				await loadVault(input.value, lock.querySelector('.vl-keep input').checked);
-				Vault.busy = false;
-				renderVaultLock();
-				if (!T.data) { input.focus(); input.select(); }
-			};
-		}
-		lock.hidden = false;
-		lock.querySelector('.vl-err').textContent = Vault.err || (T.err ? 'The data isn’t available (' + T.err + ').' : '');
-		const b = lock.querySelector('.vl-go');
-		b.disabled = Vault.busy;
-		b.textContent = Vault.busy ? 'Unlocking…' : 'Unlock';
+	document.documentElement.classList.toggle('vault-locked', locked);
+	let lock = $('siteLock');
+	if (!locked) {
+		if (lock) lock.hidden = true;
+		Vault.unlocked();
+		return;
 	}
+	if (!lock) {
+		document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="panel vault-lock" id="siteLock"><div class="vl-head"><span class="vl-mark" role="img" aria-label="Pact"></span><b>Markets</b></div>' +
+			'<form class="vl-form" novalidate><p>This page is private. Enter the password you were sent.</p>' +
+			'<label class="vl-l" for="vlPass">Password</label><div class="vl-row"><input class="search" id="vlPass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" /><button class="btn vl-go" type="submit">Unlock</button></div>' +
+			'<label class="vl-keep"><input type="checkbox" checked /> Remember on this device</label><p class="vl-err" role="alert"></p>' +
+			'<p class="note">It’s decrypted here in your browser; the password isn’t sent anywhere.</p></form></div>');
+		lock = $('siteLock');
+		const input = $('vlPass');
+		lock.querySelector('form').onsubmit = async (e) => {
+			e.preventDefault();
+			if (!input.value.trim() || Vault.busy) return;
+			Vault.busy = true;
+			Vault.err = '';
+			renderVaultLock();
+			await new Promise((r) => setTimeout(r, 30)); // let "Unlocking…" paint before the key derivation
+			await loadVault(input.value, lock.querySelector('.vl-keep input').checked);
+			Vault.busy = false;
+			renderVaultLock();
+			if (!T.data) { input.focus(); input.select(); }
+		};
+	}
+	lock.hidden = false;
+	lock.querySelector('.vl-err').textContent = Vault.err || (T.err ? 'The data isn’t available (' + T.err + ').' : '');
+	const b = lock.querySelector('.vl-go');
+	b.disabled = Vault.busy;
+	b.textContent = Vault.busy ? 'Unlocking…' : 'Unlock';
 }
+/** The board's other tabs, GitHub copy only: Outreach (read-only there), Farms and Astral Capital. Their code and
+ *  data come encrypted in the vault too (app.enc.json, board.enc.json) and load the first time one is opened.
+ *  The tabs read the data through window.__pactBoard instead of the PC's local server. */
+const PrivateTabs = {
+	TABS: [['outreach', 'Outreach'], ['farms', 'Farms'], ['astral', 'Astral Capital']],
+	loading: null,
+	board: null,
+	fetchedAt: 0,
+	pending: null,
+	added: new Set(),
+	has(t) { return this.added.has(t); },
+	add() {
+		const nav = document.querySelector('.tabs'), foot = $('foot');
+		for (const [k, label] of this.TABS) {
+			if ($('t-' + k)) continue; // already on the page (the PC's board adds its own)
+			this.added.add(k);
+			nav.insertAdjacentHTML('beforeend', '<button class="tab" role="tab" id="t-' + k + '" aria-controls="v-' + k + '" data-tab="' + k + '">' + label + '</button>');
+			foot.insertAdjacentHTML('beforebegin', '<section class="view" id="v-' + k + '" role="tabpanel" aria-labelledby="t-' + k + '" hidden><p class="pt-wait note">Loading…</p><div id="' + k + '-root"></div></section>');
+		}
+	},
+	load() {
+		return this.loading || (this.loading = this.run().catch((e) => {
+			this.loading = null;
+			document.querySelectorAll('.pt-wait').forEach((p) => (p.textContent = 'Couldn’t load this tab (' + (e.message || e) + '). Reload the page to try again.'));
+		}));
+	},
+	async run() {
+		const app = await Vault.open(await Vault.fetchFile(VAULT_BASE + 'app.enc.json'));
+		window.__pactBoard = { readOnly: true, at: 0, get: (name) => this.get(name) };
+		await this.get(); // the data first, so each tab opens with it
+		for (const css of app.css) {
+			const s = document.createElement('style');
+			s.textContent = css;
+			document.head.append(s);
+		}
+		document.querySelectorAll('.pt-wait').forEach((p) => p.remove());
+		if (this.added.size < this.TABS.length) return; // the PC's board already runs its own copies
+		for (const js of app.js) await import(URL.createObjectURL(new Blob([js], { type: 'text/javascript' })));
+	},
+	/** The latest copy from the PC (it pushes every 15 minutes); re-read at most every 2 minutes. */
+	async get(name) {
+		if (!this.board || Date.now() - this.fetchedAt > 120000) {
+			this.pending = this.pending || Vault.fetchFile(VAULT_BASE + 'board.enc.json').then((f) => Vault.open(f)).then((b) => {
+				this.board = b;
+				this.fetchedAt = Date.now();
+				window.__pactBoard.at = b.at;
+			}).finally(() => (this.pending = null));
+			try { await this.pending; } catch (e) { if (!this.board) throw e; }
+		}
+		return name ? this.board[name] : this.board;
+	}
+};
 async function loadTreasury() {
 	if (VAULT_MODE) return loadVault();
 	if (!TREASURY_URL) return;
@@ -4525,6 +4587,7 @@ function setTab(t, focus) {
 		if (on && focus) b.focus();
 	});
 	document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== 'v-' + t));
+	if (VAULT_MODE && PrivateTabs.has(t)) PrivateTabs.load();
 	if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
 	saveUi();
 	renderTab();
@@ -4712,6 +4775,16 @@ async function boot() {
 	if (ui.liqType) S.liqType = ui.liqType;
 	if (ui.rpt) [T.period, T.from, T.to] = ui.rpt;
 	if (ui.cl === 'cum' || ui.cl === 'day') S.clMode = ui.cl;
+	if (VAULT_MODE) {
+		// Nothing loads until the password opens the vault (a remembered key is tried first, without asking).
+		Vault.busy = !!store.get(Vault.STORE);
+		renderVaultLock();
+		await loadVault();
+		Vault.busy = false;
+		renderVaultLock();
+		await Vault.opened;
+		PrivateTabs.add();
+	}
 	let p = JSON.parse($('payload').textContent);
 	const q = new URLSearchParams(location.search);
 	if (typeof p === 'string') {

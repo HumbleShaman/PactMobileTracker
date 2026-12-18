@@ -11,11 +11,23 @@ import { chromium } from 'file:///C:/Users/akotu/PactBetaFun/frontend/node_modul
 import { readFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { randomBytes, pbkdf2Sync, createCipheriv } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 
 const url = pathToFileURL(path.resolve('scriptable/live.html')).href;
 const dataDir = process.argv[2];
 const TABS = ['overview', 'flow', 'pools', 'liq', 'tokens', 'gap'];
 mkdirSync('preview', { recursive: true });
+
+// The browser view is password-locked (Vault in live.html). Serve a throwaway vault that opens with TEST_PASS,
+// sealed the way treasury/vault.mjs seals the real one (few PBKDF2 rounds, so the test stays quick).
+const TEST_PASS = 'desktop test';
+const vault = (() => {
+	const salt = randomBytes(16), iv = randomBytes(12), iter = 1000;
+	const c = createCipheriv('aes-256-gcm', pbkdf2Sync(TEST_PASS, salt, iter, 32, 'sha256'), iv);
+	const ct = Buffer.concat([c.update(gzipSync(Buffer.from(JSON.stringify({ ledger: [] })))), c.final(), c.getAuthTag()]);
+	return JSON.stringify({ v: 1, iter, salt: salt.toString('base64'), iv: iv.toString('base64'), gz: true, ct: ct.toString('base64') });
+})();
 
 const browser = await chromium.launch();
 const errs = [];
@@ -29,10 +41,19 @@ async function open(ctx, hash) {
 	await ctx.route('https://humbleshaman.github.io/PactMobileTracker/scriptable/fonts/**', (r) =>
 		r.fulfill({ status: 200, contentType: 'font/woff2', headers: { 'access-control-allow-origin': '*' }, body: readFileSync(path.join('scriptable/fonts', r.request().url().split('/').pop())) })
 	);
+	await ctx.route('https://raw.githubusercontent.com/HumbleShaman/PactMobileTracker/vault/**', (r) =>
+		/treasury\.enc\.json/.test(r.request().url()) ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: vault }) : r.fulfill({ status: 404, body: '' })
+	);
 	const p = await ctx.newPage();
 	p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
 	p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 	await p.goto(url + '#' + hash);
+	// Locked: type the password (a remembered key from an earlier open in this context unlocks by itself).
+	await p.waitForFunction(() => { const l = document.getElementById('siteLock'); return (l && !l.hidden && !l.querySelector('.vl-go').disabled) || !document.documentElement.classList.contains('vault-locked'); }, null, { timeout: 30000 });
+	if (await p.evaluate(() => document.documentElement.classList.contains('vault-locked'))) {
+		await p.fill('#vlPass', TEST_PASS);
+		await p.click('.vl-go');
+	}
 	await p.waitForFunction(() => window.__pactState && window.__pactState(), null, { timeout: 180000 });
 	await p.waitForTimeout(2500);
 	return p;
