@@ -41,21 +41,21 @@
 		--down: #c2412c;
 		--cmp: #a7b0c3;
 		/* order-flow lines (fixed order; validated adjacent-pair CVD in both modes) */
-		--l-hay: #2a78d6;
-		--l-nkbd: #eb6834;
-		--l-q6ww: #1baf7a;
-		--l-rcfx: #eda100;
-		--l-deflex: #e87ba4;
-		--l-vestige: #008300;
+		--l-s0: #2a78d6;
+		--l-s1: #eb6834;
+		--l-s2: #1baf7a;
+		--l-s3: #eda100;
+		--l-s4: #e87ba4;
+		--l-s5: #008300;
 		--l-bots: #8a90a0;
 		--l-wallets: #6250d6;
 		/* ink on line fills: white or near-black, whichever clears contrast */
-		--on-hay: #fff;
-		--on-nkbd: #0b0b0b;
-		--on-q6ww: #0b0b0b;
-		--on-rcfx: #0b0b0b;
-		--on-deflex: #0b0b0b;
-		--on-vestige: #fff;
+		--on-s0: #fff;
+		--on-s1: #0b0b0b;
+		--on-s2: #0b0b0b;
+		--on-s3: #0b0b0b;
+		--on-s4: #0b0b0b;
+		--on-s5: #fff;
 		--on-bots: #0b0b0b;
 		--on-wallets: #fff;
 		/* diverging: buying ↔ selling */
@@ -99,20 +99,20 @@
 			--up: #62a596;
 			--down: #e0705d;
 			--cmp: #4c5570;
-			--l-hay: #3987e5;
-			--l-nkbd: #d95926;
-			--l-q6ww: #199e70;
-			--l-rcfx: #c98500;
-			--l-deflex: #d55181;
-			--l-vestige: #008300;
+			--l-s0: #3987e5;
+			--l-s1: #d95926;
+			--l-s2: #199e70;
+			--l-s3: #c98500;
+			--l-s4: #d55181;
+			--l-s5: #008300;
 			--l-bots: #767c8e;
 			--l-wallets: #9085e9;
-			--on-hay: #0b0b0b;
-			--on-nkbd: #0b0b0b;
-			--on-q6ww: #0b0b0b;
-			--on-rcfx: #0b0b0b;
-			--on-deflex: #0b0b0b;
-			--on-vestige: #fff;
+			--on-s0: #0b0b0b;
+			--on-s1: #0b0b0b;
+			--on-s2: #0b0b0b;
+			--on-s3: #0b0b0b;
+			--on-s4: #0b0b0b;
+			--on-s5: #fff;
 			--on-bots: #fff;
 			--on-wallets: #0b0b0b;
 			--buy: #3987e5;
@@ -151,20 +151,20 @@
 		--up: #62a596;
 		--down: #e0705d;
 		--cmp: #4c5570;
-		--l-hay: #3987e5;
-		--l-nkbd: #d95926;
-		--l-q6ww: #199e70;
-		--l-rcfx: #c98500;
-		--l-deflex: #d55181;
-		--l-vestige: #008300;
+		--l-s0: #3987e5;
+		--l-s1: #d95926;
+		--l-s2: #199e70;
+		--l-s3: #c98500;
+		--l-s4: #d55181;
+		--l-s5: #008300;
 		--l-bots: #767c8e;
 		--l-wallets: #9085e9;
-		--on-hay: #0b0b0b;
-		--on-nkbd: #0b0b0b;
-		--on-q6ww: #0b0b0b;
-		--on-rcfx: #0b0b0b;
-		--on-deflex: #0b0b0b;
-		--on-vestige: #fff;
+		--on-s0: #0b0b0b;
+		--on-s1: #0b0b0b;
+		--on-s2: #0b0b0b;
+		--on-s3: #0b0b0b;
+		--on-s4: #0b0b0b;
+		--on-s5: #fff;
 		--on-bots: #fff;
 		--on-wallets: #0b0b0b;
 		--buy: #3987e5;
@@ -267,12 +267,12 @@
 
 	/* line bullets: one disc + letter per order-flow line */
 	.bul { --c: var(--l-bots); --on: var(--on-bots); display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--c); color: var(--on); font: 700 10.5px/1 var(--sans); }
-	.l-hay { --c: var(--l-hay); --on: var(--on-hay); }
-	.l-nkbd { --c: var(--l-nkbd); --on: var(--on-nkbd); }
-	.l-q6ww { --c: var(--l-q6ww); --on: var(--on-q6ww); }
-	.l-rcfx { --c: var(--l-rcfx); --on: var(--on-rcfx); }
-	.l-deflex { --c: var(--l-deflex); --on: var(--on-deflex); }
-	.l-vestige { --c: var(--l-vestige); --on: var(--on-vestige); }
+	.l-s0 { --c: var(--l-s0); --on: var(--on-s0); }
+	.l-s1 { --c: var(--l-s1); --on: var(--on-s1); }
+	.l-s2 { --c: var(--l-s2); --on: var(--on-s2); }
+	.l-s3 { --c: var(--l-s3); --on: var(--on-s3); }
+	.l-s4 { --c: var(--l-s4); --on: var(--on-s4); }
+	.l-s5 { --c: var(--l-s5); --on: var(--on-s5); }
 	.l-bots { --c: var(--l-bots); --on: var(--on-bots); }
 	.l-wallets { --c: var(--l-wallets); --on: var(--on-wallets); }
 	.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink2); }
@@ -616,6 +616,84 @@
 	footer { padding: 4px 0 8px; font-size: 12px; color: var(--muted); }
 	footer p { margin: 0 0 6px; max-width: 900px; }
 	.err { padding: 14px 16px; border-radius: 6px; border: 1px solid var(--down); color: var(--ink); background: var(--panel); }
+	/* clickable names: pools and wallets open a side panel, lines filter */
+	.lk { padding: 0; font: inherit; color: inherit; font-weight: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 30%, transparent); text-underline-offset: 3px; }
+	.lk:hover { color: var(--acc-ink); text-decoration-color: currentColor; }
+	td .lk { font-weight: 600; }
+	td .lk + small, .dr-t td small { display: block; font-size: 11.5px; color: var(--muted); }
+	button.k.lk-line { padding: 2px 6px; margin: -2px -6px; border-radius: 4px; cursor: pointer; }
+	button.k.lk-line:hover { background: var(--sunk); }
+	button.k.lk-line.sel { box-shadow: inset 0 0 0 1px var(--acc-fill); color: var(--ink); }
+	.lf-chip { margin-left: 8px; cursor: pointer; }
+	.fm .trk, .fm .stn, .fm .stop, .trunk .tk { cursor: pointer; }
+	.fm.lf .trk:not(.lf-on), .fm.lf .stop:not(.lf-on) { opacity: 0.22; }
+	.trunk.lf .tk:not(.lf-on) { opacity: 0.3; }
+	.cols-lf .seg-r.dim { opacity: 0.18; }
+
+	/* side panel */
+	.drawer-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(10, 11, 18, 0.32); opacity: 0; transition: opacity 0.25s; }
+	.drawer-scrim.on { opacity: 1; }
+	.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 45; width: min(560px, 100vw); display: flex; flex-direction: column; background: var(--page); border-left: 1px solid var(--hair); box-shadow: -18px 0 40px rgba(10, 11, 18, 0.22); transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+	.drawer.on { transform: none; }
+	.dr-head { display: flex; align-items: flex-start; gap: 12px; padding: calc(14px + env(safe-area-inset-top)) 18px 14px; background: var(--ribbon) right bottom / 120% 100% no-repeat, var(--band); color: var(--band-ink); }
+	.dr-head h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+	.dr-t0 { flex: 1; min-width: 0; }
+	.dr-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 5px; font-size: 12.5px; color: var(--band-2); }
+	.dr-links { display: inline-flex; gap: 10px; margin-left: auto; }
+	.dr-links a { color: var(--band-ink); text-underline-offset: 3px; }
+	.dr-x { flex: none; width: 34px; height: 34px; border-radius: 4px; color: var(--band-2); font-size: 22px; line-height: 1; }
+	.dr-x:hover { color: var(--band-ink); background: rgba(255, 255, 255, 0.08); }
+	.dr-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px calc(28px + env(safe-area-inset-bottom)); }
+	.dr-facts { margin-bottom: 4px; }
+	.dr-sec { margin-top: 18px; padding: 14px 16px; border-radius: 4px; background: var(--panel); border: 1px solid var(--hair); }
+	.dr-sec h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink2); }
+	.dr-sec .note { margin: 6px 0 0; }
+	.dr-who { margin: 0 0 10px; }
+	.dr-ch + .dr-ch { margin-top: 12px; }
+	.dr-cl { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+	.dr-t { width: 100%; }
+	.dr-t td { padding: 7px 6px; vertical-align: top; }
+	.dr-t td:first-child { padding-left: 0; }
+	.dr-t td:last-child { padding-right: 0; }
+	.dr-wait { margin: 0; }
+
+	/* search */
+	dialog.srch { width: min(560px, calc(100vw - 24px)); max-height: min(70vh, 560px); margin: 10vh auto auto; padding: 0; border: 1px solid var(--hair); border-radius: 6px; background: var(--panel); color: var(--ink); box-shadow: 0 24px 60px rgba(10, 11, 18, 0.35); overflow: hidden; }
+	dialog.srch::backdrop { background: rgba(10, 11, 18, 0.4); }
+	.srch input { width: 100%; height: 50px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--hair); background: transparent; color: var(--ink); font: inherit; font-size: 16px; outline: none; }
+	#srchOut { max-height: calc(min(70vh, 560px) - 52px); overflow-y: auto; padding: 6px; }
+	.sr { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 4px; text-align: left; }
+	.sr.on, .sr:hover { background: var(--sunk); }
+	.sr-k { flex: none; width: 52px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+	.sr-t { min-width: 0; }
+	.sr-t b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.sr-t small { display: block; font-size: 12px; color: var(--muted); }
+	.sr-hint { padding: 10px; margin: 0; }
+
+	/* alerts: the strip, the bell and its list */
+	.ann.alert .ann-in { background: var(--band); color: var(--band-ink); border-bottom-color: var(--hair); }
+	.ann.alert .ann-k { background: var(--acc); color: #0a0b12; }
+	.ann.alert .ann-d { color: var(--band-2); }
+	#bellBtn { position: relative; }
+	#bellBtn.has::after { content: ''; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 2px var(--band); }
+	.alog { position: fixed; z-index: 46; top: calc(54px + env(safe-area-inset-top)); right: max(12px, calc((100vw - 1320px) / 2 + 16px)); width: min(380px, calc(100vw - 24px)); max-height: 60vh; overflow-y: auto; padding: 8px; border-radius: 6px; border: 1px solid var(--hair); background: var(--panel); box-shadow: 0 18px 44px rgba(10, 11, 18, 0.3); }
+	.alog h3 { margin: 4px 6px 8px; font-size: 13px; color: var(--ink2); }
+	.al { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; width: 100%; padding: 8px 6px; border-radius: 4px; text-align: left; }
+	.al:hover { background: var(--sunk); }
+	.al-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc-ink); align-self: center; }
+	.al b { font-weight: 700; }
+	.al-d { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink2); }
+	.al small { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); }
+	.legend .ln { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--ink); vertical-align: middle; }
+	.rev { margin-top: 12px; font-size: 13px; color: var(--ink2); }
+	.rev b { color: var(--ink); }
+	@media (max-width: 640px) {
+		.drawer { width: 100vw; border-left: 0; }
+		.dr-links { margin-left: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.drawer, .drawer-scrim { transition: none; }
+	}
 </style>
 </head>
 <body>
@@ -625,6 +703,12 @@
 			<div class="brand"><i class="mark" role="img" aria-label="Pact"></i><span>Markets</span></div>
 			<div class="status" id="status"><span class="dot"></span><span class="lbl" id="statusLbl">Connecting</span></div>
 			<div class="px" id="pxBand" title="ALGO/USD, live from Binance (Coinbase as backup)">ALGO <b id="pxBandV">–</b><span class="chg" id="pxBandC"></span></div>
+			<button class="theme" id="srchBtn" type="button" aria-label="Search pools, tokens, traders and wallets (press /)" title="Search (/)">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>
+			</button>
+			<button class="theme" id="bellBtn" type="button" aria-label="Alerts" title="Alerts">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2.2 2.2 0 0 0 4 0" /></svg>
+			</button>
 			<button class="theme fxbtn" id="fxBtn" type="button" aria-pressed="true" aria-label="Sound and big-fee moments">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.4h3.3L12 5.6v12.8l-4.7-3.8H4z" /><g class="on"><path d="M15.6 9.2a4 4 0 0 1 0 5.6" /><path d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8" /></g><g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5" /></g></svg>
 				<i class="lock"></i>
@@ -687,6 +771,13 @@
 					<div class="ph"><h2>Liquidity · last 24h</h2><a class="more" href="#liq" data-go="liq">Liquidity tab</a></div>
 					<div id="ovLiq"></div>
 				</div>
+				<div class="panel" id="pplPanel" hidden>
+					<div class="ph"><h2>People · last 30 days</h2><span class="sub" id="pplSub"></span></div>
+					<div class="facts" id="pplFacts"></div>
+					<div class="chart" id="pplChart" style="margin-top:14px"></div>
+					<div class="legend" id="pplLegend" style="margin-top:8px"></div>
+					<p class="note" id="pplNote"></p>
+				</div>
 				<div class="panel">
 					<div class="ph"><h2 id="paceTitle">Pace vs last month</h2>
 						<div class="pace-ctl">
@@ -702,8 +793,10 @@
 				<div class="panel">
 					<div class="ph"><h2>Market check</h2><span class="sub" id="chkSub"></span></div>
 					<p class="chk-read" id="chkRead"></p>
-					<div class="tw"><table id="chkTable"></table></div>
-					<p class="note pace-note" id="chkNote"></p>
+					<details class="tv"><summary>The numbers behind it</summary>
+						<div class="tw"><table id="chkTable"></table></div>
+						<p class="note pace-note" id="chkNote"></p>
+					</details>
 				</div>
 				<div class="panel">
 					<div class="ph"><h2>Monthly fees</h2><span class="sub" id="histSub"></span></div>
@@ -730,6 +823,7 @@
 	<section class="view" id="v-flow" role="tabpanel" aria-labelledby="t-flow" hidden>
 		<div class="toolbar">
 			<div class="seg" data-win="flow" role="group" aria-label="Time window"><button data-w="24h">24h</button><button data-w="7d">7 days</button><button data-w="30d">30 days</button></div>
+			<span id="flowLineF"></span>
 			<span class="note" data-cov></span>
 		</div>
 		<div class="panel">
@@ -854,6 +948,13 @@
 				<div id="shareTvl"></div>
 			</div>
 		</div>
+		<div class="panel" id="depthPanel">
+			<div class="ph"><h2>ALGO/USDC depth · Pact vs Tinyman</h2><span class="sub" id="depthSub"></span></div>
+			<div class="facts" id="depthFacts"></div>
+			<div class="chart" id="depthChart" style="margin-top:14px"><div class="empty">Reading the pools…</div></div>
+			<div class="legend" id="depthLegend" style="margin-top:8px"></div>
+			<p class="note">Depth is the value of the liquidity between today’s price and ±x%, which is what a trade moving the price that far would use. Pact’s clMM pools come from pact.fi’s liquidity map; its classic and weighted ALGO/USDC pools, and Tinyman’s, spread their liquidity over every price.</p>
+		</div>
 		<div class="panel" id="shareHistPanel" hidden>
 			<div class="ph"><h2>Pact's share over time</h2><span class="sub">Daily reading of 24h volume share</span></div>
 			<div class="chart" id="shareHist"></div>
@@ -931,6 +1032,16 @@
 </main>
 <div id="tip" role="status" aria-live="off"></div>
 
+<div class="drawer-scrim" id="drScrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-labelledby="drTitle" hidden>
+	<div class="dr-head"><div class="dr-t0"><h2 id="drTitle"></h2><div class="dr-sub" id="drSub"></div></div><button class="dr-x" id="drClose" type="button" aria-label="Close">×</button></div>
+	<div class="dr-body" id="drBody"></div>
+</aside>
+<dialog class="srch" id="srch" aria-label="Search">
+	<input id="srchIn" type="search" placeholder="Pair, token, trader, address, app id or NFD" autocomplete="off" spellcheck="false" aria-label="Search" />
+	<div id="srchOut" role="listbox"></div>
+</dialog>
+<div class="alog" id="alog" hidden><h3>Alerts</h3><div id="alogList"></div></div>
 <script id="payload" type="application/json">"__PAYLOAD__"</script>
 <script>
 'use strict';
@@ -963,16 +1074,20 @@ const NS = 'http://www.w3.org/2000/svg';
 
 /** Order-flow lines in their fixed colour order (mirrors collector/actors.mjs; market.json carries the same). */
 let LINES = [
-	{ key: 'hay', name: 'Hay router', kind: 'router', code: 'H' },
-	{ key: 'nkbd', name: 'NKBD arb', kind: 'arb', code: 'N' },
-	{ key: 'q6ww', name: 'Q6WW arb', kind: 'arb', code: 'Q' },
-	{ key: 'rcfx', name: 'RCFX bot', kind: 'arb', code: 'R' },
-	{ key: 'deflex', name: 'Deflex', kind: 'router', code: 'D' },
-	{ key: 'vestige', name: 'Vestige', kind: 'router', code: 'V' },
+	{ slot: 0, key: 'hay', name: 'Hay router', kind: 'router', code: 'H' },
+	{ slot: 1, key: 'nkbd', name: 'NKBD arb', kind: 'arb', code: 'N' },
+	{ slot: 2, key: 'q6ww', name: 'Q6WW arb', kind: 'arb', code: 'Q' },
+	{ slot: 3, key: 'rcfx', name: 'RCFX bot', kind: 'arb', code: 'R' },
+	{ slot: 4, key: 'deflex', name: 'Deflex', kind: 'router', code: 'D' },
+	{ slot: 5, key: 'vestige', name: 'Vestige', kind: 'router', code: 'V' },
 	{ key: 'bots', name: 'Other bots', kind: 'bot', code: 'B' },
 	{ key: 'wallets', name: 'Wallets', kind: 'wallet', code: 'W' }
 ];
-const lineOf = (k) => LINES.find((l) => l.key === k) || LINES[6];
+const lineOf = (k) => LINES.find((l) => l.key === k) || LINES.find((l) => l.key === 'bots') || LINES[0];
+/** Named lines are picked by the collector from the busiest traders and keep a colour slot (s0–s5) while they
+ *  stay busy; "Other bots" and "Wallets" have their own colours. (Older market.json files carry no slot.) */
+const KEY_SLOT = { hay: 0, nkbd: 1, q6ww: 2, rcfx: 3, deflex: 4, vestige: 5 };
+const lineTok = (k) => { const l = lineOf(k); const sl = l.slot != null ? l.slot : KEY_SLOT[l.key]; return sl != null ? 's' + sl : l.key; };
 const KIND = { router: 'Aggregator', arb: 'Arbitrage', bot: 'Bot', wallet: 'Wallet' };
 const TYPE = { cl: 'clMM', w: 'Weighted', cp: 'Classic', ss: 'Stable' };
 
@@ -1005,6 +1120,8 @@ const S = {
 	liqWallet: null,
 	poolType: 'all',
 	poolQuery: '',
+	lineF: null, // one order-flow line shown alone (setLineF)
+	lastBy: new Map(), // sender → its latest live swap (s), for the "top trader quiet" alert
 	poolsAll: false,
 	rosterAll: false,
 	gapAll: false,
@@ -1075,7 +1192,7 @@ function ago(t) {
 }
 function bullet(line, title) {
 	const l = lineOf(line);
-	return '<span class="bul l-' + l.key + '" title="' + esc(title || l.name) + '" aria-hidden="true">' + l.code + '</span>';
+	return '<span class="bul l-' + lineTok(l.key) + '" title="' + esc(title || l.name) + '" aria-hidden="true">' + l.code + '</span>';
 }
 
 // ─── months: the fee counter restarts on the 1st (feed.tz, UTC+7) ───
@@ -1185,7 +1302,8 @@ function apply(r) {
 		S.cl.days.set(d, row);
 	}
 	S.recent.unshift(r);
-	if (S.recent.length > 60) S.recent.pop();
+	if (S.recent.length > 400) S.recent.pop();
+	if (r.s) S.lastBy.set(r.s, Math.max(S.lastBy.get(r.s) || 0, r.ts / 1000));
 }
 function sums() {
 	const now = Date.now() / 1000, d0 = dayStartS(now);
@@ -1291,7 +1409,7 @@ function yGrid(m, W, Y, yMax, steps, fmt) {
 	return g;
 }
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const lineColor = (k) => 'var(--l-' + lineOf(k).key + ')';
+const lineColor = (k) => 'var(--l-' + lineTok(k) + ')';
 
 // ─── OVERVIEW ───
 function renderMonth() {
@@ -1324,7 +1442,24 @@ function renderMonth() {
 		'<div class="fact"><div class="l">Volume this month</div><div class="v">' + usd(vol) + '</div>' + (vs || '<div class="d">' + count(S.swaps) + ' swaps</div>') + '</div>' +
 		fact('Fee per $1K traded', vol ? usd((S.total / vol) * 1000, 2) : '–', 'Blended across pools');
 	tickFacts($('monthFacts'));
+	renderRevenue();
 	renderGain();
+}
+/** Pact's revenue this month: protocol fees + block rewards (+ farm fees and the Haystack referral where the treasury data is open). */
+function renderRevenue() {
+	let el = $('revLine');
+	if (!el) { $('monthFacts').insertAdjacentHTML('afterend', '<div class="rev" id="revLine"></div>'); el = $('revLine'); }
+	const f = S.feed;
+	if (!f.monthEnd) return void (el.hidden = true);
+	const px = AlgoPrice.price() || f.algoUsd || 0, blk = Rewards.month().algo * px;
+	let farm = 0, ref = 0, more = false;
+	if (T.data && T.data.ledger) {
+		const z = rptSum(T.data, f.genesis, Date.now() / 1000 + 86400);
+		farm = z.farmUsd; ref = z.ref; more = true;
+	}
+	const tot = S.proto + blk + farm + ref;
+	el.hidden = false;
+	el.innerHTML = 'Pact revenue in ' + esc(monthName(f.genesis)) + ': <b class="tab-nums">' + usd(tot, 0) + '</b> = protocol fees ' + usd(S.proto, 0) + ' + block rewards ' + usd(blk, 0) + (more ? ' + farm fees ' + usd(farm, 0) + ' + Haystack referral ' + usd(ref, 0) : ' <span class="muted">(farm fees and referral are in the Treasury view)</span>');
 }
 function fact(l, v, d, cls) {
 	return '<div class="fact"><div class="l">' + esc(l) + '</div><div class="v">' + v + '</div>' + (d ? '<div class="d ' + (cls || '') + '">' + d + '</div>' : '') + '</div>';
@@ -1595,16 +1730,18 @@ function lineShareBar(w, el) {
 		g += '<g class="tk" data-k="' + l.key + '"><path class="seg-r" d="' + d + '" fill="' + lineColor(l.key) + '"/>';
 		if (sw >= 30) {
 			const cx = x + Math.min(13, sw / 2);
-			g += '<circle cx="' + f1(cx) + '" cy="' + y + '" r="9" fill="' + lineColor(l.key) + '" stroke="var(--panel)" stroke-width="2"/><text class="bt" x="' + f1(cx) + '" y="' + (y + 3.7) + '" text-anchor="middle" fill="var(--on-' + l.key + ')">' + l.code + '</text>';
+			g += '<circle cx="' + f1(cx) + '" cy="' + y + '" r="9" fill="' + lineColor(l.key) + '" stroke="var(--panel)" stroke-width="2"/><text class="bt" x="' + f1(cx) + '" y="' + (y + 3.7) + '" text-anchor="middle" fill="var(--on-' + lineTok(l.key) + ')">' + l.code + '</text>';
 			g += '<text class="lbl2" x="' + f1(x + 2) + '" y="' + (H - 4) + '">' + pct(v / tot, 0) + '</text>';
 		}
 		g += '<rect class="hit" x="' + f1(x) + '" y="0" width="' + f1(sw + gap) + '" height="' + H + '"/></g>';
 		x += sw + gap;
 	});
-	el.innerHTML = '<div class="trunk-wrap">' + svgOpen(W, H, 'trunk').replace('role="img"', 'role="img" aria-label="' + esc(rows.map((r) => r[0].name + ' ' + pct(r[1] / tot, 0)).join(', ')) + '"') + g + '</svg></div>' +
+	el.innerHTML = '<div class="trunk-wrap">' + svgOpen(W, H, 'trunk' + (S.lineF ? ' lf' : '')).replace('role="img"', 'role="img" aria-label="' + esc(rows.map((r) => r[0].name + ' ' + pct(r[1] / tot, 0)).join(', ')) + '"') + g + '</svg></div>' +
 		'<div class="legend" style="margin-top:10px">' +
-		rows.map((r) => '<span class="k">' + bullet(r[0].key) + esc(r[0].name) + ' <b class="tab-nums">' + usd(r[1]) + '</b></span>').join('') + '</div>';
+		rows.map((r) => lineBtn(r[0].key, bullet(r[0].key) + esc(r[0].name) + ' <b class="tab-nums">' + usd(r[1]) + '</b>')).join('') + '</div>';
 	const svg = el.querySelector('svg');
+	if (S.lineF) svg.querySelectorAll('.tk').forEach((t) => t.classList.toggle('lf-on', t.dataset.k === S.lineF));
+	svg.addEventListener('click', (e) => { const seg = e.target.closest('[data-k]'); if (seg) setLineF(seg.dataset.k); });
 	hover(svg, (px, py, e) => {
 		const seg = e.target.closest('[data-k]');
 		if (!seg) { svg.classList.remove('hl'); return null; }
@@ -1747,8 +1884,8 @@ function depRow(r, fresh) {
 		'<span class="amt"><b>' + usd(r.usd || 0) + '</b><small' + (tierOf(r.fee) >= 4 ? ' class="hot"' : '') + '>fee ' + usd(r.fee) + '</small></span>' +
 		'<div class="dd"><div><p>Fee <b>' + fx(r.fee) + '</b> · protocol ' + fx(r.proto || 0) + ' · LPs ' + fx(lp) + (r.usd ? ' · ' + pct(r.fee / r.usd, 2) + ' of the trade' : '') + '</p>' +
 		'<p>' + (/^\d+$/.test(round) ? '<a href="https://allo.info/block/' + round + '" target="_blank" rel="noopener">Block ' + num(+round, 0) + '</a>' : '') +
-		(r.s ? ' · sent by <a href="https://allo.info/account/' + esc(r.s) + '" target="_blank" rel="noopener">' + esc(short(r.s)) + '</a>' : '') +
-		(r.pool ? ' · <a href="https://allo.info/application/' + esc(r.pool) + '" target="_blank" rel="noopener">pool ' + esc(r.pool) + '</a>' : '') + '</p></div></div></li>';
+		(r.s ? ' · sent by ' + walletBtn(r.s, esc(short(r.s))) : '') +
+		(r.pool ? ' · ' + poolBtn(r.pool, 'pool ' + esc(r.pool)) : '') + '</p></div></div></li>';
 }
 /**
  * The live board. New swaps pull in at the top in their line's colour and the rows below slide
@@ -1767,7 +1904,8 @@ function renderDep(freshIds) {
 	const move = freshIds && freshIds.size && !reduced() && !document.hidden;
 	const before = new Map();
 	if (move) ol.querySelectorAll('li[data-id]').forEach((li) => before.set(li.dataset.id, li.getBoundingClientRect().top));
-	ol.innerHTML = S.recent.slice(0, 15).map((r) => depRow(r, freshIds && freshIds.has(r.id))).join('');
+	const list = S.lineF ? S.recent.filter((r) => actorOf(r.s, r.id).line === S.lineF) : S.recent;
+	ol.innerHTML = list.length ? list.slice(0, 15).map((r) => depRow(r, freshIds && freshIds.has(r.id))).join('') : '<li class="empty" style="display:block">No ' + esc(lineOf(S.lineF).name) + ' swaps among the latest ' + S.recent.length + '.</li>';
 	if (move) {
 		let n = 0;
 		ol.querySelectorAll('li[data-id]').forEach((li) => {
@@ -1782,7 +1920,7 @@ function renderDep(freshIds) {
 	}
 	$('depNew').hidden = true;
 	const s = sums();
-	$('depSub').textContent = count(s.daySwaps) + ' swaps · ' + usd(s.dayVol) + ' in 24h';
+	$('depSub').innerHTML = S.lineF ? lineChip() : count(s.daySwaps) + ' swaps · ' + usd(s.dayVol) + ' in 24h';
 }
 function bindDep() {
 	const ol = $('dep');
@@ -1803,7 +1941,7 @@ function bindDep() {
 		if (open) li.classList.add('open');
 	};
 	ol.addEventListener('click', (e) => {
-		if (e.target.closest('a')) return;
+		if (e.target.closest('a,button')) return;
 		const li = e.target.closest('li[data-id]');
 		if (li) toggle(li);
 	});
@@ -2129,7 +2267,7 @@ const Fx = (() => {
 		st.target = target;
 		const wasOn = box.classList.contains('on');
 		box.className = 'ann ' + kind + (wasOn ? ' on' : '');
-		btn.innerHTML = '<span class="wrap ann-row"><span class="ann-k">' + label + '</span><b class="ann-v">' + value + '</b><span class="ann-d">' + detail + '</span><span class="ann-go">' + (target.swap ? 'See the swap' : 'Block rewards') + '</span></span>';
+		btn.innerHTML = '<span class="wrap ann-row"><span class="ann-k">' + label + '</span><b class="ann-v">' + value + '</b><span class="ann-d">' + detail + '</span><span class="ann-go">' + (target.text || (target.swap ? 'See the swap' : 'Block rewards')) + '</span></span>';
 		btn.tabIndex = 0;
 		if (!wasOn) { void box.offsetWidth; box.classList.add('on'); }
 		clearTimeout(st.annTimer);
@@ -2144,7 +2282,14 @@ const Fx = (() => {
 	function go() {
 		const t = st.target;
 		hide();
+		goTo(t);
+	}
+	function goTo(t) {
 		if (!t) return;
+		if (t.pool) return Drawer.pool(t.pool);
+		if (t.wallet) return Drawer.wallet(t.wallet);
+		if (t.tab) return setTab(t.tab);
+		if (t.url) return void open(t.url, '_blank', 'noopener');
 		if (S.tab !== 'overview') setTab('overview');
 		if (t.swap) {
 			Dep.open = t.swap;
@@ -2156,6 +2301,12 @@ const Fx = (() => {
 		if (t.swap && el.tagName === 'LI') el.focus({ preventScroll: true });
 	}
 
+	/** An alert (Alerts): shown whether or not big-fee moments are on; a soft tone only if sound is. */
+	function notice(a) {
+		if (audible()) Sound.play('block');
+		const d = /<span/.test(a.detail) ? a.detail : '<span>' + a.detail + '</span>';
+		announce(1, 'alert', esc(a.label), a.value, d, a.target, 6500);
+	}
 	function ding(r) {
 		if (!audible()) return;
 		const now = performance.now();
@@ -2175,7 +2326,7 @@ const Fx = (() => {
 		announce(whale ? 3 : 2, whale ? 'whale' : 'big', label, '+' + usd(r.fee, 2),
 			bullet(a.line, a.name) + '<span>' + esc(r.a) + ' → ' + esc(r.b) + ' · ' + usd(r.usd || 0) + ' swap · ' + esc(a.name) + (more ? ' · and ' + more + ' more' : '') + '</span>',
 			{ swap: r.id }, whale ? 7500 : 5500);
-		const ink = cssVar('--ink'), lc = cssVar('--l-' + lineOf(a.line).key) || ink, gold = cssVar('--signal');
+		const ink = cssVar('--ink'), lc = cssVar('--l-' + lineTok(a.line)) || ink, gold = cssVar('--signal');
 		const fig = $('feeFig').getBoundingClientRect();
 		const figSeen = S.tab === 'overview' && fig.bottom > 110 && fig.top < innerHeight;
 		if (figSeen) {
@@ -2226,7 +2377,7 @@ const Fx = (() => {
 		announce(1, 'block', 'Block reward', '+' + num(algo, 2) + ' ALGO', '<span>' + esc(name) + ' proposed block ' + num(round, 0) + (p ? ' · ≈ ' + usd(algo * p, 2) : '') + '</span>', { block: round }, 5000);
 	}
 	return {
-		init, sync, swaps, block, audible,
+		init, sync, swaps, block, audible, notice, goTo,
 		on: () => st.on,
 		takeHot: () => { const h = Date.now() - st.hot < 2000; st.hot = 0; return h; },
 		title: () => (st.title && st.title.until > Date.now() ? st.title.text + ' · ' : '')
@@ -2658,8 +2809,9 @@ function renderFlow() {
 		fact('Volume', usd(w.vol), count(w.n) + ' swaps') +
 		fact('Fees', usd(w.fees, 2), 'Protocol ' + usd(w.proto, 2)) +
 		fact('Arbitrage and bots', pct(share(['arb', 'bot']), 0), 'of volume') +
-		fact('Aggregators', pct(share(['router']), 0), 'Hay, Deflex, Vestige') +
+		fact('Aggregators', pct(share(['router']), 0), LINES.filter((l) => l.kind === 'router').map((l) => l.name.replace(' router', '')).join(', ') || 'Hay, Deflex, Vestige') +
 		fact('Wallets', pct(share(['wallet']), 0), 'Direct, non-bot');
+	$('flowLineF').innerHTML = lineChip();
 	renderFlowMap(w);
 	renderFlowCols();
 	renderRoster(w);
@@ -2729,7 +2881,7 @@ function renderFlowMap(w) {
 		const x = f1(cx(i)), y1 = head - (narrow ? 8 : 10), y2 = ry(Math.max.apply(null, js));
 		const faint = sv.get(l.key) / Array.from(sv.values()).reduce((q, v) => q + v, 0) < 0.01; // under 1%: a thin, muted line
 		g += '<g class="trk" data-l="' + l.key + '"><line x1="' + x + '" x2="' + x + '" y1="' + y1 + '" y2="' + f1(y2) + '" stroke="' + lineColor(l.key) + '" stroke-width="' + (faint ? 3 : 6) + '"' + (faint ? ' stroke-opacity=".45"' : '') + ' stroke-linecap="round"/>' +
-			'<circle cx="' + x + '" cy="11" r="10" fill="' + lineColor(l.key) + '"/><text class="bt" x="' + x + '" y="14.8" text-anchor="middle" fill="var(--on-' + l.key + ')">' + l.code + '</text>' +
+			'<circle cx="' + x + '" cy="11" r="10" fill="' + lineColor(l.key) + '"/><text class="bt" x="' + x + '" y="14.8" text-anchor="middle" fill="var(--on-' + lineTok(l.key) + ')">' + l.code + '</text>' +
 			(narrow ? '' : '<text class="vv" x="' + x + '" y="36" text-anchor="middle">' + usd(sv.get(l.key)) + '</text>') +
 			'<rect class="hit" x="' + f1(cx(i) - sp / 2) + '" y="0" width="' + f1(sp) + '" height="' + (head - 4) + '"/></g>';
 	});
@@ -2739,9 +2891,17 @@ function renderFlowMap(w) {
 		g += '<g class="stop" data-l="' + x[0] + '" data-p="' + esc(x[1]) + '"><circle cx="' + f1(cx(i)) + '" cy="' + f1(ry(j)) + '" r="' + f1(r) + '" fill="' + lineColor(x[0]) + '" stroke="var(--panel)" stroke-width="2"/>' +
 			'<rect class="hit" x="' + f1(cx(i) - hr) + '" y="' + f1(ry(j) - hr) + '" width="' + f1(hr * 2) + '" height="' + f1(hr * 2) + '"/></g>';
 	}
-	box.innerHTML = svgOpen(W, H, 'fm') + g + '</svg>' +
-		'<div class="legend" style="margin-top:12px">' + srcs.map((l) => '<span class="k">' + bullet(l.key) + esc(l.name) + ' <b class="tab-nums">' + usd(sv.get(l.key)) + '</b></span>').join('') + '</div>';
+	box.innerHTML = svgOpen(W, H, 'fm' + (S.lineF ? ' lf' : '')) + g + '</svg>' +
+		'<div class="legend" style="margin-top:12px">' + srcs.map((l) => lineBtn(l.key, bullet(l.key) + esc(l.name) + ' <b class="tab-nums">' + usd(sv.get(l.key)) + '</b>')).join('') + '</div>';
 	const svg = box.querySelector('svg');
+	if (S.lineF) svg.querySelectorAll('.trk,.stop').forEach((el) => el.classList.toggle('lf-on', el.dataset.l === S.lineF));
+	// Click a line to show only its swaps; a pool (row or dot) to open its panel.
+	svg.addEventListener('click', (e) => {
+		const el = e.target.closest('.stop,.trk,.stn');
+		if (!el) return;
+		if (el.classList.contains('trk')) return setLineF(el.dataset.l);
+		if (el.dataset.p && el.dataset.p !== 'other') Drawer.pool(el.dataset.p);
+	});
 	fitText(svg.querySelectorAll('.stn'), Lw - 10);
 	const lineTot = (l) => sv.get(l) || 0;
 	const set = (fn) => {
@@ -2795,7 +2955,8 @@ function renderFlowCols() {
 	let rows = hourly ? m.hourly || [] : m.series.slice(S.win.flow === '7d' ? -7 : -30);
 	$('colsTitle').textContent = hourly ? 'Volume by line, per hour' : 'Volume by line, per day';
 	const present = LINES.filter((l) => rows.some((r) => r[5][l.key] > 0));
-	$('colsLegend').innerHTML = present.map((l) => '<span class="k l-' + l.key + '"><i class="sw"></i>' + esc(l.name) + '</span>').join('');
+	$('colsLegend').innerHTML = present.map((l) => lineBtn(l.key, '<i class="sw" style="--c:' + lineColor(l.key) + '"></i>' + esc(l.name))).join('');
+	box.classList.toggle('cols-lf', !!S.lineF);
 	if (!rows.length) return void (box.innerHTML = '<div class="empty">No data yet.</div>');
 	const W = box.clientWidth || 360, H = 220, mg = { l: 48, r: 4, t: 8, b: 22 };
 	const yMax = niceMax(Math.max.apply(null, rows.map((r) => r[1])) * 1.05);
@@ -2810,7 +2971,7 @@ function renderFlowCols() {
 		parts.forEach((p, j) => {
 			const h = (p[1] / yMax) * (H - mg.t - mg.b), top = y0 - h;
 			const hh = Math.max(0, h - (j > 0 ? 2 : 0));
-			if (hh > 0.3) segs += j === parts.length - 1 ? '<path class="seg-r" d="' + colPath(x, f1(top), f1(bw), f1(hh)) + '" fill="' + lineColor(p[0]) + '"/>' : '<rect class="seg-r" x="' + x + '" y="' + f1(top) + '" width="' + f1(bw) + '" height="' + f1(hh) + '" fill="' + lineColor(p[0]) + '"/>';
+			if (hh > 0.3) segs += S.lineF && p[0] !== S.lineF ? '<rect class="seg-r dim" x="' + x + '" y="' + f1(top) + '" width="' + f1(bw) + '" height="' + f1(hh) + '" fill="' + lineColor(p[0]) + '"/>' : j === parts.length - 1 ? '<path class="seg-r" d="' + colPath(x, f1(top), f1(bw), f1(hh)) + '" fill="' + lineColor(p[0]) + '"/>' : '<rect class="seg-r" x="' + x + '" y="' + f1(top) + '" width="' + f1(bw) + '" height="' + f1(hh) + '" fill="' + lineColor(p[0]) + '"/>';
 			y0 = top;
 		});
 		g += '<g class="col" data-i="' + i + '">' + segs + '</g>';
@@ -2875,7 +3036,7 @@ function renderRoster(w) {
 	});
 	$('rosterSub').textContent = 'Top ' + rows.length + ' senders by volume · contracts are named by their app id';
 	table($('roster'), 'roster', [
-		{ k: 'name', label: 'Sender', fmt: (r) => '<span class="who">' + bullet(r.line) + '<span class="t"><b><a href="' + (r.app ? 'https://allo.info/application/' + r.app : 'https://allo.info/account/' + r.addr) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></b><small>' + esc(r.sub) + '</small></span></span>' },
+		{ k: 'name', label: 'Sender', fmt: (r) => '<span class="who">' + bullet(r.line) + '<span class="t"><b>' + walletBtn(r.addr, esc(Names.get(r.addr) || r.name)) + '</b><small>' + esc(r.sub) + '</small></span></span>' },
 		{ k: 'kind', label: 'Type', opt: 1, fmt: (r) => '<span class="tag">' + esc(r.kind) + '</span>' },
 		{ k: 'vol', label: 'Volume', n: 1, fmt: (r) => usd(r.vol) },
 		{ k: 'share', label: 'Share', n: 1, fmt: (r) => pct(r.share) },
@@ -2966,7 +3127,13 @@ function poolRows() {
 		}
 		r.vol = vol; r.fees = fees; r.proto = proto; r.n = n;
 	}
-	for (const r of byId.values()) r.turn = r.tvl > 0 ? r.vol / days / r.tvl : null;
+	// LP APR from the fees this tracker counts (net of Pact's cut) over the days the window covers.
+	const covered = w ? Math.max(1 / 24, Math.min(days, ((m.updatedAt || Date.now() / 1000) - w.from) / 86400)) : days;
+	for (const r of byId.values()) {
+		r.turn = r.tvl > 0 ? r.vol / days / r.tvl : null;
+		r.aprPact = r.apr;
+		r.apr = r.tvl > 0 ? ((r.fees - r.proto) / covered) * 365 / r.tvl : null;
+	}
 	return Array.from(byId.values());
 }
 function pairOf(a, b) {
@@ -3003,17 +3170,17 @@ function renderPools() {
 	const q = S.poolQuery.trim().toLowerCase();
 	const rows = all.filter((r) => (S.poolType === 'all' || r.type === S.poolType) && (!q || r.name.toLowerCase().includes(q) || r.id.includes(q)) && (r.tvl > 0 || r.vol > 0));
 	const n = table($('poolsTable'), 'pools', [
-		{ k: 'name', label: 'Pool', fmt: (r) => '<span class="who"><span class="t"><b><a href="https://pact.fi/pool/' + r.id + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></b><small>' + (r.type ? TYPE[r.type] : '') + (r.fee != null ? (r.type ? ' · ' : '') + feeTier(r.fee) : '') + '<span class="opt"> · ' + r.id + '</span></small></span></span>' },
+		{ k: 'name', label: 'Pool', fmt: (r) => '<span class="who"><span class="t"><b>' + poolBtn(r.id, esc(r.name)) + '</b><small>' + (r.type ? TYPE[r.type] : '') + (r.fee != null ? (r.type ? ' · ' : '') + feeTier(r.fee) : '') + '<span class="opt"> · ' + r.id + '</span></small></span></span>' },
 		{ k: 'tvl', label: 'TVL', n: 1, fmt: (r) => (r.tvl == null ? '–' : usd(r.tvl)) },
 		{ k: 'vol', label: 'Volume ' + wl, n: 1, fmt: (r) => usd(r.vol) },
 		{ k: 'turn', label: 'Turnover / day', n: 1, opt: 1, fmt: (r) => (r.turn == null ? '–' : pct(r.turn)) },
-		{ k: 'apr', label: 'Fee APR', n: 1, opt: 1, fmt: (r) => (r.apr == null ? '–' : pct(r.apr, 1)) },
+		{ k: 'apr', label: 'LP APR ' + wl, n: 1, opt: 1, fmt: (r) => (r.apr == null ? '–' : '<span title="' + (r.aprPact != null ? 'pact.fi says ' + pct(r.aprPact, 1) : '') + '">' + pct(r.apr, 1) + '</span>') },
 		{ k: 'farm', label: 'Farm APR', n: 1, opt: 1, fmt: (r) => (r.farm ? pct(r.farm, 1) : '–') },
 		{ k: 'fees', label: 'Fees ' + wl, n: 1, fmt: (r) => usd(r.fees, 2) },
 		{ k: 'proto', label: 'Protocol ' + wl, n: 1, opt: 1, fmt: (r) => usd(r.proto, 2) },
 		{ k: 'chg', label: '24h price', sortable: false, opt: 1, fmt: (r) => sparkSvg(r.spark) }
 	], rows, S.poolsAll ? 0 : 60);
-	$('poolsSub').textContent = num(rows.length) + ' pools · Fee APR from pact.fi; fees and protocol earnings counted from each swap at the pool\'s on-chain fee split';
+	$('poolsSub').textContent = num(rows.length) + ' pools · fees counted from each swap at the pool\'s on-chain fee split; LP APR = what LPs earned in the window (fees minus Pact\'s cut), per year, over today\'s TVL · click a pool for its details';
 	moreBtn($('poolsMore'), n, 60, S.poolsAll, 'pools', () => { S.poolsAll = !S.poolsAll; renderPools(); });
 }
 
@@ -3166,8 +3333,8 @@ function renderBig() {
 	});
 	table($('bigTable'), 'big', [
 		{ k: 't', label: 'When', opt: 1, fmt: (r) => '<span class="tab-nums" style="white-space:nowrap">' + dayLabel(r.t) + ' · ' + hhmm(r.t) + '</span>' },
-		{ k: 'name', label: 'Sender', fmt: (r) => '<span class="who">' + bullet(r.line) + '<span class="t"><b>' + esc(r.name) + '</b><small class="phone-only">' + esc(r.a) + ' → ' + esc(r.b) + '</small><small class="phone-only">' + dayLabel(r.t) + ' · ' + hhmm(r.t) + '</small></span></span>' },
-		{ k: 'a', label: 'Swap', opt: 1, fmt: (r) => '<span style="white-space:nowrap">' + esc(r.a) + ' → ' + esc(r.b) + '</span> <span class="muted">' + esc(r.pair) + '</span>' },
+		{ k: 'name', label: 'Sender', fmt: (r) => '<span class="who">' + bullet(r.line) + '<span class="t"><b>' + walletBtn(r.addr, esc(Names.get(r.addr) || r.name)) + '</b><small class="phone-only">' + esc(r.a) + ' → ' + esc(r.b) + '</small><small class="phone-only">' + dayLabel(r.t) + ' · ' + hhmm(r.t) + '</small></span></span>' },
+		{ k: 'a', label: 'Swap', opt: 1, fmt: (r) => '<span style="white-space:nowrap">' + esc(r.a) + ' → ' + esc(r.b) + '</span> ' + poolBtn(r.pool, '<span class="muted">' + esc(r.pair) + '</span>') },
 		{ k: 'usd', label: 'Size', n: 1, fmt: (r) => usd(r.usd) },
 		{ k: 'fee', label: 'Fee', n: 1, fmt: (r) => usd(r.fee, 2) }
 	], rows);
@@ -3207,6 +3374,7 @@ function shareBlock(el, pact, tm, label) {
 		'<div class="legend"><span class="k" style="--c:var(--acc-fill)"><i class="sw"></i>Pact <b class="tab-nums">' + usd(pact) + '</b></span><span class="k" style="--c:var(--cmp)"><i class="sw"></i>Tinyman <b class="tab-nums">' + usd(tm) + '</b></span></div>';
 }
 function renderGap() {
+	Depth.render();
 	const m = S.market;
 	if (!m || !m.snap) return void ($('gapTable').innerHTML = '<tr><td><div class="empty">Loading market data…</div></td></tr>');
 	const s = m.snap;
@@ -3358,7 +3526,7 @@ function renderLiq() {
 	const maxNet = Math.max.apply(null, rows.map((r) => Math.abs(r.net)).concat([1]));
 	$('liqPoolsSub').textContent = num(rows.length) + ' pools with adds or removes' + (who ? ' by this wallet' : '');
 	table($('liqPools'), 'liqPools', [
-		{ k: 'name', label: 'Pool', fmt: (r) => '<span class="who"><span class="t"><b><a href="https://pact.fi/pool/' + r.id + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></b><small>' + esc(LQ_TYPE[r.type] || '') + (r.fee != null ? ' · ' + feeTier(r.fee) : '') + (r.tvl != null ? ' · TVL ' + usd(r.tvl) : '') + '</small></span></span>' },
+		{ k: 'name', label: 'Pool', fmt: (r) => '<span class="who"><span class="t"><b>' + poolBtn(r.id, esc(r.name)) + '</b><small>' + esc(LQ_TYPE[r.type] || '') + (r.fee != null ? ' · ' + feeTier(r.fee) : '') + (r.tvl != null ? ' · TVL ' + usd(r.tvl) : '') + '</small></span></span>' },
 		{ k: 'add', label: 'Added', n: 1, fmt: (r) => (r.add ? usd(r.add) : '–') },
 		{ k: 'rem', label: 'Removed', n: 1, fmt: (r) => (r.rem ? usd(r.rem) : '–') },
 		{ k: 'net', label: 'Net', n: 1, fmt: (r) => '<span style="white-space:nowrap">' + (r.net >= 0 ? '+' : '−') + usd(Math.abs(r.net)) + '</span>' + netBar(r.net, maxNet) },
@@ -3643,6 +3811,7 @@ const LiveLiq = (() => {
 			const have = new Set(L.events.map(key));
 			const fresh = found.filter((e) => !have.has(key(e)));
 			for (const e of fresh) { apply(L, e); live.push(e); refreshTvl(L, e[2]); }
+			Alerts.lp(fresh);
 			if (fresh.length) {
 				if (S.tab === 'liq') renderLiq();
 				if (S.tab === 'overview') renderOvLiq();
@@ -4371,6 +4540,605 @@ function bindReport() {
 		window.print();
 	};
 }
+// ─── interactivity: pool and wallet panels, search, line filter, links, alerts ───
+
+/** A pool's or a wallet's name that opens its side panel; a line's name that filters the board to it. */
+const poolBtn = (id, label) => '<button type="button" class="lk" data-open-pool="' + esc(id) + '">' + label + '</button>';
+const walletBtn = (addr, label) => '<button type="button" class="lk" data-open-wallet="' + esc(addr) + '">' + label + '</button>';
+const lineBtn = (k, label) => '<button type="button" class="k lk-line' + (S.lineF === k ? ' sel' : '') + '" data-line="' + esc(k) + '" aria-pressed="' + (S.lineF === k) + '" title="Show only ' + esc(lineOf(k).name) + '">' + label + '</button>';
+/** An application's account address: base32 of SHA-512/256("appID" ‖ id as 8 bytes) with its checksum. */
+function appAddr(id) {
+	const b = new Uint8Array(13);
+	b.set([97, 112, 112, 73, 68]);
+	let v = BigInt(id);
+	for (let i = 12; i >= 5; i--) { b[i] = Number(v & 255n); v >>= 8n; }
+	return algoAddress(SHA(b));
+}
+const isAddr = (s) => /^[A-Z2-7]{58}$/.test(s);
+const nameOfWallet = (a) => Names.get(a) || actorOf(a).name;
+function poolLabel(id) {
+	const p = S.market && S.market.snap && S.market.snap.pact.find((x) => x[0] === String(id));
+	const meta = poolMeta(id);
+	const name = p ? pairOf(p[3], p[5]) : meta ? meta[0] : 'Pool ' + id;
+	const type = p ? p[1] : meta ? meta[2] : null, fee = p ? p[2] : meta ? meta[1] : null;
+	return { name, type, fee, row: p || null, tier: (type ? TYPE[type] + ' · ' : '') + (fee != null ? feeTier(fee) : '') };
+}
+/** pact.fi and chain reads for the panels, kept a couple of minutes. */
+const Cache = new Map();
+async function cachedJSON(url, ttl) {
+	const c = Cache.get(url);
+	if (c && Date.now() - c.at < (ttl || 120000)) return c.v;
+	const v = await getJSON(url);
+	Cache.set(url, { at: Date.now(), v });
+	return v;
+}
+
+// ─── the URL keeps the view: #tab?pool=…|wallet=…&line=…&win=…&type=… ───
+const Url = {
+	parse() {
+		const [t, q] = location.hash.slice(1).split('?');
+		return { tab: decodeURIComponent(t || ''), q: new URLSearchParams(q || '') };
+	},
+	write() {
+		const q = new URLSearchParams();
+		if (Drawer.cur) q.set(Drawer.cur.kind, Drawer.cur.id);
+		if (S.lineF) q.set('line', S.lineF);
+		if (S.win[S.tab] && S.tab !== 'overview') q.set('win', S.win[S.tab]);
+		if (S.tab === 'pools' && S.poolType !== 'all') q.set('type', S.poolType);
+		const h = '#' + S.tab + (String(q) ? '?' + q : '');
+		if (location.hash !== h) history.replaceState(null, '', h);
+	},
+	/** Filters before the tab draws; the panel once the tab is up. */
+	applyFilters(q) {
+		const w = q.get('win');
+		const t = Url.parse().tab;
+		if (w && ['24h', '7d', '30d'].includes(w) && S.win[t] != null) S.win[t] = w;
+		const ty = q.get('type');
+		if (ty && ['all', 'cl', 'w', 'cp', 'ss'].includes(ty)) S.poolType = ty;
+		S.lineF = q.get('line') || null;
+	},
+	applyPanel(q) {
+		const p = q.get('pool'), w = q.get('wallet');
+		if (p && /^\d+$/.test(p)) Drawer.pool(p, true);
+		else if (w && isAddr(w)) Drawer.wallet(w, true);
+		else if (Drawer.cur) Drawer.close(true);
+	}
+};
+
+// ─── side panel (a pool or a wallet) ───
+const Drawer = {
+	cur: null,
+	seq: 0,
+	back: null,
+	open(kind, id, fromUrl) {
+		const el = $('drawer');
+		if (!this.cur) this.back = document.activeElement;
+		this.cur = { kind, id: String(id) };
+		this.seq++;
+		el.hidden = $('drScrim').hidden = false;
+		requestAnimationFrame(() => { el.classList.add('on'); $('drScrim').classList.add('on'); });
+		$('drBody').scrollTop = 0;
+		if (!fromUrl) Url.write();
+		this.render();
+		$('drClose').focus({ preventScroll: true });
+	},
+	pool(id, fromUrl) { this.open('pool', id, fromUrl); },
+	wallet(addr, fromUrl) { this.open('wallet', addr, fromUrl); },
+	close(fromUrl) {
+		if (!this.cur) return;
+		this.cur = null;
+		this.seq++;
+		const el = $('drawer');
+		el.classList.remove('on');
+		$('drScrim').classList.remove('on');
+		setTimeout(() => { if (!this.cur) el.hidden = $('drScrim').hidden = true; }, 260);
+		if (!fromUrl) Url.write();
+		if (this.back && this.back.focus && document.contains(this.back)) this.back.focus({ preventScroll: true });
+	},
+	render() {
+		if (!this.cur) return;
+		this.stale = !S.market; // opened from a link before the market data: drawn again when it arrives
+		const seq = ++this.seq; // a slower answer from an earlier draw mustn't land in this one
+		if (this.cur.kind === 'pool') poolPanel(this.cur.id, seq);
+		else walletPanel(this.cur.id, seq);
+	},
+	live(seq) { return seq === this.seq; }
+};
+const sec = (title, body, id) => '<section class="dr-sec"' + (id ? ' id="' + id + '"' : '') + '><h3>' + title + '</h3>' + body + '</section>';
+const wait = (msg) => '<p class="note dr-wait">' + (msg || 'Loading…') + '</p>';
+function drHead(title, sub, links) {
+	$('drTitle').innerHTML = title;
+	$('drSub').innerHTML = sub + (links.length ? '<span class="dr-links">' + links.map(([href, t]) => '<a href="' + href + '" target="_blank" rel="noopener">' + t + ' ↗</a>').join('') + '</span>' : '');
+}
+/** One small chart: daily bars or a line, with a crosshair tooltip. pts = [[t, v]]. */
+function miniChart(box, pts, kind, fmt, label) {
+	if (!pts.length) return void (box.innerHTML = '<div class="empty">No data.</div>');
+	const W = box.clientWidth || 480, H = 118, m = { l: 48, r: 6, t: 8, b: 20 };
+	const vals = pts.map((p) => p[1]);
+	let lo = kind === 'line' ? Math.min.apply(null, vals) : 0, hi = Math.max.apply(null, vals);
+	if (kind === 'line') { const pad = (hi - lo) * 0.12 || hi * 0.01 || 1; const floor = lo >= 0; lo -= pad; hi += pad; if (floor && lo < 0) lo = 0; } else hi = niceMax(hi * 1.05);
+	const t0 = pts[0][0], t1 = pts[pts.length - 1][0];
+	const slot = (W - m.l - m.r) / pts.length, bw = Math.max(2, Math.min(18, slot - 2));
+	const X = kind === 'col' ? (i) => m.l + i * slot + (slot - bw) / 2 : (i) => m.l + ((pts[i][0] - t0) / Math.max(1, t1 - t0)) * (W - m.l - m.r);
+	const Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+	let g = '';
+	for (let k = 0; k <= 2; k++) {
+		const v = lo + ((hi - lo) * k) / 2, y = f1(Y(v));
+		g += '<line class="grid" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y + '" y2="' + y + '"/><text class="ax" x="' + (m.l - 6) + '" y="' + (+y + 3.5) + '" text-anchor="end">' + fmt(v, true) + '</text>';
+	}
+	if (kind === 'col') pts.forEach((p, i) => { if (p[1] > 0) g += '<path d="' + colPath(f1(X(i)), f1(Y(p[1])), f1(bw), f1(Y(lo) - Y(p[1]))) + '" fill="var(--ink)"' + (i === pts.length - 1 ? ' fill-opacity=".45"' : '') + '/>'; });
+	else {
+		const d = pts.map((p, i) => (i ? 'L' : 'M') + f1(X(i)) + ' ' + f1(Y(p[1]))).join('');
+		g += '<path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>';
+	}
+	const step = Math.max(1, Math.round(pts.length / 4));
+	for (let i = 0; i < pts.length; i += step) g += '<text class="ax" x="' + f1(kind === 'col' ? X(i) + bw / 2 : X(i)) + '" y="' + (H - 5) + '" text-anchor="middle">' + dayLabel(pts[i][0]) + '</text>';
+	g += '<line class="xhair" y1="' + m.t + '" y2="' + (H - m.b) + '" opacity="0"/>';
+	box.innerHTML = svgOpen(W, H) + g + '</svg>';
+	hover(box, (x) => {
+		const i = kind === 'col' ? Math.floor((x - m.l) / slot) : Math.round(((x - m.l) / (W - m.l - m.r)) * (pts.length - 1));
+		if (i < 0 || i >= pts.length) return null;
+		const xh = box.querySelector('.xhair'), cx = kind === 'col' ? X(i) + bw / 2 : X(i);
+		xh.setAttribute('x1', f1(cx)); xh.setAttribute('x2', f1(cx)); xh.setAttribute('opacity', '1');
+		return tipRows(kind === 'col' ? dayLabel(pts[i][0]) : dayLabel(pts[i][0]) + ', ' + hhmm(pts[i][0]), [{ k: label, v: fmt(pts[i][1]) }]);
+	}, () => { const xh = box.querySelector('.xhair'); if (xh) xh.setAttribute('opacity', '0'); });
+}
+const pxFmt = (v) => (v >= 100 ? num(v, 0) : v >= 1 ? num(v, 2) : v >= 0.01 ? num(v, 4) : v.toPrecision(3));
+function swapRowsHtml(list, withPool) {
+	if (!list.length) return '<p class="note">None in the latest page.</p>';
+	return '<div class="tw"><table class="dr-t"><tbody>' + list.map((s) => {
+		const a = actorOf(s.sender, s.id);
+		const ti = s.tokenIn || {}, to = s.tokenOut || {};
+		const ain = Number(s.amountIn) / Math.pow(10, ti.decimals || 0), aout = Number(s.amountOut) / Math.pow(10, to.decimals || 0);
+		return '<tr><td class="muted tab-nums" style="white-space:nowrap">' + dayLabel(s.ts / 1000) + ' ' + hhmm(s.ts / 1000) + '</td>' +
+			'<td>' + (withPool ? poolBtn(s.poolId, esc(poolLabel(s.poolId).name)) + '<small>' + esc(poolLabel(s.poolId).tier) + '</small>' : '<span class="who">' + bullet(a.line, a.name) + walletBtn(s.sender, esc(nameOfWallet(s.sender))) + '</span>') + '</td>' +
+			'<td style="white-space:nowrap">' + num(ain, ain < 10 ? 2 : 0) + ' ' + esc(ti.symbol || '?') + ' → ' + num(aout, aout < 10 ? 2 : 0) + ' ' + esc(to.symbol || '?') + '</td>' +
+			'<td class="n">' + usd(s.usdValue || 0) + '</td></tr>';
+	}).join('') + '</tbody></table></div>';
+}
+
+async function poolPanel(id, seq) {
+	const P = poolLabel(id), r = P.row, m = S.market;
+	drHead(esc(P.name), esc(P.tier) + (P.tier ? ' · ' : '') + 'pool ' + esc(id), [['https://pact.fi/pool/' + id, 'pact.fi'], ['https://allo.info/application/' + id, 'allo']]);
+	const wins = m ? ['24h', '7d', '30d'].map((w) => [w, (m.windows[w].pools.find((x) => x[0] === id) || [id, 0, 0, 0, 0]), m.windows[w]]) : [];
+	const w7 = wins[1] ? wins[1][1] : [id, 0, 0, 0, 0];
+	const days7 = m ? Math.max(1, Math.min(7, (m.updatedAt - m.windows['7d'].from) / 86400)) : 7;
+	const tvl = r ? r[7] : null;
+	const apr = tvl > 0 ? ((w7[2] - w7[3]) / days7) * 365 / tvl : null;
+	const tvlChg = r && r[14] ? r[7] / r[14] - 1 : null;
+	let facts = fact('TVL', tvl == null ? '–' : usd(tvl), tvlChg == null ? 'pact.fi' : (tvlChg >= 0 ? '+' : '−') + pct(Math.abs(tvlChg), 1) + ' in 24h', tvlChg == null ? '' : tvlChg >= 0 ? 'up' : 'down');
+	facts += wins.length ? fact('Volume 24h', usd(wins[0][1][1]), count(wins[0][1][4]) + ' swaps') + fact('Volume 7d', usd(w7[1]), 'Fees ' + usd(w7[2], 2)) : '';
+	facts += fact('LP APR · 7d', apr == null ? '–' : pct(apr, 1), 'LP fees over TVL', '') ;
+	let html = '<div class="facts dr-facts">' + facts + '</div>';
+	html += sec('Price, volume and TVL', '<div class="dr-charts" id="drCharts">' + wait() + '</div>');
+	if ((P.type || (r && r[1])) === 'cl') html += sec('Liquidity by price', '<div id="drDepth">' + wait() + '</div>');
+	const top = m && m.windows['7d'].poolTop && m.windows['7d'].poolTop[id];
+	html += sec('Who trades it · 7 days', top && top.length ? '<div class="tw"><table class="dr-t"><tbody>' + top.map(([a, v, n]) => {
+		const act = actorOf(a);
+		return '<tr><td><span class="who">' + bullet(act.line, act.name) + walletBtn(a, esc(nameOfWallet(a))) + '</span></td><td class="n">' + usd(v) + '</td><td class="n muted">' + pct(w7[1] ? v / w7[1] : 0, 0) + '</td><td class="n muted">' + count(n) + ' swaps</td></tr>';
+	}).join('') + '</tbody></table></div>' : '<p class="note">' + (m ? 'Not among the 60 busiest pools this week.' : 'Loading…') + '</p>');
+	const L = m && m.liquidity;
+	const ev = L ? L.events.filter((e) => e[2] === id).slice(0, 8) : [];
+	html += sec('Liquidity adds and removes', ev.length ? '<div class="tw"><table class="dr-t"><tbody>' + ev.map((e) => '<tr><td class="muted tab-nums" style="white-space:nowrap">' + dayLabel(e[0]) + ' ' + hhmm(e[0]) + '</td><td>' + (e[1] > 0 ? 'Added' : 'Removed') + '</td><td>' + walletBtn(e[3], esc(walletName(e[3]))) + '</td><td class="n">' + (e[6] == null ? '–' : usd(e[6])) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="note">' + (L ? 'None since ' + dayLabel(L.from) + (r && r[1] !== 'cl' ? ' (weighted and classic: $' + num(L.big) + '+ only).' : '.') : 'Loading…') + '</p>');
+	html += sec('Latest swaps', '<div id="drSwaps">' + wait() + '</div>');
+	$('drBody').innerHTML = html;
+	if (Names.want) Names.want(top ? top.map((x) => x[0]) : [], () => Drawer.live(seq) && Drawer.render());
+
+	// pact.fi: hourly price, volume and fees for ~3 weeks, TVL as it changed.
+	cachedJSON(API + '/pools/' + id + '/analytics?chain=' + CHAIN, 300000).then((j) => {
+		if (!Drawer.live(seq)) return;
+		const d = j.data || {}, box = $('drCharts');
+		const byDay = new Map();
+		for (const p of d.volumeSeries || []) { const k = dayStartS(p.t); byDay.set(k, (byDay.get(k) || 0) + p.v); }
+		const vol = Array.from(byDay.entries()).sort((a, b) => a[0] - b[0]).slice(-21);
+		const tv = (d.tvlSeries || []).filter((p, i, a) => i === a.length - 1 || Math.floor(p.t / 3600) !== Math.floor(a[i + 1].t / 3600)).slice(-24 * 21).map((p) => [p.t, p.v]);
+		const px = (d.priceSeries || []).filter((p) => p.v > 0).slice(-24 * 21).map((p) => [p.t, p.v]);
+		box.innerHTML = '<div class="dr-ch"><div class="dr-cl">Volume per day</div><div class="chart" id="drVol"></div></div><div class="dr-ch"><div class="dr-cl">TVL</div><div class="chart" id="drTvl"></div></div><div class="dr-ch"><div class="dr-cl">Price · ' + esc(P.name.split('/')[0]) + ' in ' + esc(P.name.split('/')[1] || '') + '</div><div class="chart" id="drPx"></div></div>' +
+			(d.apr7d != null ? '<p class="note">pact.fi’s own 7-day fee APR for this pool: ' + pct(d.apr7d, 1) + '. The LP APR above is from the fees this tracker counts, net of Pact’s cut.</p>' : '');
+		miniChart($('drVol'), vol, 'col', (v, ax) => (ax ? axisUsd(v) : usd(v)), 'Volume');
+		miniChart($('drTvl'), tv, 'line', (v, ax) => (ax ? axisUsd(v) : usd(v)), 'TVL');
+		miniChart($('drPx'), px, 'line', (v) => pxFmt(v), 'Price');
+	}).catch((e) => { if (Drawer.live(seq)) $('drCharts').innerHTML = '<p class="note">pact.fi’s pool history isn’t available right now (' + esc(e.message) + ').</p>'; });
+	if ($('drDepth')) Depth.pool(id).then((D) => { if (Drawer.live(seq)) Depth.panel($('drDepth'), D); }).catch((e) => { if (Drawer.live(seq)) $('drDepth').innerHTML = '<p class="note">Couldn’t read the liquidity (' + esc(e.message) + ').</p>'; });
+	cachedJSON(API + '/swaps?chain=' + CHAIN + '&pool=' + id + '&limit=15', 30000).then((j) => {
+		if (Drawer.live(seq)) $('drSwaps').innerHTML = swapRowsHtml((j.data || []).filter((s) => s.poolId === id), false);
+	}).catch((e) => { if (Drawer.live(seq)) $('drSwaps').innerHTML = '<p class="note">Couldn’t load swaps (' + esc(e.message) + ').</p>'; });
+}
+
+async function walletPanel(addr, seq) {
+	const m = S.market, a = actorOf(addr), meta = (m && m.actors[addr]) || [];
+	const named = Names.get(addr);
+	const line = lineOf(a.line);
+	const appId = a.app || meta[2];
+	drHead(esc(named || a.name), bullet(a.line, line.name) + '<span>' + esc(line.name) + ' · ' + esc(short(addr)) + '</span>',
+		[['https://allo.info/account/' + addr, 'allo']].concat(appId ? [['https://allo.info/application/' + appId, 'app ' + appId]] : []));
+	let html = '';
+	if (appId || meta[3]) html += '<p class="note dr-who">A contract' + (appId ? ' (app ' + appId + ')' : '') + (meta[5] ? ', created by ' + walletBtn(meta[5], esc(nameOfWallet(meta[5]))) : '') + (meta[4] ? ', called by ' + walletBtn(meta[4], esc(nameOfWallet(meta[4]))) : '') + '. Swaps it makes inside its own calls are counted under it.</p>';
+	const rows = m ? ['24h', '7d', '30d'].map((w) => [w, m.windows[w].actors.find((x) => x[0] === addr), m.windows[w]]) : [];
+	let facts = rows.map(([w, x, W]) => fact('Volume ' + w, x ? usd(x[1]) : '–', x ? count(x[2]) + ' swaps · ' + pct(x[1] / (W.vol || 1), 1) + ' of Pact' : 'not in the top 40')).join('');
+	facts += '<div class="fact"><div class="l">ALGO balance</div><div class="v" id="drBal">–</div></div>';
+	html += '<div class="facts dr-facts">' + facts + '</div>';
+	html += sec('Where it trades', '<div id="drWhere">' + wait() + '</div>');
+	const L = m && m.liquidity;
+	const ev = L ? L.events.filter((e) => e[3] === addr) : [];
+	const lpRow = L && L.wallets && (L.wallets['30d'] || []).find((x) => x[0] === addr);
+	html += sec('Liquidity', (lpRow ? '<p class="note">Last 30 days: added ' + usd(lpRow[1]) + ', removed ' + usd(lpRow[2]) + ' (' + lpRow[3] + ' adds, ' + lpRow[4] + ' removes).</p>' : '') +
+		(ev.length ? '<div class="tw"><table class="dr-t"><tbody>' + ev.slice(0, 10).map((e) => '<tr><td class="muted tab-nums" style="white-space:nowrap">' + dayLabel(e[0]) + ' ' + hhmm(e[0]) + '</td><td>' + (e[1] > 0 ? 'Added' : 'Removed') + '</td><td>' + poolBtn(e[2], esc(poolLabel(e[2]).name)) + '<small>' + esc(poolLabel(e[2]).tier) + '</small></td><td class="n">' + (e[6] == null ? '–' : usd(e[6])) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="note">' + (L ? 'No adds or removes tracked since ' + dayLabel(L.from) + '.' : 'Loading…') + '</p>'));
+	html += sec('Latest swaps', '<div id="drSwaps">' + wait() + '</div>');
+	$('drBody').innerHTML = html;
+	Names.want([addr].concat(meta[5] ? [meta[5]] : [], meta[4] ? [meta[4]] : []), () => { if (Drawer.live(seq) && Names.get(addr) && !named) Drawer.render(); });
+	getJSON(ALGOD + '/v2/accounts/' + addr + '?exclude=all').then((j) => { if (Drawer.live(seq)) $('drBal').textContent = num(j.amount / 1e6, j.amount > 1e9 ? 0 : 2); }).catch(() => {});
+	// Its latest swaps (up to 300) from pact.fi, summed by pool.
+	try {
+		let list = [], cursor = null;
+		for (let page = 0; page < 3; page++) {
+			const j = await cachedJSON(API + '/swaps?chain=' + CHAIN + '&sender=' + addr + '&limit=100' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''), 60000);
+			list = list.concat(j.data || []);
+			cursor = j.meta && j.meta.page && j.meta.page.nextCursor;
+			if (!cursor || (j.data || []).length < 100 || !Drawer.live(seq)) break;
+		}
+		if (!Drawer.live(seq)) return;
+		const by = new Map();
+		for (const s of list) { const x = by.get(s.poolId) || [s.poolId, 0, 0, s.ts]; x[1] += s.usdValue || 0; x[2]++; x[3] = Math.max(x[3], s.ts); by.set(s.poolId, x); }
+		const pools = Array.from(by.values()).sort((p, q) => q[1] - p[1]);
+		const tot = pools.reduce((s, p) => s + p[1], 0);
+		$('drWhere').innerHTML = list.length ? '<p class="note">Its latest ' + num(list.length) + ' swaps, since ' + dayLabel(list[list.length - 1].ts / 1000) + ' ' + hhmm(list[list.length - 1].ts / 1000) + ': ' + usd(tot) + ' across ' + num(pools.length) + ' pool' + (pools.length === 1 ? '' : 's') + '.</p>' +
+			'<div class="tw"><table class="dr-t"><tbody>' + pools.slice(0, 10).map((p) => '<tr><td>' + poolBtn(p[0], esc(poolLabel(p[0]).name)) + '<small>' + esc(poolLabel(p[0]).tier) + '</small></td><td class="n">' + usd(p[1]) + '</td><td class="n muted">' + pct(tot ? p[1] / tot : 0, 0) + '</td><td class="n muted">' + num(p[2]) + ' swaps</td></tr>').join('') + '</tbody></table></div>'
+			: '<p class="note">No swaps on Pact from this address' + (appId ? ' (a contract can also swap through another app’s account)' : '') + '.</p>';
+		$('drSwaps').innerHTML = swapRowsHtml(list.slice(0, 12), true);
+	} catch (e) {
+		if (Drawer.live(seq)) $('drWhere').innerHTML = $('drSwaps').innerHTML = '<p class="note">Couldn’t load its swaps (' + esc(e.message) + ').</p>';
+	}
+}
+
+// ─── depth: liquidity by price (clMM pools from pact.fi; classic, weighted and Tinyman are full range) ───
+const Depth = (() => {
+	const USDC = '31566704';
+	/** Value of a full-range (x·y=k) pool with TVL V between prices a < b, at today's price P. */
+	function cp(V, P, a, b) {
+		const L = V / (2 * Math.sqrt(P));
+		let v = 0;
+		if (a < P) { const hi = Math.min(b, P); v += L * (1 / Math.sqrt(a) - 1 / Math.sqrt(hi)) * P; }
+		if (b > P) { const lo = Math.max(a, P); v += L * (Math.sqrt(b) - Math.sqrt(lo)); }
+		return v;
+	}
+	/** clMM bins' value between prices a < b (bins pro rata by price). */
+	function bins(B, a, b) {
+		let v = 0;
+		for (const x of B) {
+			if (!(x.tvlUsd > 0) || x.priceUpper <= a || x.priceLower >= b) continue;
+			const span = x.priceUpper - x.priceLower || 1;
+			v += x.tvlUsd * (Math.min(b, x.priceUpper) - Math.max(a, x.priceLower)) / span;
+		}
+		return v;
+	}
+	async function pool(id) {
+		const j = await cachedJSON(API + '/pools/' + id + '/liquidity?chain=' + CHAIN, 120000);
+		const d = j.data || {};
+		const P = Number(d.currentPrice), B = (d.bins || []).map((x) => ({ lo: x.priceLower, hi: x.priceUpper, priceLower: Math.min(x.priceLower, x.priceUpper), priceUpper: Math.max(x.priceLower, x.priceUpper), tvlUsd: x.tvlUsd }));
+		const tvl = B.reduce((s, x) => s + (x.tvlUsd || 0), 0);
+		return { id, P, B, tvl };
+	}
+	/** One pool's panel: depth facts and liquidity by price around today's price. */
+	function panel(box, D) {
+		if (!D.B.length || !(D.P > 0)) return void (box.innerHTML = '<p class="note">pact.fi has no liquidity map for this pool.</p>');
+		const f = (k) => bins(D.B, D.P * (1 - k), D.P * (1 + k));
+		box.innerHTML = '<div class="facts dr-facts">' + fact('Within ±1%', usd(f(0.01)), pct(D.tvl ? f(0.01) / D.tvl : 0, 0) + ' of the pool') + fact('Within ±2%', usd(f(0.02)), pct(D.tvl ? f(0.02) / D.tvl : 0, 0) + ' of the pool') + fact('Within ±10%', usd(f(0.1)), pct(D.tvl ? f(0.1) / D.tvl : 0, 0) + ' of the pool') + '</div><div class="chart" id="drDepthChart"></div>';
+		chart($('drDepthChart'), D.P, [{ k: 'Liquidity', c: 'var(--acc-fill)', at: (a, b) => bins(D.B, a, b) }], null, 0.1, 40);
+	}
+	/**
+	 * Bars of liquidity per price step around P (±range), stacked by series; an optional outline series
+	 * (Tinyman) is drawn as a step line on the same axis.
+	 */
+	function chart(box, P, series, outline, range, steps) {
+		const W = box.clientWidth || 480, H = 170, m = { l: 48, r: 6, t: 10, b: 22 };
+		const edges = Array.from({ length: steps + 1 }, (_, i) => P * (1 - range + (2 * range * i) / steps));
+		const rows = edges.slice(0, -1).map((a, i) => ({ a, b: edges[i + 1], v: series.map((s) => s.at(a, edges[i + 1])), o: outline ? outline.at(a, edges[i + 1]) : 0 }));
+		const yMax = niceMax(Math.max.apply(null, rows.map((r) => Math.max(r.v.reduce((s, x) => s + x, 0), r.o))) * 1.05 || 1);
+		const slot = (W - m.l - m.r) / rows.length, bw = Math.max(2, slot - 1.5);
+		const Y = (v) => m.t + (1 - v / yMax) * (H - m.t - m.b);
+		let g = yGrid(m, W, Y, yMax, 3, axisUsd);
+		rows.forEach((r, i) => {
+			let y0 = Y(0);
+			r.v.forEach((v, k) => { const h = Y(0) - Y(v); if (h > 0.3) { g += '<rect x="' + f1(m.l + i * slot) + '" y="' + f1(y0 - h) + '" width="' + f1(bw) + '" height="' + f1(Math.max(0.5, h - (k ? 1 : 0))) + '" fill="' + series[k].c + '"/>'; y0 -= h; } });
+		});
+		if (outline) {
+			let d = '';
+			rows.forEach((r, i) => { const y = f1(Y(r.o)); d += (i ? 'L' : 'M') + f1(m.l + i * slot) + ' ' + y + 'L' + f1(m.l + (i + 1) * slot) + ' ' + y; });
+			g += '<path d="' + d + '" fill="none" stroke="' + outline.c + '" stroke-width="2" stroke-linejoin="round"/>';
+		}
+		const xp = m.l + ((P - edges[0]) / (edges[edges.length - 1] - edges[0])) * (W - m.l - m.r);
+		g += '<line x1="' + f1(xp) + '" x2="' + f1(xp) + '" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="var(--ink)" stroke-dasharray="3 3"/>';
+		for (const k of [-range, -range / 2, 0, range / 2, range]) g += '<text class="ax" x="' + f1(m.l + ((k + range) / (2 * range)) * (W - m.l - m.r)) + '" y="' + (H - 6) + '" text-anchor="middle">' + (k ? (k > 0 ? '+' : '−') + num(Math.abs(k) * 100, 0) + '%' : pxFmt(P)) + '</text>';
+		box.innerHTML = svgOpen(W, H) + g + '</svg>';
+		hover(box, (x) => {
+			const i = Math.floor((x - m.l) / slot);
+			if (i < 0 || i >= rows.length) return null;
+			const r = rows[i];
+			return tipRows(pxFmt(r.a) + '–' + pxFmt(r.b), series.map((s, k) => ({ c: s.c, dot: true, k: s.k, v: usd(r.v[k]) })).concat(outline ? [{ c: outline.c, k: outline.k, v: usd(r.o) }] : []));
+		});
+	}
+	/** vs Tinyman: ALGO/USDC depth on Pact (clMM + full-range pools) and on Tinyman. */
+	let cache = null, busy = false;
+	async function load() {
+		const snap = S.market && S.market.snap;
+		if (!snap || busy || (cache && Date.now() - cache.at < 120000)) return cache;
+		busy = true;
+		try {
+			const au = (x, y) => (String(x) === '0' && String(y) === USDC) || (String(x) === USDC && String(y) === '0');
+			const pact = snap.pact.filter((p) => au(p[4], p[6]) && p[7] >= 100);
+			const cl = await Promise.all(pact.filter((p) => p[1] === 'cl').map((p) => pool(p[0]).then((D) => Object.assign(D, { fee: p[2] }))));
+			const full = pact.filter((p) => p[1] !== 'cl').map((p) => ({ id: p[0], tvl: p[7], type: p[1], fee: p[2] }));
+			const tm = snap.tm.filter((t) => au(t[3], t[5])).map((t) => ({ id: t[0], tvl: t[6], ver: t[1] }));
+			const withP = cl.find((D) => D.P > 0);
+			const P = withP ? withP.P : AlgoPrice.price() || S.feed.algoUsd;
+			cache = { at: Date.now(), P, cl: cl.sort((a, b) => b.tvl - a.tvl), full, tm };
+		} finally {
+			busy = false;
+		}
+		return cache;
+	}
+	function render() {
+		const box = $('depthChart');
+		if (!box) return;
+		load().then((d) => {
+			if (!d) return;
+			const P = d.P;
+			const clAt = (a, b) => d.cl.reduce((s, D) => s + bins(D.B, a, b), 0);
+			const fullAt = (a, b) => d.full.reduce((s, p) => s + cp(p.tvl, P, a, b), 0);
+			const tmAt = (a, b) => d.tm.reduce((s, p) => s + cp(p.tvl, P, a, b), 0);
+			const row = (k) => { const a = P * (1 - k), b = P * (1 + k), pa = clAt(a, b) + fullAt(a, b), t = tmAt(a, b); return [pa, t]; };
+			$('depthFacts').innerHTML = [0.01, 0.02, 0.05].map((k) => { const [pa, t] = row(k); return fact('Within ±' + num(k * 100, 0) + '%', usd(pa) + ' <small class="muted">vs ' + usd(t) + '</small>', 'Pact ' + pct(pa + t ? pa / (pa + t) : 0, 0) + ' of the two'); }).join('') +
+				fact('Pact clMM in range', pct(d.cl.reduce((s, D) => s + D.tvl, 0) ? clAt(P * 0.98, P * 1.02) / d.cl.reduce((s, D) => s + D.tvl, 0) : 0, 0), 'of its ALGO/USDC clMM liquidity sits within ±2%');
+			$('depthSub').textContent = 'ALGO at ' + pxFmt(P) + ' USDC · bars: Pact · line: Tinyman';
+			chart(box, P, [{ k: 'Pact clMM', c: 'var(--acc-fill)', at: clAt }, { k: 'Pact classic + weighted', c: 'var(--cmp)', at: fullAt }], { k: 'Tinyman', c: 'var(--ink)', at: tmAt }, 0.1, 40);
+			$('depthLegend').innerHTML = '<span class="k" style="--c:var(--acc-fill)"><i class="sw"></i>Pact clMM (' + d.cl.map((D) => feeTier(D.fee)).join(', ') + ')</span><span class="k" style="--c:var(--cmp)"><i class="sw"></i>Pact classic and weighted</span><span class="k"><i class="ln"></i>Tinyman</span>';
+		}).catch((e) => { $('depthFacts').innerHTML = ''; box.innerHTML = '<div class="empty">Couldn’t read the pools’ liquidity (' + esc(e.message) + ').</div>'; });
+	}
+	return { pool, panel, render };
+})();
+
+// ─── search: pools, tokens, traders, any address, app id or NFD ───
+const Search = (() => {
+	let items = [], sel = 0;
+	function open() {
+		const d = $('srch');
+		if (d.open) return;
+		$('srchIn').value = '';
+		results('');
+		d.showModal();
+		$('srchIn').focus();
+	}
+	function close() { const d = $('srch'); if (d.open) d.close(); }
+	function results(q) {
+		q = q.trim();
+		const ql = q.toLowerCase(), words = ql.split(/[\s/]+/).filter(Boolean);
+		const out = [];
+		const m = S.market;
+		if (isAddr(q)) out.push({ kind: 'Wallet', label: short(q), sub: 'Open this address', go: () => Drawer.wallet(q) });
+		if (/^\d{5,}$/.test(q)) {
+			const p = m && m.snap && m.snap.pact.find((x) => x[0] === q);
+			if (p || poolMeta(q)) out.push({ kind: 'Pool', label: poolLabel(q).name, sub: poolLabel(q).tier + ' · pool ' + q, go: () => Drawer.pool(q) });
+			out.push({ kind: 'App', label: 'App ' + q, sub: 'Open the app’s account', go: () => Drawer.wallet(appAddr(q)) });
+		}
+		if (/\.algo$/i.test(q)) out.push({ kind: 'NFD', label: q, sub: 'Look up this name', go: () => nfd(q) });
+		if (m && words.length) {
+			const pools = (m.snap ? m.snap.pact : []).filter((p) => { const n = (p[3] + '/' + p[5] + ' ' + TYPE[p[1]] + ' ' + p[0]).toLowerCase(); return words.every((w) => n.includes(w)); }).slice(0, 7);
+			for (const p of pools) out.push({ kind: 'Pool', label: pairOf(p[3], p[5]), sub: TYPE[p[1]] + ' · ' + feeTier(p[2]) + ' · TVL ' + usd(p[7]), go: () => Drawer.pool(p[0]) });
+			const lines = LINES.filter((l) => l.name.toLowerCase().includes(ql)).slice(0, 3);
+			for (const l of lines) out.push({ kind: 'Line', label: l.name, sub: 'Show only its swaps', html: bullet(l.key), go: () => { setLineF(l.key, true); if (S.tab !== 'flow' && S.tab !== 'overview') setTab('flow'); } });
+			const acts = Object.entries(m.actors).filter(([a, x]) => (Names.get(a) || x[0]).toLowerCase().includes(ql) || a.toLowerCase().startsWith(ql)).slice(0, 6);
+			for (const [a, x] of acts) out.push({ kind: 'Trader', label: Names.get(a) || x[0], sub: short(a) + ' · ' + lineOf(x[1]).name, html: bullet(x[1]), go: () => Drawer.wallet(a) });
+			const toks = new Map();
+			for (const p of m.snap ? m.snap.pact : []) for (const s of [p[3], p[5]]) if (s.toLowerCase().startsWith(ql) && !toks.has(s)) toks.set(s, 1);
+			for (const s of Array.from(toks.keys()).slice(0, 4)) out.push({ kind: 'Token', label: s, sub: 'Its pools on the Pools tab', go: () => { S.poolQuery = s; setTab('pools'); $('poolSearch').value = s; renderPools(); } });
+		}
+		items = out.slice(0, 14);
+		sel = 0;
+		$('srchOut').innerHTML = items.length ? items.map((it, i) => '<button type="button" class="sr' + (i === sel ? ' on' : '') + '" data-i="' + i + '" role="option" aria-selected="' + (i === sel) + '"><span class="sr-k">' + it.kind + '</span>' + (it.html || '') + '<span class="sr-t"><b>' + esc(it.label) + '</b><small>' + esc(it.sub) + '</small></span></button>').join('')
+			: '<p class="note sr-hint">' + (q ? 'Nothing found. Try a pair (ALGO/USDC), a token, a trader, an address, an app id or an NFD name.' : 'A pair (ALGO/USDC), a token, a trader, an address, an app id or an NFD name.') + '</p>';
+	}
+	async function nfd(name) {
+		try {
+			const j = await getJSON('https://api.nf.domains/nfd/' + encodeURIComponent(name.toLowerCase()) + '?view=brief');
+			const a = j.depositAccount || j.owner;
+			if (a) Drawer.wallet(a);
+		} catch (e) {
+			alert('No NFD named ' + name + '.');
+		}
+	}
+	function pick(i) { const it = items[i]; if (!it) return; close(); it.go(); }
+	function bind() {
+		$('srchBtn').onclick = open;
+		$('srchIn').addEventListener('input', (e) => results(e.target.value));
+		$('srchOut').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) pick(+b.dataset.i); });
+		$('srch').addEventListener('click', (e) => { if (e.target === $('srch')) close(); });
+		$('srchIn').addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % Math.max(1, items.length);
+				$('srchOut').querySelectorAll('.sr').forEach((b, i) => { b.classList.toggle('on', i === sel); b.setAttribute('aria-selected', String(i === sel)); if (i === sel) b.scrollIntoView({ block: 'nearest' }); });
+			} else if (e.key === 'Enter') { e.preventDefault(); pick(sel); }
+			else if (e.key === 'Escape') { e.preventDefault(); close(); }
+		});
+		addEventListener('keydown', (e) => {
+			const typing = e.target.closest && e.target.closest('input,textarea,select,[contenteditable]');
+			if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); open(); }
+			else if (e.key === 'Escape' && Drawer.cur && !$('srch').open) Drawer.close();
+		});
+	}
+	return { open, bind };
+})();
+
+// ─── line filter: one source of swaps across the board ───
+function setLineF(k, keep) {
+	S.lineF = keep ? k : S.lineF === k ? null : k;
+	Url.write();
+	renderTab();
+}
+const lineChip = () => (S.lineF ? '<button type="button" class="tag flag-route lf-chip" data-line="' + esc(S.lineF) + '" title="Show every source">Only ' + esc(lineOf(S.lineF).name) + ' · clear</button>' : '');
+
+// ─── people: wallets behind the swaps and LP moves ───
+function renderPeople() {
+	const P = S.market && S.market.people, panel = $('pplPanel');
+	if (!P || !P.days || !panel) return;
+	panel.hidden = false;
+	const days = P.days, last = days[days.length - 1];
+	$('pplSub').textContent = 'Wallets, bots left out';
+	$('pplFacts').innerHTML = fact('Traders today', num(last[1]), num(last[2]) + ' new') + fact('Traders 7d', num(P.t7), num(P.t30) + ' in 30 days') + fact('LP wallets today', num(last[3]), num(last[4]) + ' new') + fact('LP wallets 7d', num(P.l7), num(P.l30) + ' in 30 days');
+	const box = $('pplChart'), W = box.clientWidth || 480, H = 130, m = { l: 34, r: 4, t: 8, b: 20 };
+	const yMax = niceMax(Math.max.apply(null, days.map((d) => Math.max(d[1], d[3]))) * 1.1 || 4);
+	const slot = (W - m.l - m.r) / days.length, bw = Math.max(2, Math.min(9, slot / 2 - 1.5));
+	const Y = (v) => m.t + (1 - v / yMax) * (H - m.t - m.b);
+	let g = yGrid(m, W, Y, yMax, 2, (v) => num(v, 0));
+	days.forEach((d, i) => {
+		const x = m.l + i * slot + slot / 2 - bw - 1;
+		const hT = Y(0) - Y(d[1]), hN = Y(0) - Y(d[2]);
+		if (hT > 0) g += '<path d="' + colPath(f1(x), f1(Y(d[1])), f1(bw), f1(hT)) + '" fill="var(--cmp)"/>';
+		if (hN > 0.5) g += '<rect x="' + f1(x) + '" y="' + f1(Y(d[2])) + '" width="' + f1(bw) + '" height="' + f1(hN) + '" fill="var(--acc-fill)"/>';
+		const hL = Y(0) - Y(d[3]);
+		if (hL > 0) g += '<path d="' + colPath(f1(x + bw + 2), f1(Y(d[3])), f1(bw), f1(hL)) + '" fill="var(--ink)" fill-opacity=".7"/>';
+		if (i % 7 === 2 || i === days.length - 1) g += '<text class="ax" x="' + f1(m.l + i * slot + slot / 2) + '" y="' + (H - 5) + '" text-anchor="middle">' + (i === days.length - 1 ? 'Today' : dayLabel(d[0])) + '</text>';
+	});
+	box.innerHTML = svgOpen(W, H) + g + '</svg>';
+	hover(box, (x) => {
+		const i = Math.floor((x - m.l) / slot);
+		if (i < 0 || i >= days.length) return null;
+		const d = days[i];
+		return tipRows(dayLabel(d[0]), [{ c: 'var(--cmp)', dot: true, k: 'Traders', v: num(d[1]) }, { c: 'var(--acc-fill)', dot: true, k: 'of them new', v: num(d[2]) }, { c: 'var(--ink)', dot: true, k: 'LP wallets', v: num(d[3]) }, { k: 'of them new', v: num(d[4]) }]);
+	});
+	$('pplLegend').innerHTML = '<span class="k" style="--c:var(--cmp)"><i class="sw"></i>Traders</span><span class="k" style="--c:var(--acc-fill)"><i class="sw"></i>New traders</span><span class="k" style="--c:var(--ink)"><i class="sw"></i>LP wallets</span>';
+	$('pplNote').textContent = 'Wallets that signed a swap or an LP add or remove. Swaps through Hay, Deflex or Vestige are traced to the wallet that signed them, from ' + dayLabel(P.from) + (P.pending ? ' (' + num(P.pending) + ' still to look up)' : '') + '; before that only direct trades count. Bots and contracts are left out. New = the first time this tracker has seen the wallet.';
+}
+
+// ─── alerts: big LP moves, a pool losing liquidity, a farm running out, the top trader going quiet ───
+const PACT_MANAGERS = { PACTFIFCQQO6BUADMEABEUJWIEDJJESKP7UKIUGY7QF3APDY4B5OZ6I3SU: 1, PACTFIIFTBWHD52WFMKTSCDZWFVWZK4ZDSWIZHMROZLYD5PZFA4TLCWP7I: 1, PACTFISTBL54HYDTCGPOM4GQIJSAOFFB6HOSHICSY4AYJ6C4VXQ3OMXPCY: 1 };
+const Alerts = (() => {
+	const KEY = 'pactTracker.alerts.v1';
+	const seen = store.get(KEY) || {};
+	const log = [], queue = [];
+	let showing = false, unread = 0;
+	function push(id, label, value, detail, target, hours) {
+		if (seen[id] && Date.now() - seen[id] < (hours || 20) * 36e5) return;
+		seen[id] = Date.now();
+		for (const k of Object.keys(seen)) if (Date.now() - seen[k] > 7 * 864e5) delete seen[k];
+		store.set(KEY, seen);
+		const a = { at: Date.now(), label, value, detail, target };
+		log.unshift(a);
+		if (log.length > 30) log.pop();
+		unread++;
+		renderBell();
+		queue.push(a);
+		next();
+	}
+	function next() {
+		if (showing || !queue.length || document.hidden) return;
+		showing = true;
+		Fx.notice(queue.shift());
+		setTimeout(() => { showing = false; next(); }, 7000);
+	}
+	document.addEventListener('visibilitychange', next);
+	function renderBell() {
+		const b = $('bellBtn');
+		if (!b) return;
+		b.classList.toggle('has', unread > 0);
+		b.title = unread ? unread + ' new alert' + (unread === 1 ? '' : 's') : 'Alerts';
+		const box = $('alog');
+		if (box && !box.hidden) renderLog();
+	}
+	function renderLog() {
+		$('alogList').innerHTML = log.length ? log.map((a, i) => '<button type="button" class="al" data-a="' + i + '"><span class="al-k">' + esc(a.label) + '</span><b>' + a.value + '</b><span class="al-d">' + a.detail + '</span><small>' + ago(a.at / 1000) + ' ago</small></button>').join('')
+			: '<p class="note">No alerts since this page opened. They cover $5K+ liquidity moves, a pool losing 20% of its TVL in a day, Pact farms running out of runtime and the top trader going quiet.</p>';
+	}
+	function bind() {
+		$('bellBtn').onclick = () => {
+			const box = $('alog');
+			box.hidden = !box.hidden;
+			if (!box.hidden) { unread = 0; renderBell(); renderLog(); }
+		};
+		$('alogList').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; $('alog').hidden = true; Fx.goTo(log[+b.dataset.a].target); });
+		document.addEventListener('click', (e) => { const box = $('alog'); if (!box.hidden && !e.target.closest('#alog,#bellBtn')) box.hidden = true; });
+	}
+	/** $5K+ adds and removes (the live liquidity poll, and recent ones in a fresh market.json). */
+	function lp(events) {
+		const now = Date.now() / 1000;
+		for (const e of events) {
+			if (!(e[6] >= 5000) || now - e[0] > 1800) continue;
+			const P = poolLabel(e[2]);
+			push('lp:' + e[8] + ':' + e[2] + ':' + e[1], e[1] > 0 ? 'Liquidity in' : 'Liquidity out', (e[1] > 0 ? '+' : '−') + usd(e[6]), esc(P.name) + ' ' + esc(P.tier) + ' · ' + esc(walletName(e[3])), { pool: e[2], text: 'See the pool' });
+		}
+	}
+	/** A pool with $5K+ that lost a fifth of its TVL since the same hour yesterday. */
+	function tvl() {
+		const snap = S.market && S.market.snap;
+		if (!snap) return;
+		for (const r of snap.pact) {
+			if (!(r[14] >= 5000) || !(r[7] < r[14] * 0.8)) continue;
+			const P = poolLabel(r[0]);
+			push('tvl:' + r[0] + ':' + dayStartS(Date.now() / 1000), 'TVL down', '−' + pct(1 - r[7] / r[14], 0), esc(P.name) + ' ' + esc(P.tier) + ' · ' + usd(r[14]) + ' → ' + usd(r[7]) + ' in 24h', { pool: r[0], text: 'See the pool' });
+		}
+	}
+	/** The top sender of the last 24h (20%+ of volume) hasn't swapped for 30 minutes while others have. */
+	function quiet() {
+		const w = S.market && S.market.windows['24h'];
+		if (!w || !w.actors.length || Date.now() - S.lastOk > 120000) return;
+		const [addr, vol] = w.actors[0], last = S.lastBy.get(addr);
+		if (vol / (w.vol || 1) < 0.2 || !last) return;
+		const idle = Date.now() / 1000 - last;
+		if (idle < 1800) return;
+		const a = actorOf(addr);
+		push('quiet:' + addr + ':' + last, 'Top trader quiet', num(idle / 60, 0) + ' min', bullet(a.line, a.name) + '<span>' + esc(nameOfWallet(addr)) + ' did ' + pct(vol / (w.vol || 1), 0) + ' of 24h volume; last swap at ' + hhmm(last) + '</span>', { wallet: addr, text: 'See the trader' }, 6);
+	}
+	/** Pact-managed farms with rewards left whose runtime ends within 3 days, or ran out this week. */
+	async function farms() {
+		try {
+			const j = await getJSON(API + '/factory-farms?chain=' + CHAIN);
+			const now = Date.now() / 1000, due = [];
+			for (const f of j.data || []) {
+				const s = f.state || {};
+				if (!PACT_MANAGERS[s.manager] || !s.bootstrapped || !(BigInt(s.totalRewards || 0) > 0n)) continue;
+				const end = Number(s.endTime || 0), until = Number(s.paidUntil || 0);
+				if (end && end <= now) continue;
+				if (until > now + 3 * 86400 || now - until > 7 * 86400) continue;
+				due.push({ id: f.farmId, name: f.name || 'Farm ' + f.farmId, until });
+			}
+			if (!due.length) return;
+			due.sort((a, b) => a.until - b.until);
+			const out = due.filter((f) => f.until <= now), soon = due.filter((f) => f.until > now);
+			const target = $('t-farms') ? { tab: 'farms', text: 'Farms tab' } : { url: 'https://pact.fi/farm/' + due[0].id, text: 'Open on pact.fi' };
+			const detail = (out.length ? out.length + ' paused (' + out.slice(0, 3).map((f) => esc(f.name)).join(', ') + (out.length > 3 ? '…' : '') + ')' : '') + (out.length && soon.length ? ' · ' : '') + (soon.length ? soon.length + ' ending soon (' + soon.slice(0, 3).map((f) => esc(f.name) + ' in ' + num((f.until - now) / 3600, 0) + 'h').join(', ') + ')' : '');
+			push('farms:' + due.map((f) => f.id).join(',') + ':' + dayStartS(now), 'Farm runtime', due.length + ' farm' + (due.length === 1 ? '' : 's'), '<span>' + detail + '</span>', target);
+		} catch (e) {}
+	}
+	function start() {
+		setInterval(quiet, 60000);
+		farms();
+		setInterval(farms, 15 * 60000);
+	}
+	return { push, lp, tvl, quiet, farms, start, bind };
+})();
+
+/** Clicks anywhere: open a pool or wallet panel, or filter to a line. */
+function bindLinks() {
+	document.addEventListener('click', (e) => {
+		const p = e.target.closest('[data-open-pool]');
+		if (p) { e.preventDefault(); return Drawer.pool(p.dataset.openPool); }
+		const w = e.target.closest('[data-open-wallet]');
+		if (w) { e.preventDefault(); return Drawer.wallet(w.dataset.openWallet); }
+		const l = e.target.closest('[data-line]');
+		if (l && !e.target.closest('svg')) { e.preventDefault(); return setLineF(l.dataset.line); }
+	});
+	$('drClose').onclick = () => Drawer.close();
+	$('drScrim').onclick = () => Drawer.close();
+	addEventListener('hashchange', () => {
+		const h = Url.parse();
+		Url.applyFilters(h.q);
+		if (h.tab && h.tab !== S.tab) setTab(h.tab);
+		else renderTab();
+		Url.applyPanel(h.q);
+	});
+}
+
 // ─── vault: the password lock on the GitHub Pages copy ───
 const Vault = {
 	STORE: 'pact.vault.v1',
@@ -4561,6 +5329,7 @@ function renderOverview() {
 	renderCheck();
 	renderOvLines();
 	renderOvLiq();
+	renderPeople();
 	renderHist();
 	renderDep();
 	Rewards.render();
@@ -4576,6 +5345,13 @@ function renderTab() {
 	else if (S.tab === 'col') renderCol();
 	else if (S.tab === 'books') renderBooks();
 	renderFoot();
+	syncToggles();
+	Url.write();
+}
+/** Window and pool-type toggles show the current state (it can come from a link). */
+function syncToggles() {
+	document.querySelectorAll('.seg[data-win]').forEach((seg) => seg.querySelectorAll('button[data-w]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === S.win[seg.dataset.win] ? 'true' : 'false')));
+	document.querySelectorAll('.seg button[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === S.poolType ? 'true' : 'false'));
 }
 function setTab(t, focus) {
 	if (!$('v-' + t) || ($('t-' + t) && $('t-' + t).hidden)) t = 'overview';
@@ -4588,7 +5364,7 @@ function setTab(t, focus) {
 	});
 	document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== 'v-' + t));
 	if (VAULT_MODE && PrivateTabs.has(t)) PrivateTabs.load();
-	if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
+	Url.write();
 	saveUi();
 	renderTab();
 	tip.hide();
@@ -4689,7 +5465,7 @@ function bindControls() {
 		saveUi();
 		renderTab();
 	};
-	addEventListener('hashchange', () => setTab(location.hash.slice(1)));
+	// hashchange: see bindLinks (it also opens a panel or a line filter from the link)
 	let rt = null;
 	addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderTab, 150); });
 }
@@ -4719,6 +5495,9 @@ async function loadMarket() {
 			if (m.lines) LINES = m.lines;
 			LiveLiq.rebase();
 			renderTab();
+			Alerts.tvl();
+			if (m.liquidity) Alerts.lp(m.liquidity.events.slice(0, 40));
+			if (Drawer.cur && Drawer.stale) Drawer.render();
 		}
 	} catch (e) {
 		document.querySelectorAll('[data-cov]').forEach((el) => (el.textContent = 'Market data unavailable right now (' + e.message + ').'));
@@ -4775,6 +5554,8 @@ async function boot() {
 	if (ui.liqType) S.liqType = ui.liqType;
 	if (ui.rpt) [T.period, T.from, T.to] = ui.rpt;
 	if (ui.cl === 'cum' || ui.cl === 'day') S.clMode = ui.cl;
+	const h0 = Url.parse();
+	Url.applyFilters(h0.q);
 	if (VAULT_MODE) {
 		// Nothing loads until the password opens the vault (a remembered key is tried first, without asking).
 		Vault.busy = !!store.get(Vault.STORE);
@@ -4810,6 +5591,7 @@ async function boot() {
 	if (p.feed.days && p.feed.series.length && p.feed.series[0][4] == null) for (const d of p.feed.days) for (let h = d[0]; h < d[0] + 86400; h += 3600) { const b = S.hours.get(h); if (b && b[2]) b[3] = (d[4] * b[2]) / Math.max(1, d[3]); }
 	S.newestTs = p.feed.cursorTs;
 	S.recent = p.feed.recent.slice();
+	for (const r of S.recent) if (r.s) S.lastBy.set(r.s, Math.max(S.lastBy.get(r.s) || 0, r.ts / 1000));
 	for (const r of S.recent) S.seen.add(r.id);
 
 	Fx.init(ui.fx);
@@ -4818,7 +5600,12 @@ async function boot() {
 	bindControls();
 	bindDep();
 	bindReport();
-	setTab(location.hash.slice(1) || ui.tab || 'overview');
+	bindLinks();
+	Search.bind();
+	Alerts.bind();
+	setTab(h0.tab || ui.tab || 'overview');
+	Url.applyPanel(h0.q);
+	Alerts.start();
 	AlgoPrice.start();
 	Rewards.init(p.feed.rewards);
 	loadMarket();

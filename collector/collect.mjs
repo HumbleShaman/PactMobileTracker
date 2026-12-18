@@ -250,18 +250,22 @@ async function collect() {
 		lqLog = `skipped this run (${e.message})`;
 	}
 
+	// market.json first: it updates the named-line roster, which the state file then keeps.
+	let market = null;
+	try {
+		const m = buildMarket(state, nowS);
+		m.liquidity = buildLiquidity(state, nowS);
+		market = JSON.stringify(m);
+	} catch (e) {
+		console.warn(`market.json: not written (${e.message})`);
+	}
 	await mkdir(dir, { recursive: true });
 	await writeFile(statePath, JSON.stringify(state));
 	const feed = buildFeed(state, nowS);
 	await writeFile(feedPath, JSON.stringify(feed));
-	try {
-		const m = buildMarket(state, nowS);
-		m.liquidity = buildLiquidity(state, nowS);
-		const market = JSON.stringify(m);
+	if (market) {
 		await writeFile(path.join(dir, 'market.json'), market);
 		console.log(`Market: ${marketLog || 'up to date'}. ${clLog}. Liquidity: ${lqLog}. market.json ${(market.length / 1024).toFixed(1)} KB, state ${(JSON.stringify(state).length / 1024).toFixed(0)} KB.`);
-	} catch (e) {
-		console.warn(`market.json: not written (${e.message})`);
 	}
 	const all = feed.allTime;
 	console.log(

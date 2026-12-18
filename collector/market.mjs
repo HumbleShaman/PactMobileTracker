@@ -7,10 +7,13 @@
 // covered (backfillMarket). Buckets: one per local day (UTC+7) for 35 days,
 // and one per hour for the last 26 hours, so "24h" windows are exact.
 //
+// It also counts the people behind the swaps (see people below) and keeps an
+// hourly TVL history so the page can flag a pool losing liquidity.
+//
 // Output: market.json (buildMarket), read only by the live page.
 
 import { TZ_S } from './period.mjs';
-import { LINES, classify, isInner, resolveActors } from './actors.mjs';
+import { SLOTS, classify, isInner, isRouter, resolveActors, resolveNames, roster } from './actors.mjs';
 
 const DAY_KEEP = 35;
 const HOUR_KEEP_S = 26 * 3600;
@@ -22,6 +25,11 @@ const SNAP_EVERY_S = 3600;
 const SIZE_EDGES = [1, 10, 100, 1000, 10000];
 const TINYMAN = 'https://mainnet.analytics.tinyman.org/api/v1';
 const IDX = 'https://mainnet-idx.algonode.cloud';
+/** Router swaps whose signer is still to be looked up, at most; and lookups per run. */
+const PEOPLE_QUEUE = 5000;
+const PEOPLE_PER_RUN = 150;
+/** clMM pools get their 24h price line from pact.fi's per-pool analytics (the pools list has none). */
+const SPARKS_PER_SNAP = 30;
 
 const round = (v, dp) => Math.round(v * 10 ** dp) / 10 ** dp;
 export const dayStart = (t) => Math.floor((t + TZ_S) / 86400) * 86400 - TZ_S;
@@ -90,6 +98,69 @@ export function pairName(x, y) {
 	return xq < yq ? [y, x] : [x, y];
 }
 
+// ─── people ───
+// Who is behind the swaps, as opposed to which contract sent them. A top-level swap's sender signed
+// it. Inside a router (Hay, Deflex, Vestige) the sender is the router's app account, so the signer
+// is read from the swap's top-level transaction (resolvePeople), a batch per run, from the day the
+// tracking started (pp.from). Liquidity providers come from the liquidity events (liquidity.mjs).
+// Bots are left out when counting (buildPeople). First-seen days make "new" vs "returning".
+const newPeople = (nowS) => ({ v: 1, from: dayStart(nowS), d: {}, fs: {}, lfs: {}, ids: {}, addr: [], q: [], done: 0, fail: 0, lpSeen: 0 });
+function person(pp, kind, addr, d) {
+	let id = pp.ids[addr];
+	if (id == null) {
+		id = pp.ids[addr] = pp.addr.length;
+		pp.addr.push(addr);
+	}
+	((pp.d[d] ??= { t: {}, l: {} })[kind])[id] = 1;
+	const fs = kind === 't' ? pp.fs : pp.lfs;
+	if (fs[id] == null || d < fs[id]) fs[id] = d;
+}
+
+/** Start the people tally from what the buckets and liquidity events already hold. */
+function seedPeople(state, nowS) {
+	const mk = state.mk;
+	const pp = (mk.pp = newPeople(nowS));
+	for (const [d, B] of Object.entries(mk.days)) {
+		for (const id of Object.keys(B.a)) {
+			const addr = mk.addr[id];
+			if (addr && !mk.actors[addr]?.inner) person(pp, 't', addr, +d);
+		}
+	}
+	return pp;
+}
+
+/** New liquidity events since the last run → LP wallets per day. */
+function trackLps(state) {
+	const pp = state.mk.pp, ev = state.lq?.events;
+	if (!pp || !ev) return;
+	for (const e of ev) if (e[0] > pp.lpSeen && e[3]) person(pp, 'l', e[3], dayStart(e[0]));
+	if (ev.length) pp.lpSeen = Math.max(pp.lpSeen, ev[ev.length - 1][0]);
+}
+
+/** Router swaps' signers, a batch per run. */
+async function resolvePeople(state, getJSON) {
+	const pp = state.mk.pp;
+	if (!pp?.q.length) return 0;
+	const batch = pp.q.splice(0, PEOPLE_PER_RUN);
+	const done = new Set();
+	let n = 0;
+	for (const [tx, d] of batch) {
+		if (done.has(tx)) continue;
+		done.add(tx);
+		try {
+			const snd = (await getJSON(`${IDX}/v2/transactions/${tx}`)).transaction?.sender;
+			if (snd) {
+				person(pp, 't', snd, d);
+				n++;
+			}
+		} catch {
+			pp.fail++;
+		}
+	}
+	pp.done += n;
+	return n;
+}
+
 /** Fold one swap into the rollups. f = swapFees() result. */
 export function marketSwap(state, s, f, nowS) {
 	const mk = state.mk;
@@ -111,6 +182,13 @@ export function marketSwap(state, s, f, nowS) {
 	if (m.inner && m.app == null && !m.tx) m.tx = s.txId;
 	m.last = Math.max(m.last ?? 0, t);
 	m.first = Math.min(m.first ?? t, t);
+
+	// People: top-level senders signed their swap; a router's users are looked up later (resolvePeople).
+	const pp = mk.pp;
+	if (pp && t >= pp.from) {
+		if (!isInner(s.id)) person(pp, 't', snd, d);
+		else if (isRouter(snd, m) && pp.q.length < PEOPLE_QUEUE) pp.q.push([s.txId, d]);
+	}
 
 	if (!mk.pn[s.poolId] && s.tokenIn && s.tokenOut) mk.pn[s.poolId] = pairName(s.tokenIn.symbol ?? '?', s.tokenOut.symbol ?? '?');
 
@@ -182,6 +260,29 @@ export async function snapshotMarkets(state, getJSON, api, chain, nowS) {
 			p.lpToken?.assetId ?? null, // [12] LP asset (classic/weighted/stable)
 			Number(p.totalLpSupply) || null // [13] LP supply, base units
 		]);
+	// clMM pools have no price line in the pools list: take the last 24h from pact.fi's per-pool analytics.
+	let sparks = 0;
+	for (const r of pact) {
+		if (sparks >= SPARKS_PER_SNAP) break;
+		if (r[1] !== 'cl' || r[11] || !(r[7] >= 100 || r[8] >= 50)) continue;
+		sparks++;
+		try {
+			const a = await getJSON(`${api}/pools/${r[0]}/analytics?chain=${chain}`);
+			const ser = (a.data?.priceSeries ?? []).filter((x) => x.v > 0);
+			let pts = ser.filter((x) => x.t >= nowS - 86400);
+			if (pts.length < 2) pts = ser.slice(-24);
+			if (pts.length >= 2) r[11] = pts.map((x) => sig(x.v));
+		} catch {
+			/* no line for this pool this hour */
+		}
+	}
+	// TVL a day ago, from an hourly history: the page flags a pool that lost a fifth of its liquidity.
+	const tvlh = (mk.tvlh ??= []);
+	tvlh.push([nowS, Object.fromEntries(pact.filter((r) => r[7] >= 500).map((r) => [r[0], Math.round(r[7])]))]);
+	while (tvlh.length > 30) tvlh.shift();
+	const ago = tvlh.filter(([at]) => Math.abs(nowS - 86400 - at) <= 3 * 3600).sort((x, y) => Math.abs(nowS - 86400 - x[0]) - Math.abs(nowS - 86400 - y[0]))[0];
+	for (const r of pact) r[14] = ago ? ago[1][r[0]] ?? null : null; // [14] TVL about 24h ago
+
 	// USD per token from Pact's own reserves: a token's value share of its deepest
 	// classic/weighted pool (clMM pools aren't value-balanced, so they're skipped).
 	const px = {};
@@ -245,6 +346,7 @@ export function pruneMarket(state, nowS) {
 	for (const k of Object.keys(mk.share)) if (+k < dayStart(nowS) - 120 * 86400) delete mk.share[k];
 	mk.big = mk.big.filter((r) => r[0] >= nowS - 7 * 86400).sort((x, y) => y[1] - x[1]).slice(0, 30);
 	for (const [a, m] of Object.entries(mk.actors)) if ((m.last ?? 0) < nowS - DAY_KEEP * 86400) delete mk.actors[a];
+	if (mk.pp) for (const k of Object.keys(mk.pp.d)) if (+k < d0) delete mk.pp.d[k];
 	// Closed buckets: fold small pools, tokens and sender→pool edges into '~'
 	// (a day has hundreds of dust pools); record pools touched per sender first.
 	// clMM pools are never folded: the lifetime clMM tally reads them (clmm.mjs).
@@ -297,6 +399,23 @@ export async function collectMarket(state, ctx) {
 		log.push(`actor lookup skipped (${e.message})`);
 	}
 	try {
+		// NFD names for whoever could name a line: creators of recent contracts, and wallets.
+		const week = nowS - 7 * 86400;
+		const who = Object.entries(state.mk.actors).filter(([, m]) => (m.last ?? 0) >= week).map(([a, m]) => (m.inner ? m.creator : a));
+		const n = await resolveNames(state, getJSON, who);
+		if (n) log.push(`${n} name lookup(s)`);
+	} catch (e) {
+		log.push(`name lookup skipped (${e.message})`);
+	}
+	try {
+		if (!state.mk.pp) seedPeople(state, nowS);
+		trackLps(state);
+		const n = await resolvePeople(state, getJSON);
+		if (n) log.push(`${n} router user(s)`);
+	} catch (e) {
+		log.push(`people skipped (${e.message})`);
+	}
+	try {
 		if (await snapshotMarkets(state, getJSON, api, chain, nowS)) log.push('pool snapshot');
 	} catch (e) {
 		log.push(`snapshot skipped (${e.message})`);
@@ -326,7 +445,7 @@ function merge(buckets) {
 	return W;
 }
 
-function windowOut(W, who, addrOf, poolsKeep) {
+function windowOut(W, who, addrOf, poolsKeep, topPools = 60) {
 	const actors = Object.entries(W.a)
 		.map(([id, [vol, n, fees, pools]]) => ({ addr: addrOf(id), vol, n, fees, pools, c: who(addrOf(id)) }))
 		.sort((x, y) => y.vol - x.vol);
@@ -353,6 +472,14 @@ function windowOut(W, who, addrOf, poolsKeep) {
 		f[0] += vol;
 		f[1] += n;
 	}
+	// Busiest senders in each of the busiest pools (the pool panel's "who trades it").
+	const topIds = new Set(poolsBy.slice(0, topPools).map(([id]) => id));
+	const poolTop = {};
+	for (const [k, [vol, n]] of Object.entries(W.ap)) {
+		const [id, pool] = k.split('>');
+		if (topIds.has(pool)) (poolTop[pool] ??= []).push([addrOf(id), round(vol, 2), n]);
+	}
+	for (const k of Object.keys(poolTop)) poolTop[k] = poolTop[k].sort((x, y) => y[1] - x[1]).slice(0, 6);
 	return {
 		vol: round(W.v[0], 2),
 		fees: round(W.v[1], 4),
@@ -369,7 +496,8 @@ function windowOut(W, who, addrOf, poolsKeep) {
 			.map(([id, [sym, buy, sell, n]]) => [id, sym, round(buy, 2), round(sell, 2), n])
 			.sort((x, y) => y[2] + y[3] - (x[2] + x[3]))
 			.slice(0, 40),
-		sizes: W.z.map(([n, v]) => [n, round(v, 2)])
+		sizes: W.z.map(([n, v]) => [n, round(v, 2)]),
+		poolTop
 	};
 }
 
@@ -386,9 +514,34 @@ export function buildMarket(state, nowS) {
 	// "200+ swaps a week" pro-rates while the history is shorter than a week (fresh backfill).
 	const coveredFrom = Math.floor((mk.bf.done ? mk.bf.to : Math.min(mk.bf.at, mk.since)) / 1000);
 	const weekScale = 7 / Math.min(7, Math.max(1, (nowS - Math.max(coveredFrom, today - 6 * 86400)) / 86400));
+	const ccache = new Map();
+	const cls = (addr) => {
+		if (!ccache.has(addr)) ccache.set(addr, classify(addr, mk.actors[addr], (n7.get(addr) ?? 0) * weekScale));
+		return ccache.get(addr);
+	};
+	// The named lines: the busiest groups of senders over 7 days (actors.mjs roster).
+	const groups = new Map();
+	let vol7 = 0;
+	for (const [d, B] of days) {
+		if (d < today - 6 * 86400) continue;
+		for (const [id, v] of Object.entries(B.a)) {
+			const addr = addrOf(id), c = cls(addr);
+			vol7 += v[0];
+			const g = groups.get(c.group) ?? { vol: 0, members: new Set(), apps: new Set(), creator: c.creator ?? null };
+			g.vol += v[0];
+			g.members.add(addr);
+			if (c.app) g.apps.add(c.app);
+			groups.set(c.group, g);
+		}
+	}
+	const nfd = Object.fromEntries(Object.entries(mk.nfd ?? {}).filter(([, v]) => v[0]).map(([a, v]) => [a, v[0]]));
+	const R = roster((mk.roster ??= { slots: Array(SLOTS).fill(null) }).slots, groups, vol7, nfd);
 	const cache = new Map();
 	const who = (addr) => {
-		if (!cache.has(addr)) cache.set(addr, classify(addr, mk.actors[addr], (n7.get(addr) ?? 0) * weekScale));
+		if (!cache.has(addr)) {
+			const c = cls(addr);
+			cache.set(addr, { ...c, name: nfd[addr] ?? c.name, line: R.lineOf(c.group) });
+		}
 		return cache.get(addr);
 	};
 
@@ -430,7 +583,10 @@ export function buildMarket(state, nowS) {
 
 	// Who's who for every sender in the output (and the live feed's labels).
 	const seen = new Set();
-	for (const w of Object.values(windows)) for (const a of w.actors) seen.add(a[0]);
+	for (const w of Object.values(windows)) {
+		for (const a of w.actors) seen.add(a[0]);
+		for (const list of Object.values(w.poolTop)) for (const a of list) seen.add(a[0]);
+	}
 	for (const [addr] of Object.entries(mk.actors).sort((x, y) => (y[1].last ?? 0) - (x[1].last ?? 0)).slice(0, 200)) seen.add(addr);
 	for (const b of mk.big) seen.add(b[5]);
 	const actors = {};
@@ -448,6 +604,7 @@ export function buildMarket(state, nowS) {
 		for (const f of w.flow) if (f[1] !== 'other') poolIds.add(f[1]);
 	}
 	for (const b of mk.big) poolIds.add(b[2]);
+	for (const w of Object.values(windows)) for (const id of Object.keys(w.poolTop)) poolIds.add(id);
 	const pools = {};
 	for (const id of poolIds) {
 		const s = snapType.get(id);
@@ -460,7 +617,8 @@ export function buildMarket(state, nowS) {
 		updatedAt: nowS,
 		tz: TZ_S,
 		coverage: { from: covered, done: mk.bf.done, target: Math.floor(mk.bf.to / 1000) },
-		lines: LINES,
+		lines: R.lines,
+		people: buildPeople(state, nowS, who),
 		windows,
 		series,
 		hourly,
@@ -473,4 +631,26 @@ export function buildMarket(state, nowS) {
 			.map(([d, v]) => [+d, ...v])
 			.sort((x, y) => x[0] - y[0])
 	};
+}
+
+/** People per day for 30 days: traders (bots left out) and liquidity providers, new or returning. */
+function buildPeople(state, nowS, who) {
+	const pp = state.mk.pp;
+	if (!pp) return null;
+	const today = dayStart(nowS);
+	const human = new Map();
+	const isHuman = (id) => {
+		if (!human.has(id)) human.set(id, who(pp.addr[id]).line === 'wallets');
+		return human.get(id);
+	};
+	const days = [];
+	const sets = { t7: new Set(), t30: new Set(), l7: new Set(), l30: new Set() };
+	for (let d = today - 29 * 86400; d <= today; d += 86400) {
+		const D = pp.d[d] ?? { t: {}, l: {} };
+		const t = Object.keys(D.t).filter(isHuman), l = Object.keys(D.l);
+		days.push([d, t.length, t.filter((id) => pp.fs[id] === d).length, l.length, l.filter((id) => pp.lfs[id] === d).length]);
+		for (const id of t) (d >= today - 6 * 86400 ? [sets.t7, sets.t30] : [sets.t30]).forEach((x) => x.add(id));
+		for (const id of l) (d >= today - 6 * 86400 ? [sets.l7, sets.l30] : [sets.l30]).forEach((x) => x.add(id));
+	}
+	return { from: pp.from, lpFrom: state.lq?.from ?? null, days, t7: sets.t7.size, t30: sets.t30.size, l7: sets.l7.size, l30: sets.l30.size, pending: pp.q.length, resolved: pp.done };
 }

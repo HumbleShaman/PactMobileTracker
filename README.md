@@ -20,7 +20,18 @@ The live view has six tabs; numbers update as swaps land. Swaps ring as they arr
 
 Flow, Pools and Tokens share one window control each: **24h / 7 days / 30 days**.
 
-**Order-flow lines** (`collector/actors.mjs`). Each swap's `sender` is the contract that made it (for routed swaps) or the wallet that signed it. Known senders are named and drawn in a fixed colour:
+**Across the page (2026-12-18):**
+- **Pool and wallet panels.** Click any pool or trader name (Pools, Flow, Liquidity, Tokens, the live board) for a side panel. A pool panel has its 3-week volume, TVL and price from pact.fi's per-pool analytics, a clMM liquidity-by-price map with depth within ±1/2/10%, its top traders this week, its liquidity moves and its latest swaps. A wallet panel has volume, ALGO balance, where its latest 300 swaps went, its liquidity moves and its latest swaps.
+- **Search:** press `/` (or Ctrl/⌘+K, or the magnifier) for a pair, token, trader, address, app id or NFD name.
+- **Line filter:** click a source on the flow map, the "Who traded" bar or any legend to show only its swaps on the live board and charts.
+- **Links keep the view:** `#pools?pool=3772825346`, `#flow?line=hay&win=7d`, `#overview?wallet=ADDR`.
+- **Alerts** (bell in the header, and the strip): $5K+ liquidity in or out, a $5K+ pool down 20% in 24h, Pact-managed farms with rewards left whose runtime ends within 3 days or ran out this week, and the top trader of the last 24h (20%+ of volume) quiet for 30 minutes.
+- **LP APR** on Pools is computed here: LP fees counted in the window (net of Pact's cut), per year, over today's TVL. pact.fi's own figure is in the tooltip and the pool panel.
+- **People** (Overview): wallets that signed a swap or an LP move per day, new vs returning, bots left out. Swaps through Hay, Deflex or Vestige are traced to their signer from the top-level transaction (from 2026-12-18).
+- **Pact revenue** (Overview): protocol fees + block rewards, plus farm fees and the Haystack referral where the treasury data is open.
+- **ALGO/USDC depth** (vs Tinyman): Pact's clMM liquidity map plus its full-range pools against Tinyman, within ±1/2/5%.
+
+**Order-flow lines** (`collector/actors.mjs`). Each swap's `sender` is the contract that made it (for routed swaps) or the wallet that signed it. Since 2026-12-18 the named lines are picked automatically: senders are grouped (a known actor; every contract from one creator; one bot wallet), and the six busiest groups by 7-day volume (1.5%+ of volume) become lines. Each keeps its colour slot while it stays in the top 9 above 0.75%; known actors keep their usual colour. Names come from the list below, the creator's or wallet's NFD, or the app id. Known senders:
 
 | Line | Who |
 |---|---|
