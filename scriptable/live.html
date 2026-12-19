@@ -218,8 +218,14 @@
 	.status .dot { width: 8px; height: 8px; border-radius: 50%; background: #77766f; }
 	.status.on .dot { background: #3fbf3f; }
 	.status.warn .dot { background: #eda100; }
-	.px { display: flex; align-items: baseline; gap: 6px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+	.px { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+	.px-row { display: flex; align-items: baseline; gap: 6px; }
 	.px b { font-weight: 700; }
+	/* 24h revenue under the price: Pact's protocol fees + block rewards + Astral's arbitrage profit */
+	.rev24 { display: flex; align-items: baseline; gap: 5px; margin: -2px -5px -3px; padding: 2px 5px 3px; border-radius: 4px; font-size: 11.5px; line-height: 14px; color: var(--band-2); cursor: help; }
+	.rev24:hover, .rev24:focus-visible { background: rgba(255, 255, 255, 0.08); color: var(--band-ink); }
+	.rev24 b { font-weight: 700; color: var(--band-ink); }
+	.rev24.part b { color: var(--band-2); }
 	.px .chg { font-size: 12px; color: var(--band-2); }
 	.px .chg.up { color: #6fd36f; }
 	.px .chg.down { color: #ff8a7a; }
@@ -351,6 +357,9 @@
 	#tip .tr span { color: var(--tip-2); }
 	#tip .k { width: 12px; height: 2px; border-radius: 1px; background: var(--c); flex: none; }
 	#tip .k.d { width: 8px; height: 8px; border-radius: 50%; }
+	#tip .tr.sum { margin-top: 3px; padding-top: 4px; border-top: 1px solid color-mix(in oklab, var(--tip-2) 35%, transparent); }
+	#tip .tr.sum span { color: inherit; font-weight: 700; }
+	#tip .tn { margin-top: 6px; color: var(--tip-2); font-size: 11.5px; }
 
 	/* ─── overview ─── */
 	.month { display: grid; gap: 14px; }
@@ -702,7 +711,10 @@
 		<div class="band-row">
 			<div class="brand"><i class="mark" role="img" aria-label="Pact"></i><span>Markets</span></div>
 			<div class="status" id="status"><span class="dot"></span><span class="lbl" id="statusLbl">Connecting</span></div>
-			<div class="px" id="pxBand" title="ALGO/USD, live from Binance (Coinbase as backup)">ALGO <b id="pxBandV">–</b><span class="chg" id="pxBandC"></span></div>
+			<div class="px" id="pxBand">
+				<div class="px-row" title="ALGO/USD, live from Binance (Coinbase as backup)">ALGO <b id="pxBandV">–</b><span class="chg" id="pxBandC"></span></div>
+				<button class="rev24" id="rev24" type="button" hidden><span id="rev24L">24h rev</span> <b id="rev24V">–</b></button>
+			</div>
 			<button class="theme" id="srchBtn" type="button" aria-label="Search pools, tokens, traders and wallets (press /)" title="Search (/)">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>
 			</button>
@@ -1057,7 +1069,8 @@ const TREASURY_URL = /\.github\.io$/.test(location.hostname) ? null : new URLSea
 const STANDALONE = (() => { try { return typeof JSON.parse(document.getElementById('payload').textContent) === 'string'; } catch (e) { return true; } })();
 /** In a browser the whole page is password-locked (the phone app and the local server aren't). The private
  *  collector pushes the board encrypted (AES-256-GCM, PBKDF2 key) to the repo's `vault` branch: treasury.enc.json
- *  (Treasury, Monthly books), board.enc.json (Astral Capital and Outreach data) and app.enc.json (those tabs' code).
+ *  (Treasury, Monthly books), board.enc.json (Outreach data), astral.enc.json (Astral Capital, every 2 minutes)
+ *  and app.enc.json (those tabs' code).
  *  The browser decrypts them, and the password never leaves the page. ?vault=/path/treasury.enc.json reads
  *  same-origin files instead (tests). */
 const VAULT_PARAM = new URLSearchParams(location.search).get('vault');
@@ -1065,6 +1078,10 @@ const VAULT_MODE = !TREASURY_URL && STANDALONE;
 const VAULT_LOCAL = VAULT_PARAM && /^\/[\w./-]+$/.test(VAULT_PARAM) ? VAULT_PARAM : null;
 const VAULT_BASE = VAULT_LOCAL ? VAULT_LOCAL.replace(/[^/]*$/, '') : 'https://raw.githubusercontent.com/HumbleShaman/PactMobileTracker/vault/';
 const VAULT_URL = VAULT_LOCAL || VAULT_BASE + 'treasury.enc.json';
+/** The vault branch's newest commit from GitHub's API: raw.githubusercontent keeps each branch file for 5 minutes,
+ *  a commit's files are fresh the moment it's pushed. */
+const VAULT_REF = 'https://api.github.com/repos/HumbleShaman/PactMobileTracker/git/ref/heads/vault';
+const VAULT_RAW = 'https://raw.githubusercontent.com/HumbleShaman/PactMobileTracker/';
 const MAX_SWAP_USD = 5e6; // mirrors collector/fees.mjs
 const POLL_MS = 5000;
 const REWARD_POLL_MS = 20000;
@@ -2493,7 +2510,127 @@ const Rewards = (() => {
 		setInterval(poll, REWARD_POLL_MS);
 	}
 	function rollMonth() { R.algo = 0; R.blocks = 0; R.accts.clear(); render(); }
-	return { init, render, poll, rollMonth, month: () => ({ algo: R.algo, blocks: R.blocks }) };
+	return { init, render, poll, rollMonth, month: () => ({ algo: R.algo, blocks: R.blocks }), hours: () => (R.on ? R.hours : null) };
+})();
+
+// ─── band: revenue over the last 24 hours = Pact (protocol fees + block rewards) + Astral Capital's arbitrage profit ───
+/** Pact's part moves live: protocol fees with each swap, block rewards with each block, both re-read every 2 s as
+ *  the window slides. Astral's part is its arbitrage profit only (trade edges − network and transfer fees): ALGO's
+ *  price moving on what it holds is left out. It comes from the PC: /astral/api/pulse on the local board (every
+ *  20 s), pulse.enc.json from the vault on the unlocked GitHub copy (pushed every 2 minutes, read every minute).
+ *  Not in the phone app, which has no Astral data. */
+const Rev24 = (() => {
+	const st = { a: null, aErr: null, busy: false, shown: null, flashAt: 0, src: null, tipOn: false };
+	/** Rolling 24h sum of hourly buckets; the hour the window starts in counts for the part inside it. */
+	function roll(map, i, now) {
+		const from = now - 86400;
+		let s = 0, first = Infinity;
+		for (const [h, b] of map) {
+			if (h + 3600 <= from) continue;
+			const v = i == null ? b : b[i] || 0;
+			s += h >= from ? v : (v * (h + 3600 - from)) / 3600;
+			if (h < first) first = h;
+		}
+		return { s, first: first === Infinity ? from : Math.max(first, from) };
+	}
+	function figures() {
+		const now = Date.now() / 1000, px = AlgoPrice.price() || S.feed.algoUsd || 0;
+		const fees = roll(S.hours, 1, now), rh = Rewards.hours(), blk = rh ? roll(rh, 0, now) : null;
+		const a = st.a;
+		const pact = fees.s + (blk ? blk.s * px : 0);
+		// Coverage from the swap buckets only: block-reward hours are sparse (just the hours with a block).
+		return { now, px, proto: fees.s, blkAlgo: blk ? blk.s : null, blkUsd: blk ? blk.s * px : 0, since: fees.first, pact, a, total: pact + (a ? a.arb : 0) };
+	}
+	function render() {
+		const el = $('rev24');
+		if (!el || !st.src || !S.ready) return;
+		const f = figures();
+		el.hidden = false;
+		el.classList.toggle('part', !f.a);
+		$('rev24L').textContent = f.a ? '24h rev' : 'Pact 24h rev';
+		const v = usd(f.total, 2), bv = $('rev24V');
+		if (bv.textContent !== v) {
+			// Count up in green when it grows (at most every 1.2 s), like the price does.
+			if (st.shown != null && f.total > st.shown + 0.004 && Date.now() - st.flashAt > 1200) {
+				st.flashAt = Date.now();
+				bv.classList.remove('f-up');
+				void bv.offsetWidth;
+				bv.classList.add('f-up');
+			}
+			bv.textContent = v;
+			st.shown = f.total;
+		}
+		el.setAttribute('aria-label', 'Revenue over the last 24 hours: ' + v + (f.a ? ', Pact plus Astral arbitrage profit' : ', Pact only') + '. Show the breakdown.');
+		if (st.tipOn) showTip();
+	}
+	function tipHtml() {
+		const f = figures(), a = f.a;
+		const sg = (v) => (v < 0 ? '−' : '+') + usd(Math.abs(v), 2);
+		const rows = [{ k: 'Pact protocol fees', v: usd(f.proto, 2) }];
+		if (f.blkAlgo != null) rows.push({ k: 'Pact block rewards · ' + num(f.blkAlgo, 1) + ' ALGO', v: usd(f.blkUsd, 2) });
+		if (a) rows.push({ k: 'Astral arbitrage profit', v: sg(a.arb) });
+		let html = tipRows('Revenue · last 24 hours', rows);
+		html += '<div class="tr sum"><span>' + (a ? 'Total' : 'Pact total') + '</span><b>' + esc(usd(f.total, 2)) + '</b></div>';
+		const notes = [];
+		if (f.now - f.since < 86400 - 600) notes.push('Pact from ' + hhmm(f.since) + ' (the data on hand starts there).');
+		if (a) {
+			const age = Date.now() / 1000 - a.at / 1000;
+			notes.push('Astral: trade edges − fees, from ' + num(a.trades) + ' trades. ALGO’s price moving on its inventory is left out (' + sg(a.inventory) + ' in the same 24h). ' +
+				(st.src === 'vault' ? 'Copy from the PC, ' : 'Books updated ') + (age < 60 ? 'just now' : ago(a.at / 1000) + ' ago') + '.' + (age > 900 ? ' The PC may be asleep.' : '') +
+				(a.cbSynced === false ? ' Coinbase isn’t connected, so the Coinbase leg is missing.' : ''));
+		} else notes.push('Astral’s arbitrage profit isn’t in it: ' + (st.aErr ? esc(st.aErr) : 'no copy from the PC yet') + '.');
+		notes.push('Block rewards at ALGO ' + usd(f.px, 4) + '. Farm fees and the Haystack referral are paid in lumps, so they’re in the Treasury view instead.');
+		return html + notes.map((n) => '<div class="tn">' + n + '</div>').join('');
+	}
+	function showTip() {
+		const r = $('rev24').getBoundingClientRect();
+		tip.show(tipHtml(), r.left + r.width / 2, r.bottom);
+	}
+	async function loadAstral() {
+		if (st.busy || !st.src || (document.hidden && !Fx.audible())) return;
+		st.busy = true;
+		try {
+			let a = null;
+			if (st.src === 'local') a = await getJSON('/astral/api/pulse');
+			else {
+				try { a = (await Vault.open(await Vault.fetchLatest('pulse.enc.json'))).astral; } catch (e) {
+					// No pulse file yet (an older PC copy): use the Astral tab's copy if it's loaded.
+					const c = PrivateTabs.copies.astral && PrivateTabs.copies.astral.data, w = c && c.astral && c.astral.windows && c.astral.windows['24h'];
+					if (!w) throw e;
+					a = { at: c.astral.generatedAt, arb: w.arb != null ? w.arb : w.edge, inventory: w.inventory != null ? w.inventory : w.other, trades: w.trades, cbSynced: c.astral.cbSynced };
+				}
+			}
+			if (!a || typeof a.arb !== 'number') throw new Error('no figures in the copy');
+			if (!st.a || !(a.at < st.a.at)) st.a = a; // never step back to an older copy
+			st.aErr = null;
+		} catch (e) {
+			st.aErr = e.message || String(e);
+			if (st.a && Date.now() - st.a.at > 6 * 3600e3) st.a = null; // too old to count
+		} finally {
+			st.busy = false;
+		}
+		render();
+	}
+	function start() {
+		st.src = VAULT_MODE ? 'vault' : TREASURY_URL || $('t-astral') ? 'local' : null;
+		if (!st.src) return;
+		const el = $('rev24');
+		const on = () => { st.tipOn = true; showTip(); }, off = () => { st.tipOn = false; tip.hide(); };
+		// Mouse: hover. Keyboard: focus. Touch: tap shows it, a tap anywhere else or a scroll hides it.
+		el.onpointerenter = (e) => { if (e.pointerType === 'mouse') on(); };
+		el.onpointerleave = (e) => { if (e.pointerType === 'mouse') off(); };
+		el.onfocus = on;
+		el.onblur = off;
+		el.onclick = on;
+		document.addEventListener('pointerdown', (e) => { if (st.tipOn && !el.contains(e.target)) off(); });
+		addEventListener('scroll', () => { st.tipOn = false; }, { passive: true });
+		render();
+		loadAstral();
+		setInterval(loadAstral, st.src === 'local' ? 20000 : 60000);
+		setInterval(render, 2000);
+		document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAstral(); });
+	}
+	return { start, render };
 })();
 
 /** The 1st arrived with the page open: close the month into history and restart the counter. */
@@ -5157,6 +5294,26 @@ const Vault = {
 		if (!r.ok) throw new Error(r.status === 404 ? 'not published yet' : 'HTTP ' + r.status);
 		return r.json();
 	},
+	/** A vault file as fresh as GitHub will give it. The commit is looked up at most every 3 minutes (GitHub allows
+	 *  60 calls an hour per address without a login); in between, and if that fails, the branch copy is read. */
+	head: { sha: null, at: 0, off: 0 },
+	async fetchLatest(name) {
+		if (VAULT_LOCAL) return this.fetchFile(VAULT_BASE + name);
+		const h = this.head, now = Date.now();
+		if (now - h.at > 180000 && now > h.off) {
+			h.at = now;
+			h.sha = null;
+			try {
+				const r = await fetch(VAULT_REF, { cache: 'no-store' });
+				if (r.ok) h.sha = (await r.json()).object.sha;
+				else if (r.status === 403 || r.status === 429) h.off = now + 900000; // out of calls: the branch copy for 15 minutes
+			} catch (e) {}
+		}
+		if (h.sha && now - h.at < 60000) {
+			try { return await this.fetchFile(VAULT_RAW + h.sha + '/' + name); } catch (e) {}
+		}
+		return this.fetchFile(VAULT_BASE + name);
+	},
 	async derive(pass, f) {
 		const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(this.norm(pass)), 'PBKDF2', false, ['deriveKey']);
 		return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: this.b64(f.salt), iterations: f.iter }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
@@ -5254,14 +5411,13 @@ function renderVaultLock() {
 	b.textContent = Vault.busy ? 'Unlocking…' : 'Unlock';
 }
 /** The board's other tabs, GitHub copy only: Outreach (read-only there), Farms and Astral Capital. Their code and
- *  data come encrypted in the vault too (app.enc.json, board.enc.json) and load the first time one is opened.
- *  The tabs read the data through window.__pactBoard instead of the PC's local server. */
+ *  data come encrypted in the vault too (app.enc.json, board.enc.json, astral.enc.json) and load the first time one is opened.
+ *  The tabs read the data through window.__pactBoard instead of the PC's local server (get, plus when for the
+ *  copy's time). */
 const PrivateTabs = {
 	TABS: [['outreach', 'Outreach'], ['farms', 'Farms'], ['astral', 'Astral Capital']],
 	loading: null,
-	board: null,
-	fetchedAt: 0,
-	pending: null,
+	copies: {}, // 'board' | 'astral' → { data, fetchedAt, err, pending }
 	added: new Set(),
 	has(t) { return this.added.has(t); },
 	add() {
@@ -5280,9 +5436,9 @@ const PrivateTabs = {
 		}));
 	},
 	async run() {
-		const app = await Vault.open(await Vault.fetchFile(VAULT_BASE + 'app.enc.json'));
-		window.__pactBoard = { readOnly: true, at: 0, get: (name) => this.get(name) };
-		await this.get(); // the data first, so each tab opens with it
+		const app = await Vault.open(await Vault.fetchLatest('app.enc.json'));
+		window.__pactBoard = { readOnly: true, at: 0, get: (name) => this.get(name), when: (name) => this.when(name) };
+		await Promise.all([this.get(), this.read('astral', 60000).catch(() => {})]); // the data first, so each tab opens with it
 		for (const css of app.css) {
 			const s = document.createElement('style');
 			s.textContent = css;
@@ -5292,17 +5448,36 @@ const PrivateTabs = {
 		if (this.added.size < this.TABS.length) return; // the PC's board already runs its own copies
 		for (const js of app.js) await import(URL.createObjectURL(new Blob([js], { type: 'text/javascript' })));
 	},
-	/** The latest copy from the PC (it pushes every 15 minutes); re-read at most every 2 minutes. */
+	/** The latest copies from the PC: Astral Capital comes on its own every 2 minutes (astral.enc.json, re-read every
+	 *  minute), the rest every 15 (board.enc.json, re-read every 2). board.enc.json carries an Astral copy too. */
 	async get(name) {
-		if (!this.board || Date.now() - this.fetchedAt > 120000) {
-			this.pending = this.pending || Vault.fetchFile(VAULT_BASE + 'board.enc.json').then((f) => Vault.open(f)).then((b) => {
-				this.board = b;
-				this.fetchedAt = Date.now();
-				window.__pactBoard.at = b.at;
-			}).finally(() => (this.pending = null));
-			try { await this.pending; } catch (e) { if (!this.board) throw e; }
+		if (name === 'astral') {
+			const a = await this.read('astral', 60000).catch(() => null);
+			if (a && a.astral) return a.astral;
 		}
-		return name ? this.board[name] : this.board;
+		const b = await this.read('board', 120000);
+		return name ? b[name] : b;
+	},
+	/** When the PC made the copy a tab is showing. */
+	when(name) {
+		const c = this.copies[name === 'astral' && this.copies.astral && this.copies.astral.data ? 'astral' : 'board'];
+		return c && c.data ? c.data.at : 0;
+	},
+	async read(file, maxAge) {
+		const c = this.copies[file] || (this.copies[file] = { data: null, fetchedAt: 0, err: null, pending: null });
+		if (Date.now() - c.fetchedAt > maxAge) {
+			c.pending = c.pending || Vault.fetchLatest(file + '.enc.json').then((f) => Vault.open(f)).then((d) => {
+				if (!c.data || !(d.at < c.data.at)) c.data = d; // never step back to an older copy
+				c.err = null;
+			}, (e) => { c.err = e; }).finally(() => {
+				c.fetchedAt = Date.now();
+				c.pending = null;
+				if (file === 'board' && c.data) window.__pactBoard.at = c.data.at;
+			});
+			await c.pending;
+		}
+		if (!c.data) throw c.err || new Error('no copy from the PC yet');
+		return c.data;
 	}
 };
 async function loadTreasury() {
@@ -5625,6 +5800,7 @@ async function boot() {
 	S.ready = true;
 	FeeFig.shown = null; // the catch-up isn't news: show the caught-up total without counting to it
 	renderTab();
+	Rev24.start();
 	setInterval(poll, POLL_MS);
 	setInterval(loadMarket, MARKET_POLL_MS);
 	setInterval(loadTreasury, MARKET_POLL_MS);
