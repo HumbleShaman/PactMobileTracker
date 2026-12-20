@@ -218,9 +218,25 @@
 	.status .dot { width: 8px; height: 8px; border-radius: 50%; background: #77766f; }
 	.status.on .dot { background: #3fbf3f; }
 	.status.warn .dot { background: #eda100; }
-	.px { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+	.px { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 13px; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.px-row { display: flex; align-items: baseline; gap: 6px; }
+	/* ALGO and Coinbase share columns, so the two prices line up digit for digit */
+	@supports (grid-template-columns: subgrid) {
+		.px { display: grid; grid-template-columns: auto auto auto; column-gap: 6px; row-gap: 1px; justify-content: end; }
+		.px-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+		.px .chg { justify-self: end; }
+		.px .rev24 { grid-column: 1 / -1; justify-self: end; }
+	}
+	/* Phones: no room for a third column, so the rows stack right-aligned and Coinbase drops its 24h change
+	   (it tracks the ALGO row's): the block stays as wide as the ALGO row alone. */
+	@media (max-width: 560px) {
+		.px, .px-row { display: flex; }
+		#pxCbC { display: none; }
+	}
+	.px .k { color: var(--band-2); }
 	.px b { font-weight: 700; }
+	.px-row.stale b { color: var(--band-2); }
+	.px-row.stale .chg { visibility: hidden; }
 	/* 24h revenue under the price: Pact's protocol fees + block rewards + Astral's arbitrage profit */
 	.rev24 { display: flex; align-items: baseline; gap: 5px; margin: -2px -5px -3px; padding: 2px 5px 3px; border-radius: 4px; font-size: 11.5px; line-height: 14px; color: var(--band-2); cursor: help; }
 	.rev24:hover, .rev24:focus-visible { background: rgba(255, 255, 255, 0.08); color: var(--band-ink); }
@@ -712,7 +728,8 @@
 			<div class="brand"><i class="mark" role="img" aria-label="Pact"></i><span>Markets</span></div>
 			<div class="status" id="status"><span class="dot"></span><span class="lbl" id="statusLbl">Connecting</span></div>
 			<div class="px" id="pxBand">
-				<div class="px-row" title="ALGO/USD, live from Binance (Coinbase as backup)">ALGO <b id="pxBandV">–</b><span class="chg" id="pxBandC"></span></div>
+				<div class="px-row" id="pxBandRow" title="ALGO/USD, live from Binance (Coinbase as backup)"><span class="k">ALGO</span><b id="pxBandV">–</b><span class="chg" id="pxBandC"></span></div>
+				<div class="px-row" id="pxCbRow" title="Coinbase ALGO-USD, live" hidden><span class="k">Coinbase</span><b id="pxCbV">–</b><span class="chg" id="pxCbC"></span></div>
 				<button class="rev24" id="rev24" type="button" hidden><span id="rev24L">24h rev</span> <b id="rev24V">–</b></button>
 			</div>
 			<button class="theme" id="srchBtn" type="button" aria-label="Search pools, tokens, traders and wallets (press /)" title="Search (/)">
@@ -2763,7 +2780,11 @@ const AlgoPrice = (() => {
 		let heard = false;
 		const ws = new WebSocket(src.url);
 		st.ws = ws;
-		ws.onopen = () => { if (src.sub) ws.send(JSON.stringify(src.sub)); status('Live · ' + src.label); };
+		ws.onopen = () => {
+			if (src.sub) ws.send(JSON.stringify(src.sub));
+			status('Live · ' + src.label);
+			$('pxBandRow').title = 'ALGO/USD, live from ' + src.label;
+		};
 		ws.onmessage = (e) => {
 			heard = true;
 			let m;
@@ -2786,6 +2807,83 @@ const AlgoPrice = (() => {
 		start: connect,
 		render,
 		price: () => st.last,
+		source: () => SOURCES[st.i % SOURCES.length].label,
+		pause() { st.paused = true; const ws = st.ws; st.ws = null; if (ws) try { ws.close(); } catch (e) {} },
+		resume() { st.paused = false; connect(); }
+	};
+})();
+
+// ─── Coinbase ALGO-USD, live, under the main price (Astral trades against it); public feed, no keys ───
+const CbPrice = (() => {
+	const P = 'https://api.exchange.coinbase.com/products/ALGO-USD';
+	const st = { last: 0, open: 0, at: 0, ws: null, paused: false, shown: 0, flashAt: 0 };
+	const get = (path) => within(10000, (signal) => getJSON(P + path, { cache: 'no-store', signal }));
+	let timer = null;
+	function update(u) {
+		if (u.open > 0) st.open = u.open;
+		const at = Date.parse(u.time) || Date.now();
+		if (!(u.last > 0) || at < st.at) return; // an older trade than the one shown
+		st.last = u.last;
+		st.at = at;
+		if (!timer) timer = setTimeout(() => { timer = null; render(); }, 400);
+	}
+	function render() {
+		if (!st.last) return;
+		const row = $('pxCbRow'), bv = $('pxCbV'), p = '$' + st.last.toFixed(5);
+		row.hidden = false;
+		if (bv.textContent !== p) {
+			const was = st.shown;
+			bv.textContent = p;
+			st.shown = st.last;
+			if (was && Date.now() - st.flashAt > 1200) {
+				st.flashAt = Date.now();
+				bv.classList.remove('f-up', 'f-down');
+				void bv.offsetWidth;
+				bv.classList.add(st.last > was ? 'f-up' : 'f-down');
+			}
+		}
+		const chg = st.open ? (st.last - st.open) / st.open : 0;
+		$('pxCbC').textContent = (chg >= 0 ? '+' : '−') + num(Math.abs(chg) * 100, 2) + '%';
+		$('pxCbC').className = 'chg ' + (chg > 0 ? 'up' : chg < 0 ? 'down' : '');
+		// No trade for 5 minutes (maintenance, an outage): grey it out rather than pass an old price off as live.
+		const stale = Date.now() - st.at > 300000, ref = AlgoPrice.price(), refSrc = AlgoPrice.source();
+		row.classList.toggle('stale', stale);
+		let t = 'Coinbase ALGO-USD, last trade ' + hhmm(st.at / 1000) + (stale ? ', none since' : '');
+		if (ref && refSrc !== 'Coinbase') {
+			const g = (st.last / ref - 1) * 100;
+			t += ' · ' + num(Math.abs(g), 2) + '% ' + (g >= 0 ? 'above' : 'below') + ' ' + refSrc;
+		}
+		row.title = t;
+	}
+	async function connect() {
+		if (st.paused || st.ws) return;
+		try {
+			const [t, s] = await Promise.all([get('/ticker'), get('/stats')]);
+			update({ last: +t.price, time: t.time, open: +s.open });
+		} catch (e) {}
+		if (st.paused || st.ws) return;
+		let heard = false;
+		const ws = new WebSocket('wss://ws-feed.exchange.coinbase.com');
+		st.ws = ws;
+		ws.onopen = () => ws.send(JSON.stringify({ type: 'subscribe', product_ids: ['ALGO-USD'], channels: ['ticker'] }));
+		ws.onmessage = (e) => {
+			heard = true;
+			let m;
+			try { m = JSON.parse(e.data); } catch (x) { return; }
+			if (m.type === 'ticker') update({ last: +m.price, open: +m.open_24h, time: m.time });
+		};
+		ws.onerror = () => { try { ws.close(); } catch (x) {} };
+		ws.onclose = () => {
+			if (st.ws !== ws) return;
+			st.ws = null;
+			if (!st.paused) setTimeout(connect, heard ? 2000 : 10000);
+		};
+	}
+	// The feed can go quiet without closing (phones parking the tab): check the last trade over REST every minute too.
+	setInterval(async () => { if (!st.paused) try { const t = await get('/ticker'); update({ last: +t.price, time: t.time }); } catch (e) {} }, 60000);
+	setInterval(() => { if (!st.paused) render(); }, 30000);
+	return {
+		start: connect,
 		pause() { st.paused = true; const ws = st.ws; st.ws = null; if (ws) try { ws.close(); } catch (e) {} },
 		resume() { st.paused = false; connect(); }
 	};
@@ -5805,6 +5903,7 @@ async function boot() {
 	Url.applyPanel(h0.q);
 	Alerts.start();
 	AlgoPrice.start();
+	CbPrice.start();
 	Rewards.init(p.feed.rewards);
 	loadMarket();
 	loadAnalytics();
@@ -5839,9 +5938,11 @@ async function boot() {
 			leftAt = { total: S.total, at: Date.now() };
 			saveLocal();
 			AlgoPrice.pause();
+			CbPrice.pause();
 			return;
 		}
 		AlgoPrice.resume();
+		CbPrice.resume();
 		if (leftAt && Date.now() - leftAt.at > 60000) {
 			S.base = leftAt;
 			poll();
